@@ -15,7 +15,6 @@
       --muted: #6e5a4f;
       --accent: #3b2314;
       --accent-2: #b45309;
-      --accent-soft: #fde68a;
       --border: #e3d7c8;
       --ok: #166534;
       --ok-bg: #dcfce7;
@@ -753,8 +752,8 @@
         <div class="field">
           <label for="geminiModelSelect">Modèle</label>
           <select id="geminiModelSelect">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (rapide et vision)</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro (analyse poussée)</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen (rapide et vision)</option>
+            <option value="gemini-4-neon">gemini-4-neon</option>
           </select>
         </div>
       </div>
@@ -818,6 +817,7 @@
     const LS_BACKUP_KEY = "carnet_cafe_backup_v1";
     const LS_API_KEY = "carnet_cafe_gemini_key_v1";
     const LS_MODEL_KEY = "carnet_cafe_gemini_model_v1";
+    const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
 
     const MANIFEST_CONTENT = JSON.stringify({
       name: "Carnet Café",
@@ -1132,9 +1132,15 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("formModal").classList.remove("open");
     }
 
+    function getActiveGeminiModel() {
+      const saved = (localStorage.getItem(LS_MODEL_KEY) || "").trim();
+      if (!saved || saved.startsWith("gemini-2.5")) return DEFAULT_GEMINI_MODEL;
+      return saved;
+    }
+
     async function callGeminiVision(dataUrl, promptText, schemaObj) {
       const apiKey = (localStorage.getItem(LS_API_KEY) || "").trim();
-      const model = localStorage.getItem(LS_MODEL_KEY) || "gemini-2.5-flash";
+      const model = getActiveGeminiModel();
       if (!apiKey) {
         document.getElementById("apiModal").classList.add("open");
         throw new Error("Ajoute d'abord ta clé API Gemini.");
@@ -1321,6 +1327,7 @@ self.addEventListener('fetch', (event) => {
     async function initApp() {
       document.getElementById("manifestPreview").textContent = MANIFEST_CONTENT;
       document.getElementById("swPreview").textContent = SW_CONTENT;
+      localStorage.setItem(LS_MODEL_KEY, getActiveGeminiModel());
       updateAiStatusBadge();
 
       try {
@@ -1347,7 +1354,6 @@ self.addEventListener('fetch', (event) => {
       renderCafes();
       requestPersistentStorage();
 
-      // Événements UI
       document.getElementById("btnNewCafe").addEventListener("click", () => openForm(null));
       document.getElementById("closeFormModal").addEventListener("click", closeForm);
       document.getElementById("cancelFormBtn").addEventListener("click", closeForm);
@@ -1442,7 +1448,7 @@ self.addEventListener('fetch', (event) => {
 
       document.getElementById("btnApiKey").addEventListener("click", () => {
         document.getElementById("geminiApiKeyInput").value = localStorage.getItem(LS_API_KEY) || "";
-        document.getElementById("geminiModelSelect").value = localStorage.getItem(LS_MODEL_KEY) || "gemini-2.5-flash";
+        document.getElementById("geminiModelSelect").value = getActiveGeminiModel();
         document.getElementById("apiModal").classList.add("open");
       });
       document.getElementById("closeApiModal").addEventListener("click", () => {
