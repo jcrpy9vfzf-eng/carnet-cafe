@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#3b2314" />
-  <title>Carnet Café — PWA & Module IA</title>
+  <title>Carnet Café — Journal de cafés en grains</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
+    /* =====================================================================
+       DESIGN TOKENS & THEME CAFÉ / TORRÉFACTEUR
+       ===================================================================== */
     :root {
       --bg: #f6f1eb;
       --surface: #ffffff;
@@ -14,7 +17,9 @@
       --ink: #23160e;
       --muted: #6e5a4f;
       --accent: #3b2314;
+      --accent-dark: #26150b;
       --accent-2: #b45309;
+      --accent-2-dark: #92400e;
       --border: #e3d7c8;
       --ok: #166534;
       --ok-bg: #dcfce7;
@@ -22,11 +27,15 @@
       --warn-bg: #fef3c7;
       --danger: #991b1b;
       --danger-bg: #fee2e2;
+      --info: #1e40af;
+      --info-bg: #dbeafe;
       --radius: 14px;
       --shadow: 0 6px 24px rgba(35, 22, 14, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -34,13 +43,17 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
+    /* =====================================================================
+       EN-TÊTE & NAVIGATION
+       ===================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(246, 241, 235, 0.92);
+      background: rgba(246, 241, 235, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -63,15 +76,16 @@
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--accent);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 20px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -93,28 +107,38 @@
       align-items: center;
     }
 
-    button, .btn {
+    button,
+    .btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      min-height: 38px;
     }
 
-    button:hover, .btn:hover {
+    button:hover,
+    .btn:hover {
       background: var(--surface-2);
       border-color: #cbb8a2;
     }
 
-    button:active { transform: scale(0.98); }
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     button.primary {
       background: var(--accent);
@@ -122,7 +146,9 @@
       border-color: var(--accent);
     }
 
-    button.primary:hover { background: #29170d; }
+    button.primary:hover {
+      background: var(--accent-dark);
+    }
 
     button.accent {
       background: var(--accent-2);
@@ -130,7 +156,9 @@
       border-color: var(--accent-2);
     }
 
-    button.accent:hover { background: #92400e; }
+    button.accent:hover {
+      background: var(--accent-2-dark);
+    }
 
     button.danger {
       background: var(--danger-bg);
@@ -139,15 +167,19 @@
     }
 
     button.small {
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 0.78rem;
+      min-height: 32px;
       border-radius: 8px;
     }
 
+    /* =====================================================================
+       CONTENU PRINCIPAL & BANDEAUX D'ÉTAT
+       ===================================================================== */
     main {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 16px 64px;
+      padding: 18px 16px 72px;
     }
 
     .status-strip {
@@ -159,24 +191,43 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 14px;
+      padding: 11px 14px;
       margin-bottom: 16px;
       font-size: 0.84rem;
       box-shadow: var(--shadow);
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
     }
 
-    .pill.ok { background: var(--ok-bg); color: var(--ok); }
-    .pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .pill.info {
+      background: var(--info-bg);
+      color: var(--info);
+    }
 
     .controls {
       display: grid;
@@ -186,10 +237,14 @@
     }
 
     @media (max-width: 680px) {
-      .controls { grid-template-columns: 1fr; }
+      .controls {
+        grid-template-columns: 1fr;
+      }
     }
 
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -200,16 +255,24 @@
       font-size: 0.92rem;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: 2px solid rgba(180, 83, 9, 0.25);
       border-color: var(--accent-2);
     }
 
-    textarea { min-height: 84px; resize: vertical; }
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
 
+    /* =====================================================================
+       GRILLE DES CAFÉS
+       ===================================================================== */
     .grid-cafes {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 16px;
     }
 
@@ -221,10 +284,16 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(35, 22, 14, 0.09);
     }
 
     .card-cover {
-      height: 150px;
+      height: 156px;
       background: linear-gradient(135deg, #3b2314, #7c4a24);
       position: relative;
       display: flex;
@@ -245,7 +314,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(20, 11, 5, 0.78), rgba(20, 11, 5, 0.1));
+      background: linear-gradient(to top, rgba(20, 11, 5, 0.82), rgba(20, 11, 5, 0.12));
     }
 
     .card-cover-content {
@@ -255,10 +324,10 @@
     }
 
     .roaster-tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      opacity: 0.9;
+      opacity: 0.92;
       font-weight: 700;
     }
 
@@ -286,7 +355,7 @@
     .chip {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       color: var(--ink);
       font-weight: 500;
@@ -318,10 +387,13 @@
       gap: 8px;
     }
 
+    /* =====================================================================
+       MODALES
+       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 14, 8, 0.56);
+      background: rgba(24, 14, 8, 0.58);
       display: none;
       align-items: flex-start;
       justify-content: center;
@@ -330,7 +402,9 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
       width: 100%;
@@ -361,7 +435,7 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       max-height: 78vh;
       overflow-y: auto;
     }
@@ -389,7 +463,9 @@
     }
 
     @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field label {
@@ -400,18 +476,35 @@
       color: var(--muted);
     }
 
-    .span-2 { grid-column: 1 / -1; }
+    .help-text {
+      margin: 4px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .photo-preview-wrap {
+      margin-top: 8px;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-wrap.visible {
+      display: flex;
+    }
 
     .photo-preview {
-      margin-top: 8px;
       max-height: 170px;
+      max-width: 100%;
       border-radius: 10px;
       border: 1px solid var(--border);
       object-fit: cover;
-      display: none;
     }
-
-    .photo-preview.visible { display: block; }
 
     .intensity-group {
       display: grid;
@@ -438,36 +531,32 @@
       padding: 12px 18px;
       border-top: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
       gap: 10px;
       background: var(--surface-2);
     }
 
-    .detail-photos {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .detail-photos figure {
-      margin: 0;
+    .detail-photo-box {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface);
     }
 
-    .detail-photos img {
+    .detail-photo-box img {
       width: 100%;
-      height: 160px;
+      max-height: 260px;
       object-fit: cover;
       display: block;
     }
 
-    .detail-photos figcaption {
-      padding: 6px 10px;
-      font-size: 0.78rem;
+    .detail-photo-box figcaption {
+      padding: 8px 12px;
+      font-size: 0.8rem;
       color: var(--muted);
+      background: #fcfaf7;
+      border-top: 1px solid var(--border);
     }
 
     .dl-grid {
@@ -477,7 +566,9 @@
     }
 
     @media (max-width: 560px) {
-      .dl-grid { grid-template-columns: 1fr; }
+      .dl-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .dl-item {
@@ -533,6 +624,7 @@
       transform: translateY(8px);
       transition: opacity 0.2s ease, transform 0.2s ease;
       pointer-events: none;
+      max-width: calc(100vw - 36px);
     }
 
     .toast.show {
@@ -542,18 +634,19 @@
   </style>
 </head>
 <body>
+  <!-- En-tête de l'application -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge">☕</div>
+        <div class="brand-badge" aria-hidden="true">☕</div>
         <div>
           <h1>Carnet Café</h1>
-          <p>Cafés en grains, lecture IA &amp; stockage local protégé</p>
+          <p>Journal de cafés en grains • Sync PC &amp; mobile</p>
         </div>
       </div>
       <div class="actions-bar">
         <button class="primary" id="btnNewCafe">+ Nouveau café</button>
-        <button id="btnApiKey">Clé IA</button>
+        <button id="btnSyncConfig">Sync / Cloud</button>
         <button id="btnExport">Exporter JSON</button>
         <button id="btnImport">Importer JSON</button>
         <button id="btnPwaHelp">PWA &amp; GitHub</button>
@@ -562,21 +655,22 @@
     </div>
   </header>
 
+  <!-- Contenu principal -->
   <main>
     <div class="status-strip">
-      <div id="storageStatus">Vérification du stockage local...</div>
-      <div id="aiStatus"><span class="pill warn">IA : clé non configurée</span></div>
+      <div class="status-group" id="storageStatus">Vérification du stockage...</div>
+      <div class="status-group" id="syncStatus"><span class="pill warn">Mode local (hors sync cloud)</span></div>
     </div>
 
     <div class="controls">
-      <input type="search" id="searchInput" placeholder="Rechercher un café, torréfacteur, provenance ou note..." />
-      <select id="filterIntensity">
+      <input type="search" id="searchInput" placeholder="Rechercher un café, torréfacteur, provenance, lieu ou note..." />
+      <select id="filterIntensity" aria-label="Filtrer par intensité machine">
         <option value="">Toutes intensités machine</option>
-        <option value="1">Intensité 1</option>
-        <option value="2">Intensité 2</option>
-        <option value="3">Intensité 3</option>
+        <option value="1">Intensité machine 1</option>
+        <option value="2">Intensité machine 2</option>
+        <option value="3">Intensité machine 3</option>
       </select>
-      <select id="sortSelect">
+      <select id="sortSelect" aria-label="Trier les cafés">
         <option value="recent">Tri : plus récents</option>
         <option value="rating">Tri : meilleure note</option>
         <option value="priceAsc">Tri : prix croissant</option>
@@ -587,27 +681,28 @@
     <div id="cafesContainer" class="grid-cafes"></div>
   </main>
 
-  <!-- Modal Formulaire Café -->
+  <!-- Modale Formulaire Café (Ajout / Édition) -->
   <div class="modal-backdrop" id="formModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-header">
         <h2 id="formModalTitle">Ajouter un café</h2>
-        <button class="small" id="closeFormModal">✕</button>
+        <button class="small" id="closeFormModal" type="button" aria-label="Fermer">✕</button>
       </div>
       <form id="cafeForm" class="modal-body">
         <input type="hidden" id="cafeId" />
 
-        <!-- 1. Photo étiquette + IA -->
+        <!-- 1. Informations du paquet + photo souvenir -->
         <div class="section-box">
-          <h3>
-            <span>1. Étiquette du paquet &amp; lecture IA</span>
-            <button type="button" class="accent small" id="btnAnalyzeLabel">✨ Analyser l'étiquette (IA)</button>
-          </h3>
+          <h3>1. Informations du café &amp; photo souvenir</h3>
           <div class="form-grid">
             <div class="field span-2">
-              <label for="labelPhotoInput">Photo de l'étiquette / paquet</label>
+              <label for="labelPhotoInput">Photo souvenir de l'étiquette / paquet (optionnel)</label>
               <input type="file" id="labelPhotoInput" accept="image/*" capture="environment" />
-              <img id="labelPhotoPreview" class="photo-preview" alt="Aperçu étiquette" />
+              <p class="help-text">La photo est compressée automatiquement pour rester légère en local et en synchronisation.</p>
+              <div class="photo-preview-wrap" id="labelPhotoPreviewWrap">
+                <img id="labelPhotoPreview" class="photo-preview" alt="Aperçu souvenir de l'étiquette" />
+                <button type="button" class="danger small" id="removeLabelPhotoBtn">Retirer la photo</button>
+              </div>
             </div>
             <div class="field">
               <label for="cafeName">Nom du café *</label>
@@ -615,7 +710,7 @@
             </div>
             <div class="field">
               <label for="roaster">Torréfacteur</label>
-              <input type="text" id="roaster" placeholder="Ex. Mokxa, Terres de Café..." />
+              <input type="text" id="roaster" placeholder="Ex. Torréfaction des Pentes..." />
             </div>
             <div class="field">
               <label for="origin">Provenance (pays, région, process)</label>
@@ -623,22 +718,22 @@
             </div>
             <div class="field">
               <label for="roastIntensity">Intensité / Torréfaction indiquée</label>
-              <input type="text" id="roastIntensity" placeholder="Ex. Claire, 3/5, Medium-Light" />
+              <input type="text" id="roastIntensity" placeholder="Ex. Claire, 3/5, Medium" />
             </div>
             <div class="field span-2">
               <label for="roasterDesc">Description du torréfacteur / notes aromatiques</label>
-              <textarea id="roasterDesc" placeholder="Notes de dégustation, profil aromatique ou description sur le paquet..."></textarea>
+              <textarea id="roasterDesc" placeholder="Ce que le torréfacteur met en avant sur le paquet ou sa fiche..."></textarea>
             </div>
           </div>
         </div>
 
         <!-- 2. Achat -->
         <div class="section-box">
-          <h3>2. Lieu et prix d'achat</h3>
+          <h3>2. Lieu, date et prix d'achat</h3>
           <div class="form-grid">
             <div class="field">
-              <label for="purchasePlace">Où acheté (boutique, site, torréfacteur)</label>
-              <input type="text" id="purchasePlace" placeholder="Ex. Boutique Lyon 3e ou site web" />
+              <label for="purchasePlace">Où acheté (boutique, torréfacteur, site)</label>
+              <input type="text" id="purchasePlace" placeholder="Ex. Boutique centre-ville ou site web" />
             </div>
             <div class="field">
               <label for="purchasePrice">Prix payé (€)</label>
@@ -655,25 +750,17 @@
           </div>
         </div>
 
-        <!-- 3. Réglages machine (Mouture + Intensité 1, 2 ou 3) -->
+        <!-- 3. Réglages machine (uniquement Mouture + Intensité 1, 2 ou 3) -->
         <div class="section-box">
-          <h3>
-            <span>3. Réglages machine (Mouture &amp; Intensité 1–3)</span>
-            <button type="button" class="accent small" id="btnAnalyzeMachine">✨ Lire réglages machine (IA)</button>
-          </h3>
+          <h3>3. Réglages machine (Mouture &amp; Intensité 1–3)</h3>
           <div class="form-grid">
-            <div class="field span-2">
-              <label for="machinePhotoInput">Photo de la machine à café (optionnel)</label>
-              <input type="file" id="machinePhotoInput" accept="image/*" capture="environment" />
-              <img id="machinePhotoPreview" class="photo-preview" alt="Aperçu machine" />
-            </div>
             <div class="field">
               <label for="grindSetting">Mouture</label>
-              <input type="text" id="grindSetting" placeholder="Ex. Cran 4 / Fine / Moyenne-fine" />
+              <input type="text" id="grindSetting" placeholder="Ex. Cran 4, Fin espresso, Moyen..." />
             </div>
             <div class="field">
               <label>Intensité machine (1, 2 ou 3)</label>
-              <div class="intensity-group" id="machineIntensityGroup">
+              <div class="intensity-group" id="machineIntensityGroup" role="group" aria-label="Intensité machine">
                 <button type="button" class="intensity-btn" data-val="1">1</button>
                 <button type="button" class="intensity-btn" data-val="2">2</button>
                 <button type="button" class="intensity-btn" data-val="3">3</button>
@@ -707,7 +794,7 @@
             </div>
             <div class="field span-2">
               <label for="personalNotes">Tes commentaires</label>
-              <textarea id="personalNotes" placeholder="Ce que tu as ressenti en tasse, corps, acidité, amertume, ajustements..."></textarea>
+              <textarea id="personalNotes" placeholder="Ressenti en tasse, arômes, corps, acidité, amertume, ajustements de mouture..."></textarea>
             </div>
           </div>
         </div>
@@ -719,76 +806,92 @@
     </div>
   </div>
 
-  <!-- Modal Détail Café -->
+  <!-- Modale Détail Café -->
   <div class="modal-backdrop" id="detailModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-header">
         <h2 id="detailTitle">Détail du café</h2>
-        <button class="small" id="closeDetailModal">✕</button>
+        <button class="small" id="closeDetailModal" type="button" aria-label="Fermer">✕</button>
       </div>
       <div class="modal-body" id="detailBody"></div>
       <div class="modal-footer">
-        <button class="danger small" id="detailDeleteBtn">Supprimer</button>
-        <button class="primary small" id="detailEditBtn">Modifier</button>
+        <button class="danger small" id="detailDeleteBtn" type="button">Supprimer</button>
+        <button class="primary small" id="detailEditBtn" type="button">Modifier</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Clé IA -->
-  <div class="modal-backdrop" id="apiModal" aria-hidden="true">
+  <!-- Modale Synchronisation Cloud (Firebase Auth + Firestore) -->
+  <div class="modal-backdrop" id="syncModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-header">
-        <h2>Configuration du module IA (Gemini)</h2>
-        <button class="small" id="closeApiModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <p style="margin:0; font-size:0.9rem; color:var(--muted);">
-          La clé est enregistrée uniquement dans le stockage local de ce navigateur pour analyser les photos d'étiquette et de machine. Tu peux aussi remplir les champs à la main sans clé.
-        </p>
-        <div class="field">
-          <label for="geminiApiKeyInput">Clé API Gemini</label>
-          <input type="password" id="geminiApiKeyInput" placeholder="AIza..." />
-        </div>
-        <div class="field">
-          <label for="geminiModelSelect">Modèle</label>
-          <select id="geminiModelSelect">
-            <option value="gemini-4-hydrogen">gemini-4-hydrogen (rapide et vision)</option>
-            <option value="gemini-4-neon">gemini-4-neon</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button id="clearApiKeyBtn">Effacer la clé</button>
-        <button class="primary" id="saveApiKeyBtn">Enregistrer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal PWA & GitHub -->
-  <div class="modal-backdrop" id="pwaModal" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>PWA, stockage local &amp; fichiers GitHub</h2>
-        <button class="small" id="closePwaModal">✕</button>
+        <h2>Synchronisation PC &amp; mobile (Firebase)</h2>
+        <button class="small" id="closeSyncModal" type="button" aria-label="Fermer">✕</button>
       </div>
       <div class="modal-body">
         <div class="section-box">
-          <h3>Pourquoi tes données survivent au vidage du cache</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--muted);">
-            L'application enregistre tes cafés dans <strong>IndexedDB</strong> et <strong>localStorage</strong>, demande <code>navigator.storage.persist()</code> au navigateur, et te permet d'exporter/importer un fichier <strong>JSON</strong> à tout moment.
+          <h3>Comment partager ton carnet entre ton PC et ton téléphone</h3>
+          <p style="margin:0 0 8px; font-size:0.86rem; color:var(--muted);">
+            Colle ci-dessous l'objet <code>firebaseConfig</code> de ton projet Firebase (avec <strong>Authentication → Anonymous</strong> et <strong>Cloud Firestore</strong> activés) et choisis un <strong>Code de carnet partagé</strong> identique sur ton PC et ton téléphone.
+          </p>
+          <p style="margin:0; font-size:0.82rem; color:var(--muted);">
+            Si aucune configuration n'est saisie (ou hors ligne), l'application continue de fonctionner en local avec <strong>IndexedDB</strong> + <strong>localStorage</strong> et re-synchronise dès le retour de la connexion.
+          </p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="sharedCarnetCode">Code de carnet partagé (identique sur PC et mobile)</label>
+            <input type="text" id="sharedCarnetCode" placeholder="Ex. journal-cafe-maison" />
+          </div>
+          <div class="field span-2">
+            <label for="firebaseConfigInput">Configuration Firebase (JSON ou objet JS <code>firebaseConfig</code>)</label>
+            <textarea id="firebaseConfigInput" style="min-height: 145px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;" placeholder='{
+  "apiKey": "AIza...",
+  "authDomain": "mon-projet.firebaseapp.com",
+  "projectId": "mon-projet",
+  "storageBucket": "mon-projet.firebasestorage.app",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'></textarea>
+          </div>
+        </div>
+
+        <div class="section-box" id="syncActionMessage" style="display:none; background: var(--surface-2); font-size:0.84rem;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="clearSyncConfigBtn">Passer en local seul</button>
+        <button type="button" id="pushLocalToCloudBtn">Envoyer mes cafés locaux vers le cloud</button>
+        <button type="submit" class="primary" id="saveSyncConfigBtn">Enregistrer et synchroniser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale PWA & GitHub -->
+  <div class="modal-backdrop" id="pwaModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>PWA, sauvegarde locale &amp; fichiers GitHub</h2>
+        <button class="small" id="closePwaModal" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="section-box">
+          <h3>Protection des données &amp; vidage du cache</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);">
+            En local, tes cafés sont enregistrés dans <strong>IndexedDB</strong> (avec miroir dans <strong>localStorage</strong>) et l'app demande <code>navigator.storage.persist()</code>. Avec la synchro cloud activée, tes cafés sont aussi conservés dans <strong>Firestore</strong> sur PC et mobile. Pense également à faire un <strong>Exporter JSON</strong> régulier.
           </p>
         </div>
 
         <div class="dl-grid">
           <div class="dl-item">
             <strong>manifest.json</strong>
-            <span>Nom, icône et mode plein écran de la PWA.</span>
-            <button class="small" id="copyManifestBtn">Copier manifest.json</button>
+            <span>Nom, icône et affichage plein écran sur mobile.</span>
+            <button class="small" id="copyManifestBtn" type="button">Copier manifest.json</button>
           </div>
           <div class="dl-item">
             <strong>sw.js</strong>
-            <span>Service Worker pour le cache hors ligne.</span>
-            <button class="small" id="copySwBtn">Copier sw.js</button>
+            <span>Service Worker pour le fonctionnement hors ligne.</span>
+            <button class="small" id="copySwBtn" type="button">Copier sw.js</button>
           </div>
         </div>
 
@@ -803,21 +906,33 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button class="primary" id="closePwaModalFooter">Fermer</button>
+        <button class="primary" id="closePwaModalFooter" type="button">Fermer</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <!-- Module principal : stockage local (IndexedDB + localStorage) & synchronisation Firebase -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     const DB_NAME = "CarnetCafeDB";
     const DB_VERSION = 1;
     const STORE_NAME = "cafes";
-    const LS_BACKUP_KEY = "carnet_cafe_backup_v1";
-    const LS_API_KEY = "carnet_cafe_gemini_key_v1";
-    const LS_MODEL_KEY = "carnet_cafe_gemini_model_v1";
-    const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+    const LS_BACKUP_KEY = "carnet_cafe_backup_v2";
+    const LS_FB_CONFIG_KEY = "carnet_cafe_firebase_config_v1";
+    const LS_CARNET_CODE_KEY = "carnet_cafe_shared_code_v1";
+    const DEFAULT_CARNET_CODE = "carnet-cafe-principal";
 
     const MANIFEST_CONTENT = JSON.stringify({
       name: "Carnet Café",
@@ -827,7 +942,7 @@
       display: "standalone",
       background_color: "#f6f1eb",
       theme_color: "#3b2314",
-      description: "Carnet personnel de cafés en grains avec lecture IA d'étiquette et réglages machine.",
+      description: "Carnet personnel de cafés en grains avec photo souvenir d'étiquette et synchronisation PC/mobile.",
       icons: [
         {
           src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233b2314'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='%23ffffff'%3E%E2%98%95%3C/text%3E%3C/svg%3E",
@@ -838,7 +953,7 @@
       ]
     }, null, 2);
 
-    const SW_CONTENT = `const CACHE_NAME = 'carnet-cafe-v1';
+    const SW_CONTENT = `const CACHE_NAME = 'carnet-cafe-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -872,23 +987,22 @@ self.addEventListener('fetch', (event) => {
 
     const SAMPLE_CAFES = [
       {
-        id: "sample-1",
-        name: "Yirgacheffe Halo Beriti",
-        roaster: "Torréfaction des Canuts",
-        origin: "Éthiopie — Gedeb, lavé",
-        roastIntensity: "Claire / Filter-Omni",
-        roasterDesc: "Notes florales de jasmin, bergamote et pêche blanche avec une finale vive.",
-        purchasePlace: "Boutique locale",
-        purchasePrice: 14.5,
+        id: "sample-ethiopia-1",
+        name: "Guji Hambela Wamena",
+        roaster: "Torréfaction des Pentes",
+        origin: "Éthiopie — Oromia, naturel",
+        roastIntensity: "Claire / Filter",
+        roasterDesc: "Notes florales de jasmin, pêche blanche et pointe de cacao doux.",
+        purchasePlace: "Boutique centre-ville",
+        purchasePrice: 15.2,
         purchaseDate: new Date().toISOString().slice(0, 10),
         weightGrams: 250,
-        grindSetting: "Moyenne-fine (cran 4)",
+        grindSetting: "Cran 5 — Moyenne-fine",
         machineIntensity: 2,
         personalRating: 5,
         rebuyStatus: "Oui, à racheter",
-        personalNotes: "Très aromatique le matin, bel équilibre à l'intensité 2.",
+        personalNotes: "Très aromatique au réveil, belle rondeur à l'intensité 2.",
         labelPhoto: "",
-        machinePhoto: "",
         updatedAt: Date.now()
       }
     ];
@@ -896,15 +1010,30 @@ self.addEventListener('fetch', (event) => {
     let dbInstance = null;
     let cafesCache = [];
     let currentDetailId = null;
+    let fbDb = null;
+    let fbAuth = null;
+    let fbUser = null;
+    let unsubscribeSnapshot = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =====================================================================
+       STOCKAGE LOCAL (IndexedDB + localStorage + Persistance navigateur)
+       ===================================================================== */
     function openDB() {
       return new Promise((resolve, reject) => {
         if (dbInstance) return resolve(dbInstance);
@@ -955,12 +1084,12 @@ self.addEventListener('fetch', (event) => {
 
     function syncLocalStorageBackup(list) {
       try {
-        const lightweight = list.map(({ labelPhoto, machinePhoto, ...rest }) => rest);
+        const lightweight = list.map(({ labelPhoto, ...rest }) => rest);
         localStorage.setItem(LS_BACKUP_KEY, JSON.stringify(lightweight));
       } catch (_) {}
     }
 
-    async function requestPersistentStorage() {
+    async function updateStorageStrip() {
       const statusEl = document.getElementById("storageStatus");
       let persisted = false;
       if (navigator.storage && navigator.storage.persist) {
@@ -968,19 +1097,205 @@ self.addEventListener('fetch', (event) => {
           persisted = await navigator.storage.persist();
         } catch (_) {}
       }
-      statusEl.innerHTML = persisted
-        ? `<span class="pill ok">✓ Stockage persistant actif</span> ${cafesCache.length} café(s) enregistré(s) en local`
-        : `<span class="pill warn">Stockage local actif</span> Pense à exporter ton JSON régulièrement`;
+      const badge = persisted
+        ? `<span class="pill ok">✓ Stockage persistant</span>`
+        : `<span class="pill warn">Stockage local</span>`;
+      statusEl.innerHTML = `${badge} <span>${cafesCache.length} café(s) en local</span>`;
     }
 
-    function updateAiStatusBadge() {
-      const key = localStorage.getItem(LS_API_KEY) || "";
-      const el = document.getElementById("aiStatus");
-      el.innerHTML = key.trim()
-        ? `<span class="pill ok">✓ IA prête</span>`
-        : `<span class="pill warn">IA : clé non configurée</span>`;
+    function updateSyncStrip(stateText, type = "warn") {
+      const el = document.getElementById("syncStatus");
+      el.innerHTML = `<span class="pill ${type}">${escapeHtml(stateText)}</span>`;
     }
 
+    /* =====================================================================
+       COMPRESSION DE PHOTO SOUVENIR (Base64 léger)
+       ===================================================================== */
+    function compressImageToBase64(file, maxWidth = 1000, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =====================================================================
+       SYNCHRONISATION FIREBASE (Auth anonyme + Firestore temps réel)
+       ===================================================================== */
+    function parseFirebaseConfigInput(rawText) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) return null;
+      try {
+        return JSON.parse(trimmed);
+      } catch (_) {
+        const cleaned = trimmed
+          .replace(/^(const|let|var)\s+firebaseConfig\s*=\s*/i, "")
+          .replace(/;\s*$/, "")
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*([}\]])/g, "$1");
+        return JSON.parse(cleaned);
+      }
+    }
+
+    function getSharedCarnetCode() {
+      const code = (localStorage.getItem(LS_CARNET_CODE_KEY) || "").trim();
+      return (code || DEFAULT_CARNET_CODE).replace(/[^a-zA-Z0-9_-]/g, "-");
+    }
+
+    function getCloudCollectionRef() {
+      if (!fbDb) return null;
+      const code = getSharedCarnetCode();
+      return collection(fbDb, "carnets_cafe", code, "cafes");
+    }
+
+    async function connectFirebaseSync(showFeedback = false) {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      const rawConfig = localStorage.getItem(LS_FB_CONFIG_KEY) || "";
+      if (!rawConfig.trim()) {
+        fbDb = null;
+        fbAuth = null;
+        fbUser = null;
+        updateSyncStrip("Mode local (hors sync cloud)", "warn");
+        return;
+      }
+
+      let configObj;
+      try {
+        configObj = parseFirebaseConfigInput(rawConfig);
+        if (!configObj || !configObj.projectId || !configObj.apiKey) {
+          throw new Error("Configuration Firebase incomplète.");
+        }
+      } catch (err) {
+        updateSyncStrip("Config Firebase invalide", "warn");
+        if (showFeedback) showToast("Vérifie le format de ta configuration Firebase.");
+        return;
+      }
+
+      try {
+        updateSyncStrip("Connexion cloud...", "info");
+        const appInstance = getApps().length ? getApp() : initializeApp(configObj);
+        fbAuth = getAuth(appInstance);
+        fbDb = getFirestore(appInstance);
+
+        await signInAnonymously(fbAuth);
+        fbUser = fbAuth.currentUser;
+
+        onAuthStateChanged(fbAuth, (user) => {
+          fbUser = user || null;
+        });
+
+        const colRef = getCloudCollectionRef();
+        unsubscribeSnapshot = onSnapshot(
+          colRef,
+          async (snapshot) => {
+            const cloudItems = [];
+            snapshot.forEach((docSnap) => {
+              cloudItems.push({ id: docSnap.id, ...docSnap.data() });
+            });
+
+            if (cloudItems.length > 0) {
+              const cloudIds = new Set(cloudItems.map((i) => i.id));
+              for (const item of cloudItems) {
+                await idbPut(item);
+              }
+              for (const localItem of cafesCache) {
+                if (!cloudIds.has(localItem.id) && localItem._pendingCloud) {
+                  await setDoc(doc(colRef, localItem.id), stripLocalFlags(localItem));
+                }
+              }
+              cafesCache = await idbGetAll();
+              syncLocalStorageBackup(cafesCache);
+              renderCafes();
+              updateStorageStrip();
+            } else if (cafesCache.length > 0) {
+              for (const item of cafesCache) {
+                await setDoc(doc(colRef, item.id), stripLocalFlags(item));
+              }
+            }
+
+            updateSyncStrip(`✓ Synchronisé (${getSharedCarnetCode()})`, "ok");
+            if (showFeedback) showToast("Synchronisation Firebase active.");
+          },
+          (err) => {
+            console.error("Erreur Firestore :", err);
+            updateSyncStrip("Hors ligne / accès cloud limité", "warn");
+            if (showFeedback) showToast("Lecture locale active (vérifie la connexion ou les règles Firestore).");
+          }
+        );
+      } catch (err) {
+        console.error("Erreur initialisation Firebase :", err);
+        updateSyncStrip("Mode local (connexion cloud impossible)", "warn");
+        if (showFeedback) showToast("Connexion Firebase impossible, mode local conservé.");
+      }
+    }
+
+    function stripLocalFlags(cafe) {
+      const { _pendingCloud, ...clean } = cafe;
+      return clean;
+    }
+
+    async function saveCafeToStorage(cafeObj) {
+      const colRef = getCloudCollectionRef();
+      let synced = false;
+
+      if (colRef && navigator.onLine) {
+        try {
+          await setDoc(doc(colRef, cafeObj.id), stripLocalFlags(cafeObj));
+          synced = true;
+        } catch (_) {
+          synced = false;
+        }
+      }
+
+      const localRecord = synced ? stripLocalFlags(cafeObj) : { ...cafeObj, _pendingCloud: Boolean(colRef) };
+      await idbPut(localRecord);
+      cafesCache = await idbGetAll();
+      syncLocalStorageBackup(cafesCache);
+      renderCafes();
+      updateStorageStrip();
+      return synced;
+    }
+
+    async function deleteCafeFromStorage(id) {
+      const colRef = getCloudCollectionRef();
+      if (colRef && navigator.onLine) {
+        try {
+          await deleteDoc(doc(colRef, id));
+        } catch (_) {}
+      }
+      await idbDelete(id);
+      cafesCache = await idbGetAll();
+      syncLocalStorageBackup(cafesCache);
+      renderCafes();
+      updateStorageStrip();
+    }
+
+    /* =====================================================================
+       AFFICHAGE & FILTRES
+       ===================================================================== */
     function setMachineIntensity(val) {
       const num = ["1", "2", "3"].includes(String(val)) ? String(val) : "2";
       document.getElementById("machineIntensity").value = num;
@@ -1000,100 +1315,115 @@ self.addEventListener('fetch', (event) => {
       const intensityFilter = document.getElementById("filterIntensity").value;
       const sortBy = document.getElementById("sortSelect").value;
 
-      let list = cafesCache.filter((c) => {
+      const filtered = cafesCache.filter((c) => {
         if (intensityFilter && String(c.machineIntensity) !== intensityFilter) return false;
         if (!q) return true;
         const hay = [
-          c.name, c.roaster, c.origin, c.roastIntensity, c.roasterDesc,
-          c.purchasePlace, c.grindSetting, c.personalNotes, c.rebuyStatus
-        ].join(" ").toLowerCase();
+          c.name,
+          c.roaster,
+          c.origin,
+          c.roastIntensity,
+          c.roasterDesc,
+          c.purchasePlace,
+          c.grindSetting,
+          c.personalNotes,
+          c.rebuyStatus
+        ]
+          .join(" ")
+          .toLowerCase();
         return hay.includes(q);
       });
 
-      list.sort((a, b) => {
+      filtered.sort((a, b) => {
         if (sortBy === "rating") return (Number(b.personalRating) || 0) - (Number(a.personalRating) || 0);
-        if (sortBy === "priceAsc") return (Number(a.purchasePrice) || 9999) - (Number(b.purchasePrice) || 9999);
+        if (sortBy === "priceAsc") return (Number(a.purchasePrice) || 999999) - (Number(b.purchasePrice) || 999999);
         if (sortBy === "name") return (a.name || "").localeCompare(b.name || "", "fr");
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       });
 
-      if (!list.length) {
+      if (!filtered.length) {
         container.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <p style="margin:0 0 10px;">Aucun café trouvé avec ces critères.</p>
-            <button class="primary" onclick="document.getElementById('btnNewCafe').click()">+ Ajouter mon premier café</button>
+            <p style="margin:0 0 12px;">Aucun café à afficher pour le moment.</p>
+            <button class="primary" type="button" id="emptyAddBtn">+ Ajouter un café</button>
           </div>`;
+        document.getElementById("emptyAddBtn")?.addEventListener("click", () => openForm(null));
         return;
       }
 
-      container.innerHTML = list.map((c) => {
-        const coverImg = c.labelPhoto || c.machinePhoto || "";
-        const priceTxt = c.purchasePrice ? `${Number(c.purchasePrice).toFixed(2)} €` : "";
-        return `
-          <article class="card">
-            <div class="card-cover">
-              ${coverImg ? `<img src="${coverImg}" alt="${escapeHtml(c.name)}" />` : ""}
-              <div class="card-cover-content">
-                <div class="roaster-tag">${escapeHtml(c.roaster || "Torréfacteur non précisé")}</div>
-                <h3 class="card-title">${escapeHtml(c.name)}</h3>
+      container.innerHTML = filtered
+        .map((c) => {
+          const priceTxt = c.purchasePrice !== null && c.purchasePrice !== undefined && c.purchasePrice !== ""
+            ? `${Number(c.purchasePrice).toFixed(2)} €`
+            : "";
+          return `
+            <article class="card">
+              <div class="card-cover">
+                ${c.labelPhoto ? `<img src="${c.labelPhoto}" alt="Souvenir étiquette ${escapeHtml(c.name)}" />` : ""}
+                <div class="card-cover-content">
+                  <div class="roaster-tag">${escapeHtml(c.roaster || "Torréfacteur non précisé")}</div>
+                  <h3 class="card-title">${escapeHtml(c.name)}</h3>
+                </div>
               </div>
-            </div>
-            <div class="card-body">
-              <div class="meta-row">
-                ${c.origin ? `<span class="chip">🌍 ${escapeHtml(c.origin)}</span>` : ""}
-                <span class="chip">⚙️ Mouture : ${escapeHtml(c.grindSetting || "—")}</span>
-                <span class="chip">⚡ Intensité ${escapeHtml(String(c.machineIntensity || 2))}/3</span>
-                ${priceTxt ? `<span class="chip">💶 ${priceTxt}</span>` : ""}
+              <div class="card-body">
+                <div class="meta-row">
+                  ${c.origin ? `<span class="chip">🌍 ${escapeHtml(c.origin)}</span>` : ""}
+                  <span class="chip">⚙️ Mouture : ${escapeHtml(c.grindSetting || "—")}</span>
+                  <span class="chip">⚡ Intensité ${escapeHtml(String(c.machineIntensity || 2))}/3</span>
+                  ${priceTxt ? `<span class="chip">💶 ${priceTxt}</span>` : ""}
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+                  <span class="stars">${renderStars(c.personalRating)}</span>
+                  <span style="color:var(--muted);">${escapeHtml(c.rebuyStatus || "")}</span>
+                </div>
+                <p class="desc-snippet">${escapeHtml(c.personalNotes || c.roasterDesc || "Aucune note renseignée.")}</p>
               </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
-                <span class="stars">${renderStars(c.personalRating)}</span>
-                <span style="color:var(--muted);">${escapeHtml(c.rebuyStatus || "")}</span>
+              <div class="card-footer">
+                <span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(c.purchasePlace || "")}</span>
+                <div style="display:flex; gap:6px;">
+                  <button class="small" type="button" data-open-detail="${c.id}">Voir</button>
+                  <button class="small" type="button" data-open-edit="${c.id}">Éditer</button>
+                </div>
               </div>
-              <p class="desc-snippet">${escapeHtml(c.personalNotes || c.roasterDesc || "Aucune note renseignée.")}</p>
-            </div>
-            <div class="card-footer">
-              <span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(c.purchasePlace || "")}</span>
-              <div style="display:flex; gap:6px;">
-                <button class="small" onclick="openDetail('${c.id}')">Voir</button>
-                <button class="small" onclick="openForm('${c.id}')">Éditer</button>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-    }
+            </article>`;
+        })
+        .join("");
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function readImageAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+      container.querySelectorAll("[data-open-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetail(btn.dataset.openDetail));
       });
+      container.querySelectorAll("[data-open-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => openForm(btn.dataset.openEdit));
+      });
+    }
+
+    /* =====================================================================
+       FORMULAIRE & DÉTAIL
+       ===================================================================== */
+    function setFormPhotoPreview(dataUrl) {
+      const wrap = document.getElementById("labelPhotoPreviewWrap");
+      const img = document.getElementById("labelPhotoPreview");
+      if (dataUrl) {
+        img.src = dataUrl;
+        wrap.classList.add("visible");
+      } else {
+        img.src = "";
+        wrap.classList.remove("visible");
+      }
     }
 
     function openForm(id = null) {
       const form = document.getElementById("cafeForm");
       form.reset();
       document.getElementById("cafeId").value = "";
-      document.getElementById("labelPhotoPreview").src = "";
-      document.getElementById("labelPhotoPreview").classList.remove("visible");
-      document.getElementById("machinePhotoPreview").src = "";
-      document.getElementById("machinePhotoPreview").classList.remove("visible");
       document.getElementById("purchaseDate").value = new Date().toISOString().slice(0, 10);
       setMachineIntensity(2);
+      setFormPhotoPreview("");
 
       if (id) {
         const c = cafesCache.find((item) => item.id === id);
         if (c) {
-          document.getElementById("formModalTitle").textContent = "Modifier le café";
+          document.getElementById("formModalTitle").textContent = "Modifier la fiche café";
           document.getElementById("cafeId").value = c.id;
           document.getElementById("cafeName").value = c.name || "";
           document.getElementById("roaster").value = c.roaster || "";
@@ -1109,17 +1439,7 @@ self.addEventListener('fetch', (event) => {
           document.getElementById("personalRating").value = String(c.personalRating || 3);
           document.getElementById("rebuyStatus").value = c.rebuyStatus || "À tester / indécis";
           document.getElementById("personalNotes").value = c.personalNotes || "";
-
-          if (c.labelPhoto) {
-            const lp = document.getElementById("labelPhotoPreview");
-            lp.src = c.labelPhoto;
-            lp.classList.add("visible");
-          }
-          if (c.machinePhoto) {
-            const mp = document.getElementById("machinePhotoPreview");
-            mp.src = c.machinePhoto;
-            mp.classList.add("visible");
-          }
+          setFormPhotoPreview(c.labelPhoto || "");
         }
       } else {
         document.getElementById("formModalTitle").textContent = "Ajouter un café";
@@ -1132,151 +1452,36 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("formModal").classList.remove("open");
     }
 
-    function getActiveGeminiModel() {
-      const saved = (localStorage.getItem(LS_MODEL_KEY) || "").trim();
-      if (!saved || saved.startsWith("gemini-2.5")) return DEFAULT_GEMINI_MODEL;
-      return saved;
-    }
-
-    async function callGeminiVision(dataUrl, promptText, schemaObj) {
-      const apiKey = (localStorage.getItem(LS_API_KEY) || "").trim();
-      const model = getActiveGeminiModel();
-      if (!apiKey) {
-        document.getElementById("apiModal").classList.add("open");
-        throw new Error("Ajoute d'abord ta clé API Gemini.");
-      }
-
-      const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl || "");
-      if (!match) throw new Error("Image invalide.");
-
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const body = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { inlineData: { mimeType: match[1], data: match[2] } },
-              { text: promptText }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: schemaObj
-        }
-      };
-
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`Erreur IA (${res.status}) : ${errText.slice(0, 140)}`);
-      }
-
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-      return JSON.parse(rawText);
-    }
-
-    async function analyzeLabelWithAI() {
-      const previewSrc = document.getElementById("labelPhotoPreview").src;
-      if (!previewSrc || !previewSrc.startsWith("data:image/")) {
-        return showToast("Sélectionne d'abord une photo d'étiquette.");
-      }
-      const btn = document.getElementById("btnAnalyzeLabel");
-      btn.disabled = true;
-      btn.textContent = "Analyse en cours...";
-      try {
-        const parsed = await callGeminiVision(
-          previewSrc,
-          "Extrais les informations de cette étiquette de café en français : nom du café, torréfacteur, provenance (pays/région/process), intensité ou niveau de torréfaction, et description/notes du torréfacteur.",
-          {
-            type: "OBJECT",
-            properties: {
-              name: { type: "STRING" },
-              roaster: { type: "STRING" },
-              origin: { type: "STRING" },
-              roastIntensity: { type: "STRING" },
-              roasterDesc: { type: "STRING" }
-            }
-          }
-        );
-        if (parsed.name && !document.getElementById("cafeName").value) document.getElementById("cafeName").value = parsed.name;
-        if (parsed.roaster) document.getElementById("roaster").value = parsed.roaster;
-        if (parsed.origin) document.getElementById("origin").value = parsed.origin;
-        if (parsed.roastIntensity) document.getElementById("roastIntensity").value = parsed.roastIntensity;
-        if (parsed.roasterDesc) document.getElementById("roasterDesc").value = parsed.roasterDesc;
-        showToast("Étiquette analysée ! Vérifie ou complète les champs.");
-      } catch (err) {
-        showToast(err.message || "Impossible d'analyser l'étiquette.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ Analyser l'étiquette (IA)";
-      }
-    }
-
-    async function analyzeMachineWithAI() {
-      const previewSrc = document.getElementById("machinePhotoPreview").src;
-      if (!previewSrc || !previewSrc.startsWith("data:image/")) {
-        return showToast("Sélectionne d'abord une photo de la machine.");
-      }
-      const btn = document.getElementById("btnAnalyzeMachine");
-      btn.disabled = true;
-      btn.textContent = "Lecture machine...";
-      try {
-        const parsed = await callGeminiVision(
-          previewSrc,
-          "Observe cette photo de machine à café et extrais deux informations : 'grindSetting' (réglage de mouture visible ou estimé, court) et 'machineIntensity' (un entier 1, 2 ou 3 correspondant à l'intensité réglée ; par défaut 2 si incertain).",
-          {
-            type: "OBJECT",
-            properties: {
-              grindSetting: { type: "STRING" },
-              machineIntensity: { type: "INTEGER" }
-            }
-          }
-        );
-        if (parsed.grindSetting) document.getElementById("grindSetting").value = parsed.grindSetting;
-        if ([1, 2, 3].includes(Number(parsed.machineIntensity))) {
-          setMachineIntensity(parsed.machineIntensity);
-        }
-        showToast("Réglages machine lus par l'IA.");
-      } catch (err) {
-        showToast(err.message || "Lecture machine impossible, tu peux saisir à la main.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ Lire réglages machine (IA)";
-      }
-    }
-
     function openDetail(id) {
       const c = cafesCache.find((item) => item.id === id);
       if (!c) return;
       currentDetailId = id;
       document.getElementById("detailTitle").textContent = c.name;
 
-      const photosHtml = (c.labelPhoto || c.machinePhoto)
-        ? `<div class="detail-photos">
-            ${c.labelPhoto ? `<figure><img src="${c.labelPhoto}" alt="Étiquette" /><figcaption>Étiquette / paquet</figcaption></figure>` : ""}
-            ${c.machinePhoto ? `<figure><img src="${c.machinePhoto}" alt="Machine" /><figcaption>Machine à café</figcaption></figure>` : ""}
-          </div>`
+      const photoHtml = c.labelPhoto
+        ? `<figure class="detail-photo-box">
+             <img src="${c.labelPhoto}" alt="Photo souvenir de l'étiquette ${escapeHtml(c.name)}" />
+             <figcaption>Photo souvenir de l'étiquette / paquet</figcaption>
+           </figure>`
         : "";
 
+      const priceDisplay = c.purchasePrice !== null && c.purchasePrice !== undefined && c.purchasePrice !== ""
+        ? `${Number(c.purchasePrice).toFixed(2)} €`
+        : "—";
+      const weightDisplay = c.weightGrams ? `${c.weightGrams} g` : "—";
+
       document.getElementById("detailBody").innerHTML = `
-        ${photosHtml}
+        ${photoHtml}
         <div class="section-box">
-          <h3>Infos café</h3>
+          <h3>Informations du café</h3>
           <p style="margin:0 0 6px;"><strong>Torréfacteur :</strong> ${escapeHtml(c.roaster || "—")}</p>
           <p style="margin:0 0 6px;"><strong>Provenance :</strong> ${escapeHtml(c.origin || "—")}</p>
           <p style="margin:0 0 6px;"><strong>Intensité / Torréfaction :</strong> ${escapeHtml(c.roastIntensity || "—")}</p>
-          <p style="margin:0;"><strong>Description :</strong> ${escapeHtml(c.roasterDesc || "—")}</p>
+          <p style="margin:0;"><strong>Description torréfacteur :</strong> ${escapeHtml(c.roasterDesc || "—")}</p>
         </div>
         <div class="section-box">
           <h3>Achat &amp; réglages machine</h3>
-          <p style="margin:0 0 6px;"><strong>Lieu :</strong> ${escapeHtml(c.purchasePlace || "—")} • <strong>Prix :</strong> ${c.purchasePrice ? Number(c.purchasePrice).toFixed(2) + " €" : "—"} • <strong>Date :</strong> ${escapeHtml(c.purchaseDate || "—")}</p>
+          <p style="margin:0 0 6px;"><strong>Lieu :</strong> ${escapeHtml(c.purchasePlace || "—")} • <strong>Prix :</strong> ${escapeHtml(priceDisplay)} • <strong>Poids :</strong> ${escapeHtml(weightDisplay)} • <strong>Date :</strong> ${escapeHtml(c.purchaseDate || "—")}</p>
           <p style="margin:0;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")} • <strong>Intensité machine :</strong> ${escapeHtml(String(c.machineIntensity || 2))} / 3</p>
         </div>
         <div class="section-box">
@@ -1288,8 +1493,12 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("detailModal").classList.add("open");
     }
 
+    /* =====================================================================
+       EXPORT / IMPORT JSON
+       ===================================================================== */
     function exportJson() {
-      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), cafes: cafesCache }, null, 2);
+      const cleanList = cafesCache.map(stripLocalFlags);
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), cafes: cleanList }, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1304,31 +1513,32 @@ self.addEventListener('fetch', (event) => {
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cafes) ? parsed.cafes : []);
-        if (!list.length) return showToast("Aucun café trouvé dans ce fichier JSON.");
-        for (const item of list) {
-          const clean = {
-            ...item,
-            id: item.id || ("cafe-" + Math.random().toString(36).slice(2, 9)),
-            updatedAt: item.updatedAt || Date.now()
-          };
-          await idbPut(clean);
+        const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.cafes) ? parsed.cafes : [];
+        if (!list.length) {
+          showToast("Aucun café trouvé dans ce fichier JSON.");
+          return;
         }
-        cafesCache = await idbGetAll();
-        syncLocalStorageBackup(cafesCache);
-        renderCafes();
-        requestPersistentStorage();
-        showToast(`${list.length} café(s) importé(s) avec succès.`);
+        for (const item of list) {
+          const clean = stripLocalFlags({
+            ...item,
+            id: item.id || `cafe-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            machineIntensity: [1, 2, 3].includes(Number(item.machineIntensity)) ? Number(item.machineIntensity) : 2,
+            updatedAt: item.updatedAt || Date.now()
+          });
+          await saveCafeToStorage(clean);
+        }
+        showToast(`${list.length} café(s) importé(s).`);
       } catch (_) {
         showToast("Fichier JSON invalide.");
       }
     }
 
+    /* =====================================================================
+       INITIALISATION & ÉVÉNEMENTS
+       ===================================================================== */
     async function initApp() {
       document.getElementById("manifestPreview").textContent = MANIFEST_CONTENT;
       document.getElementById("swPreview").textContent = SW_CONTENT;
-      localStorage.setItem(LS_MODEL_KEY, getActiveGeminiModel());
-      updateAiStatusBadge();
 
       try {
         cafesCache = await idbGetAll();
@@ -1352,8 +1562,10 @@ self.addEventListener('fetch', (event) => {
       }
 
       renderCafes();
-      requestPersistentStorage();
+      await updateStorageStrip();
+      await connectFirebaseSync(false);
 
+      // Formulaire café
       document.getElementById("btnNewCafe").addEventListener("click", () => openForm(null));
       document.getElementById("closeFormModal").addEventListener("click", closeForm);
       document.getElementById("cancelFormBtn").addEventListener("click", closeForm);
@@ -1365,62 +1577,57 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("labelPhotoInput").addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        const url = await readImageAsDataUrl(file);
-        const img = document.getElementById("labelPhotoPreview");
-        img.src = url;
-        img.classList.add("visible");
+        try {
+          const compressed = await compressImageToBase64(file, 1000, 0.76);
+          setFormPhotoPreview(compressed);
+          showToast("Photo souvenir ajoutée.");
+        } catch (_) {
+          showToast("Impossible de charger cette image.");
+        }
       });
 
-      document.getElementById("machinePhotoInput").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const url = await readImageAsDataUrl(file);
-        const img = document.getElementById("machinePhotoPreview");
-        img.src = url;
-        img.classList.add("visible");
+      document.getElementById("removeLabelPhotoBtn").addEventListener("click", () => {
+        document.getElementById("labelPhotoInput").value = "";
+        setFormPhotoPreview("");
       });
-
-      document.getElementById("btnAnalyzeLabel").addEventListener("click", analyzeLabelWithAI);
-      document.getElementById("btnAnalyzeMachine").addEventListener("click", analyzeMachineWithAI);
 
       document.getElementById("cafeForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const existingId = document.getElementById("cafeId").value;
         const prev = existingId ? cafesCache.find((x) => x.id === existingId) : null;
-
-        const labelPreview = document.getElementById("labelPhotoPreview");
-        const machinePreview = document.getElementById("machinePhotoPreview");
+        const previewImg = document.getElementById("labelPhotoPreview");
+        const hasPhoto = document.getElementById("labelPhotoPreviewWrap").classList.contains("visible");
 
         const cafeObj = {
-          id: existingId || ("cafe-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6)),
+          id: existingId || `cafe-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           name: document.getElementById("cafeName").value.trim(),
           roaster: document.getElementById("roaster").value.trim(),
           origin: document.getElementById("origin").value.trim(),
           roastIntensity: document.getElementById("roastIntensity").value.trim(),
           roasterDesc: document.getElementById("roasterDesc").value.trim(),
           purchasePlace: document.getElementById("purchasePlace").value.trim(),
-          purchasePrice: document.getElementById("purchasePrice").value ? Number(document.getElementById("purchasePrice").value) : null,
+          purchasePrice: document.getElementById("purchasePrice").value !== "" ? Number(document.getElementById("purchasePrice").value) : null,
           purchaseDate: document.getElementById("purchaseDate").value,
-          weightGrams: document.getElementById("weightGrams").value ? Number(document.getElementById("weightGrams").value) : null,
+          weightGrams: document.getElementById("weightGrams").value !== "" ? Number(document.getElementById("weightGrams").value) : null,
           grindSetting: document.getElementById("grindSetting").value.trim(),
           machineIntensity: Number(document.getElementById("machineIntensity").value) || 2,
           personalRating: Number(document.getElementById("personalRating").value) || 3,
           rebuyStatus: document.getElementById("rebuyStatus").value,
           personalNotes: document.getElementById("personalNotes").value.trim(),
-          labelPhoto: labelPreview.classList.contains("visible") ? labelPreview.src : (prev?.labelPhoto || ""),
-          machinePhoto: machinePreview.classList.contains("visible") ? machinePreview.src : (prev?.machinePhoto || ""),
+          labelPhoto: hasPhoto ? previewImg.src : "",
           updatedAt: Date.now()
         };
 
-        await idbPut(cafeObj);
-        cafesCache = await idbGetAll();
-        syncLocalStorageBackup(cafesCache);
-        renderCafes();
-        requestPersistentStorage();
+        if (!cafeObj.labelPhoto && prev && hasPhoto) {
+          cafeObj.labelPhoto = prev.labelPhoto || "";
+        }
+
+        const synced = await saveCafeToStorage(cafeObj);
         closeForm();
-        showToast("Café enregistré !");
+        showToast(synced ? "Café enregistré et synchronisé !" : "Café enregistré en local.");
       });
 
+      // Modale détail
       document.getElementById("closeDetailModal").addEventListener("click", () => {
         document.getElementById("detailModal").classList.remove("open");
       });
@@ -1433,41 +1640,86 @@ self.addEventListener('fetch', (event) => {
 
       document.getElementById("detailDeleteBtn").addEventListener("click", async () => {
         if (!currentDetailId) return;
-        await idbDelete(currentDetailId);
-        cafesCache = await idbGetAll();
-        syncLocalStorageBackup(cafesCache);
-        renderCafes();
-        requestPersistentStorage();
+        await deleteCafeFromStorage(currentDetailId);
         document.getElementById("detailModal").classList.remove("open");
         showToast("Café supprimé.");
       });
 
+      // Recherche, filtre et tri
       document.getElementById("searchInput").addEventListener("input", renderCafes);
       document.getElementById("filterIntensity").addEventListener("change", renderCafes);
       document.getElementById("sortSelect").addEventListener("change", renderCafes);
 
-      document.getElementById("btnApiKey").addEventListener("click", () => {
-        document.getElementById("geminiApiKeyInput").value = localStorage.getItem(LS_API_KEY) || "";
-        document.getElementById("geminiModelSelect").value = getActiveGeminiModel();
-        document.getElementById("apiModal").classList.add("open");
-      });
-      document.getElementById("closeApiModal").addEventListener("click", () => {
-        document.getElementById("apiModal").classList.remove("open");
-      });
-      document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
-        localStorage.setItem(LS_API_KEY, document.getElementById("geminiApiKeyInput").value.trim());
-        localStorage.setItem(LS_MODEL_KEY, document.getElementById("geminiModelSelect").value);
-        updateAiStatusBadge();
-        document.getElementById("apiModal").classList.remove("open");
-        showToast("Configuration IA enregistrée.");
-      });
-      document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
-        localStorage.removeItem(LS_API_KEY);
-        document.getElementById("geminiApiKeyInput").value = "";
-        updateAiStatusBadge();
-        showToast("Clé IA effacée.");
+      // Modale Synchronisation Cloud (Firebase)
+      const syncMsgBox = document.getElementById("syncActionMessage");
+      document.getElementById("btnSyncConfig").addEventListener("click", () => {
+        document.getElementById("sharedCarnetCode").value = localStorage.getItem(LS_CARNET_CODE_KEY) || DEFAULT_CARNET_CODE;
+        document.getElementById("firebaseConfigInput").value = localStorage.getItem(LS_FB_CONFIG_KEY) || "";
+        syncMsgBox.style.display = "none";
+        document.getElementById("syncModal").classList.add("open");
       });
 
+      document.getElementById("closeSyncModal").addEventListener("click", () => {
+        document.getElementById("syncModal").classList.remove("open");
+      });
+
+      document.getElementById("saveSyncConfigBtn").addEventListener("click", async () => {
+        const codeVal = (document.getElementById("sharedCarnetCode").value || DEFAULT_CARNET_CODE).trim();
+        const cfgVal = document.getElementById("firebaseConfigInput").value.trim();
+
+        if (!cfgVal) {
+          localStorage.removeItem(LS_FB_CONFIG_KEY);
+          localStorage.setItem(LS_CARNET_CODE_KEY, codeVal);
+          await connectFirebaseSync(true);
+          document.getElementById("syncModal").classList.remove("open");
+          return;
+        }
+
+        try {
+          const parsed = parseFirebaseConfigInput(cfgVal);
+          if (!parsed || !parsed.projectId || !parsed.apiKey) {
+            throw new Error("Il manque apiKey ou projectId dans la configuration.");
+          }
+          localStorage.setItem(LS_CARNET_CODE_KEY, codeVal);
+          localStorage.setItem(LS_FB_CONFIG_KEY, JSON.stringify(parsed, null, 2));
+          await connectFirebaseSync(true);
+          document.getElementById("syncModal").classList.remove("open");
+        } catch (err) {
+          syncMsgBox.style.display = "block";
+          syncMsgBox.textContent = `Configuration non reconnue : ${err.message}`;
+        }
+      });
+
+      document.getElementById("pushLocalToCloudBtn").addEventListener("click", async () => {
+        const colRef = getCloudCollectionRef();
+        if (!colRef) {
+          syncMsgBox.style.display = "block";
+          syncMsgBox.textContent = "Enregistre d'abord une configuration Firebase valide pour envoyer tes cafés locaux.";
+          return;
+        }
+        try {
+          for (const item of cafesCache) {
+            await setDoc(doc(colRef, item.id), stripLocalFlags(item));
+          }
+          syncMsgBox.style.display = "block";
+          syncMsgBox.textContent = `${cafesCache.length} café(s) local(aux) envoyé(s) vers le carnet partagé « ${getSharedCarnetCode()} ».`;
+          showToast("Cafés locaux envoyés vers le cloud.");
+        } catch (err) {
+          syncMsgBox.style.display = "block";
+          syncMsgBox.textContent = `Envoi impossible : ${err.message}`;
+        }
+      });
+
+      document.getElementById("clearSyncConfigBtn").addEventListener("click", async () => {
+        localStorage.removeItem(LS_FB_CONFIG_KEY);
+        document.getElementById("firebaseConfigInput").value = "";
+        await connectFirebaseSync(false);
+        syncMsgBox.style.display = "block";
+        syncMsgBox.textContent = "Synchronisation cloud désactivée. L'application fonctionne en local pur.";
+        showToast("Mode local seul activé.");
+      });
+
+      // Export / Import JSON
       document.getElementById("btnExport").addEventListener("click", exportJson);
       document.getElementById("btnImport").addEventListener("click", () => {
         document.getElementById("importFileInput").click();
@@ -1478,6 +1730,7 @@ self.addEventListener('fetch', (event) => {
         e.target.value = "";
       });
 
+      // Modale PWA & GitHub
       document.getElementById("btnPwaHelp").addEventListener("click", () => {
         document.getElementById("pwaModal").classList.add("open");
       });
@@ -1488,14 +1741,23 @@ self.addEventListener('fetch', (event) => {
         document.getElementById("pwaModal").classList.remove("open");
       });
       document.getElementById("copyManifestBtn").addEventListener("click", async () => {
-        await navigator.clipboard?.writeText(MANIFEST_CONTENT);
-        showToast("manifest.json copié !");
+        try {
+          await navigator.clipboard.writeText(MANIFEST_CONTENT);
+          showToast("manifest.json copié !");
+        } catch (_) {
+          showToast("Copie impossible automatiquement.");
+        }
       });
       document.getElementById("copySwBtn").addEventListener("click", async () => {
-        await navigator.clipboard?.writeText(SW_CONTENT);
-        showToast("sw.js copié !");
+        try {
+          await navigator.clipboard.writeText(SW_CONTENT);
+          showToast("sw.js copié !");
+        } catch (_) {
+          showToast("Copie impossible automatiquement.");
+        }
       });
 
+      // Service Worker PWA
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
