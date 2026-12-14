@@ -816,6 +816,11 @@ main{padding-top:20px}
  .library-purchase{max-width:57%}
 }
 
+
+.photo-choice-row{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 4px}
+.photo-choice-btn{flex:1;min-width:145px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px}
+@media(max-width:520px){.photo-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.photo-choice-btn{min-width:0;padding:10px 8px;font-size:.82rem}}
+
 </style>
 </head>
 <body>
@@ -868,9 +873,14 @@ main{padding-top:20px}
           <h3>1. Informations du café &amp; photo souvenir</h3>
           <div class="form-grid">
             <div class="field span-2">
-              <label for="labelPhotoInput">Photo souvenir de l'étiquette / paquet (optionnel)</label>
-              <input type="file" id="labelPhotoInput" accept="image/*" capture="environment" />
-              <p class="help-text">La photo est compressée automatiquement pour rester légère en local et en synchronisation.</p>
+              <label>Photo souvenir de l'étiquette / paquet (optionnel)</label>
+              <div class="photo-choice-row">
+                <button type="button" class="secondary-action photo-choice-btn" id="takePhotoBtn">📷 Prendre une photo</button>
+                <button type="button" class="secondary-action photo-choice-btn" id="choosePhotoBtn">▧ Pellicule / Fichiers</button>
+              </div>
+              <input type="file" id="labelPhotoInput" accept="image/*" hidden />
+              <input type="file" id="cameraPhotoInput" accept="image/*" capture="environment" hidden />
+              <p class="help-text">Tu peux prendre une photo avec l'appareil, choisir une image dans Photos ou sélectionner un fichier image sur ton iPhone.</p>
               <div class="photo-preview-wrap" id="labelPhotoPreviewWrap">
                 <img id="labelPhotoPreview" class="photo-preview" alt="Aperçu souvenir de l'étiquette" />
                 <button type="button" class="danger small" id="removeLabelPhotoBtn">Retirer la photo</button>
@@ -1613,20 +1623,30 @@ self.addEventListener('fetch', (event) => {
       document.querySelectorAll("#espressoIntensityGroup .intensity-btn").forEach(btn=>btn.addEventListener("click",()=>setMachineIntensity(btn.dataset.val)));
       document.querySelectorAll("#longIntensityGroup .intensity-btn").forEach(btn=>btn.addEventListener("click",()=>setIntensity("longIntensityGroup","longIntensity",btn.dataset.val)));
 
-      document.getElementById("labelPhotoInput").addEventListener("change", async (e) => {
+      const photoPicker = document.getElementById("labelPhotoInput");
+      const cameraPicker = document.getElementById("cameraPhotoInput");
+      document.getElementById("takePhotoBtn").addEventListener("click", () => cameraPicker.click());
+      document.getElementById("choosePhotoBtn").addEventListener("click", () => photoPicker.click());
+      async function handleSelectedPhoto(e) {
         const file = e.target.files?.[0];
         if (!file) return;
         try {
+          if (!file.type.startsWith("image/")) throw new Error("not-image");
           const compressed = await compressImageToBase64(file, 1000, 0.76);
           setFormPhotoPreview(compressed);
           showToast("Photo souvenir ajoutée.");
         } catch (_) {
-          showToast("Impossible de charger cette image.");
+          showToast("Impossible de charger cette image. Choisis un fichier photo (JPG, PNG, HEIC…).");
+        } finally {
+          e.target.value = "";
         }
-      });
+      }
+      photoPicker.addEventListener("change", handleSelectedPhoto);
+      cameraPicker.addEventListener("change", handleSelectedPhoto);
 
       document.getElementById("removeLabelPhotoBtn").addEventListener("click", () => {
-        document.getElementById("labelPhotoInput").value = "";
+        photoPicker.value = "";
+        cameraPicker.value = "";
         setFormPhotoPreview("");
       });
 
