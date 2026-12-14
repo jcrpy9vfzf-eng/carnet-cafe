@@ -775,7 +775,7 @@ main{padding-top:20px}
 .library-topline .atelier-status{margin:0 0 15px;padding:7px 10px;box-shadow:none;border-radius:10px;font-size:.74rem;background:#fff}
 .library-search-row{margin-bottom:10px}
 .library-search-row input{border-radius:12px;min-height:46px;background:#fff}
-.controls.atelier-controls{display:none}
+.library-advanced{margin:0 0 8px}.library-advanced summary{font-size:.76rem;color:#64736a;cursor:pointer;padding:5px 2px}.library-advanced[open] .controls.atelier-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}.library-advanced select{font-size:.78rem;padding:8px 9px;min-width:0}
 .library-filter-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
 .library-filter-row::-webkit-scrollbar{display:none}
 .library-filter{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;background:#fff;color:#536158;padding:7px 12px;font-size:.77rem;min-height:34px}
@@ -834,18 +834,18 @@ main{padding-top:20px}
         <button class="home-action-card" type="button" id="homeAddEntry"><span class="action-icon">↗</span><strong>Achat / cadeau</strong><small>Enregistrer une entrée</small></button>
         <button class="home-action-card" type="button" id="homeQuickTasting"><span class="action-icon">☕</span><strong>Dégustation</strong><small>Noter une tasse</small></button>
       </div>
-      <div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div>
+      
       <div class="metric-grid" id="homeMetrics"></div>
       <div class="section-heading"><h2>Derniers cafés</h2><button class="text-action" type="button" data-go-page="library">Toute la collection →</button></div>
       <div id="homeCafes" class="grid-cafes"></div>
     </section>
     <section class="app-page active" id="page-library"><div class="library-topline"><div class="page-heading"><h2>Ma bibliothèque</h2><button type="button" class="primary" id="libraryAddBtn">＋ Café</button></div><div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div></div>
-      <div class="library-search-row"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" />
+      <div class="library-search-row"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" /></div><details class="library-advanced"><summary>Filtres avancés</summary><div class="controls atelier-controls">
       <select id="filterRoaster" aria-label="Filtrer par torréfacteur"><option value="">Tous les torréfacteurs</option></select><select id="filterOrigin" aria-label="Filtrer par origine"><option value="">Toutes les origines</option></select>
       <select id="filterRating" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="5">5 étoiles</option><option value="4">4 étoiles et +</option><option value="3">3 étoiles et +</option><option value="2">2 étoiles et +</option></select>
       <select id="filterAroma" aria-label="Filtrer par profil aromatique"><option value="">Tous les profils aromatiques</option></select>
       <select id="filterIntensity" aria-label="Filtrer par intensité espresso"><option value="">Toutes intensités espresso</option><option value="1">Intensité espresso 1</option><option value="2">Intensité espresso 2</option><option value="3">Intensité espresso 3</option></select>
-      <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div><div class="library-filter-row" aria-label="Filtrer par envie de rachat"><button type="button" class="library-filter active" data-rebuy-filter="all">Tous</button><button type="button" class="library-filter" data-rebuy-filter="Oui, à racheter">À racheter</button><button type="button" class="library-filter" data-rebuy-filter="Non merci">Pas pour moi</button><button type="button" class="library-filter" data-rebuy-filter="À tester / indécis">À redécouvrir</button></div>
+      <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div></details><div class="library-filter-row" aria-label="Filtrer par envie de rachat"><button type="button" class="library-filter active" data-rebuy-filter="all">Tous</button><button type="button" class="library-filter" data-rebuy-filter="Oui, à racheter">À racheter</button><button type="button" class="library-filter" data-rebuy-filter="Non merci">Pas pour moi</button><button type="button" class="library-filter" data-rebuy-filter="À tester / indécis">À redécouvrir</button></div>
       <div id="cafesContainer" class="grid-cafes library-grid"></div>
     </section>
     <section class="app-page" id="page-purchases"><div class="page-heading"><h2>Journal</h2><div class="journal-actions"><button type="button" class="secondary-action" id="newEntryBtn">＋ Achat / cadeau</button><button type="button" class="primary" id="newTastingBtn">＋ Dégustation</button></div></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
