@@ -1740,9 +1740,13 @@ self.addEventListener('fetch', (event) => {
             await signOut(fbAuth);
             showToast("Déconnexion effectuée.");
           } else {
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-            if (isIOS) { await signInWithRedirect(fbAuth, googleProvider); }
-            else { await signInWithPopup(fbAuth, googleProvider); }
+            // Sur l'app installée iOS, le flux redirect utilise le domaine
+            // firebaseapp.com dans un contexte tiers et peut perdre son état
+            // de session. Le popup évite ce mécanisme de redirection.
+            const credential = await signInWithPopup(fbAuth, googleProvider);
+            fbUser = credential.user || fbAuth.currentUser || null;
+            updateAccountButton();
+            if (fbUser) watchUserCollection(fbUser);
           }
         } catch (error) {
           console.error("Google sign-in error:", error);
