@@ -1222,7 +1222,7 @@ self.addEventListener('fetch', (event) => {
             ? `${Number(c.purchasePrice).toFixed(2)} €`
             : "";
           return `
-            <article class="card">
+            <article class="card coffee-card" data-card-id="${escapeHtml(c.id)}" tabindex="0" role="button" aria-label="Ouvrir ${escapeHtml(c.name)}">
               <div class="card-cover">
                 ${c.labelPhoto ? `<img src="${c.labelPhoto}" alt="Souvenir étiquette ${escapeHtml(c.name)}" />` : ""}
                 <div class="card-cover-content">
@@ -1245,23 +1245,11 @@ self.addEventListener('fetch', (event) => {
                 </div>
                 <p class="desc-snippet">${escapeHtml(c.personalNotes || c.roasterDesc || "Aucune note renseignée.")}</p>
               </div>
-              <div class="card-footer">
-                <span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(c.purchasePlace || "")}</span>
-                <div style="display:flex; gap:6px;">
-                  <button class="small" type="button" data-open-detail="${c.id}">Voir</button>
-                  <button class="small" type="button" data-open-edit="${c.id}">Éditer</button>
-                </div>
-              </div>
-            </article>`;
+              <div class="card-footer"><span class="stars">${renderStars(c.personalRating)}</span><span class="card-price">${getPricePerKg(c) ? money(getPricePerKg(c)) + "/kg" : ""}</span></div>         </article>`;
         })
         .join("");
 
-      container.querySelectorAll("[data-open-detail]").forEach((btn) => {
-        btn.addEventListener("click", () => openDetail(btn.dataset.openDetail));
-      });
-      container.querySelectorAll("[data-open-edit]").forEach((btn) => {
-        btn.addEventListener("click", () => openForm(btn.dataset.openEdit));
-      });
+      container.querySelectorAll("[data-card-id]").forEach((card) => { const open = () => openDetail(card.dataset.cardId); card.addEventListener("click", open); card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }); });
     }
 
     /* =====================================================================
@@ -1422,7 +1410,7 @@ self.addEventListener('fetch', (event) => {
     function renderStats(){const months=Number(document.getElementById("statsPeriod").value)||12,now=new Date(),start=new Date(now.getFullYear(),now.getMonth()-months+1,1),es=allEntries().filter(e=>e.date&&new Date(e.date+"T12:00:00")>=start&&new Date(e.date+"T12:00:00")<=now),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),paidGrams=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.grams)||0),0);document.getElementById("statsMetrics").innerHTML="<div class=\"metric-card\"><small>Quantité entrée</small><strong>"+(grams/1000).toFixed(2).replace(".",",")+" kg</strong><span>achats + cadeaux</span></div><div class=\"metric-card\"><small>Dépenses</small><strong>"+money(spent)+"</strong><span>sur la période</span></div><div class=\"metric-card\"><small>Prix moyen pondéré</small><strong>"+(paidGrams?money(spent/(paidGrams/1000))+"/kg":"—")+"</strong><span>achats payants renseignés</span></div>";const vals=[];for(let i=months-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),g=es.filter(e=>(e.date||"").slice(0,7)===key).reduce((n,e)=>n+(Number(e.grams)||0),0);vals.push({label:d.toLocaleDateString("fr-FR",{month:"short"}),g});}const max=Math.max(1,...vals.map(v=>v.g));document.getElementById("monthlyChart").innerHTML=vals.map(v=>"<div class=\"chart-month\" title=\""+v.g+" g\"><div class=\"chart-bar\" style=\"height:"+Math.max(3,v.g/max*130)+"px\"></div><small>"+escapeHtml(v.label)+"</small></div>").join("");}
     document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
     document.querySelectorAll("[data-go-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goPage)));
-    document.getElementById("homeAddCafe").addEventListener("click",()=>openForm(null));document.getElementById("libraryAddCafe").addEventListener("click",()=>openForm(null));
+    
     document.getElementById("newEntryBtn").addEventListener("click",()=>openEntryModal());document.getElementById("closeEntryModal").addEventListener("click",closeEntryModal);document.getElementById("cancelEntryBtn").addEventListener("click",closeEntryModal);document.getElementById("statsPeriod").addEventListener("change",renderStats);
     document.getElementById("entryType").addEventListener("change",e=>{if(e.target.value==="gift")document.getElementById("entryPrice").value="0";});
     document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:Number(document.getElementById("entryPrice").value),source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){closeEntryModal();renderPurchases();renderStats();showToast("Entrée ajoutée à l'historique.");}});
