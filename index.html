@@ -1546,6 +1546,7 @@ self.addEventListener('fetch', (event) => {
           espressoIntensity: Number(document.getElementById("espressoIntensity").value) || 2,
           longIntensity: Number(document.getElementById("longIntensity").value) || 2,
           entries: prev?.entries || [],
+          tastings: prev?.tastings || [],
           personalRating: Number(document.getElementById("personalRating").value) || 3,
           rebuyStatus: document.getElementById("rebuyStatus").value,
           personalNotes: document.getElementById("personalNotes").value.trim(),
