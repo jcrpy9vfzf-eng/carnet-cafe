@@ -1165,9 +1165,9 @@ self.addEventListener('fetch', (event) => {
       updateSyncStrip("Synchronisation en cours…", "info");
       const colRef = collection(fbDb, "users", user.uid, "coffees");
       unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
-        cafesCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        cafesCache = snapshot.docs.map((item) => normalizeCafe({ id: item.id, ...item.data() }));
         cafesCache.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        renderCafes();
+        renderCafes();renderHome();renderPurchases();renderStats();
         updateStorageStrip();
         updateSyncStrip("Synchronisé avec Google", "ok");
       }, (error) => {
@@ -1205,13 +1205,9 @@ self.addEventListener('fetch', (event) => {
     /* =====================================================================
        AFFICHAGE & FILTRES
        ===================================================================== */
-    function setMachineIntensity(val) {
-      const num = ["1", "2", "3"].includes(String(val)) ? String(val) : "2";
-      document.getElementById("machineIntensity").value = num;
-      document.querySelectorAll("#machineIntensityGroup .intensity-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.val === num);
-      });
-    }
+    function setIntensity(groupId,inputId,val){const num=["1","2","3"].includes(String(val))?String(val):"2";document.getElementById(inputId).value=num;document.querySelectorAll("#"+groupId+" .intensity-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.val===num));}
+    function setMachineIntensity(val){setIntensity("espressoIntensityGroup","espressoIntensity",val);}
+    function normalizeCafe(c){const entries=Array.isArray(c.entries)?c.entries.slice():[];if(!entries.length&&(c.purchaseDate||c.weightGrams||c.purchasePrice)){entries.push({id:"legacy-"+c.id,date:c.purchaseDate||"",type:"purchase",grams:Number(c.weightGrams)||0,price:Number(c.purchasePrice)||0,source:c.purchasePlace||"",note:"Entrée reprise de l'ancienne fiche"});}return {...c,entries,espressoIntensity:Number(c.espressoIntensity||c.machineIntensity||2),longIntensity:Number(c.longIntensity||c.machineIntensity||2)};}
 
     function renderStars(n) {
       const r = Math.min(5, Math.max(1, Number(n) || 3));
@@ -1225,7 +1221,7 @@ self.addEventListener('fetch', (event) => {
       const sortBy = document.getElementById("sortSelect").value;
 
       const filtered = cafesCache.filter((c) => {
-        if (intensityFilter && String(c.machineIntensity) !== intensityFilter) return false;
+        if (intensityFilter && String(c.espressoIntensity || c.machineIntensity || 2) !== intensityFilter) return false;
         if (!q) return true;
         const hay = [
           c.name,
@@ -1278,8 +1274,9 @@ self.addEventListener('fetch', (event) => {
                 <div class="meta-row">
                   ${c.origin ? `<span class="chip">🌍 ${escapeHtml(c.origin)}</span>` : ""}
                   <span class="chip">⚙️ Mouture : ${escapeHtml(c.grindSetting || "—")}</span>
-                  <span class="chip">⚡ Intensité ${escapeHtml(String(c.machineIntensity || 2))}/3</span>
-                  ${priceTxt ? `<span class="chip">💶 ${priceTxt}</span>` : ""}
+                  <span class="chip">⚡ Espresso ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3</span>
+                  <span class="chip">☕ Long ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</span>
+                  <span class="chip">↗ ${(c.entries || []).length} entrée(s)</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
                   <span class="stars">${renderStars(c.personalRating)}</span>
@@ -1327,6 +1324,7 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("cafeId").value = "";
       document.getElementById("purchaseDate").value = new Date().toISOString().slice(0, 10);
       setMachineIntensity(2);
+      setIntensity("longIntensityGroup","longIntensity",2);
       setFormPhotoPreview("");
 
       if (id) {
@@ -1344,7 +1342,8 @@ self.addEventListener('fetch', (event) => {
           document.getElementById("purchaseDate").value = c.purchaseDate || "";
           document.getElementById("weightGrams").value = c.weightGrams ?? "";
           document.getElementById("grindSetting").value = c.grindSetting || "";
-          setMachineIntensity(c.machineIntensity || 2);
+          setMachineIntensity(c.espressoIntensity || c.machineIntensity || 2);
+          setIntensity("longIntensityGroup","longIntensity",c.longIntensity || c.machineIntensity || 2);
           document.getElementById("personalRating").value = String(c.personalRating || 3);
           document.getElementById("rebuyStatus").value = c.rebuyStatus || "À tester / indécis";
           document.getElementById("personalNotes").value = c.personalNotes || "";
@@ -1379,6 +1378,7 @@ self.addEventListener('fetch', (event) => {
         : "—";
       const weightDisplay = c.weightGrams ? `${c.weightGrams} g` : "—";
 
+      const cafeEntries=normalizeCafe(c).entries;
       document.getElementById("detailBody").innerHTML = `
         ${photoHtml}
         <div class="section-box">
@@ -1390,8 +1390,10 @@ self.addEventListener('fetch', (event) => {
         </div>
         <div class="section-box">
           <h3>Achat &amp; réglages machine</h3>
-          <p style="margin:0 0 6px;"><strong>Lieu :</strong> ${escapeHtml(c.purchasePlace || "—")} • <strong>Prix :</strong> ${escapeHtml(priceDisplay)} • <strong>Poids :</strong> ${escapeHtml(weightDisplay)} • <strong>Date :</strong> ${escapeHtml(c.purchaseDate || "—")}</p>
-          <p style="margin:0;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")} • <strong>Intensité machine :</strong> ${escapeHtml(String(c.machineIntensity || 2))} / 3</p>
+          <p style="margin:0 0 6px;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")}</p>
+          <p style="margin:0;"><strong>Intensité espresso :</strong> ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3 • <strong>Intensité café long :</strong> ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</p>
+          <h3 style="margin-top:14px">Historique des achats &amp; cadeaux</h3>
+          <div class="entry-list">${cafeEntries.length ? cafeEntries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>`<div class="entry-row"><div><strong>${e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat"}</strong><small>${escapeHtml(e.date||"Date inconnue")} · ${escapeHtml(e.source||"Origine non précisée")}</small></div><div class="entry-meta">${Number(e.grams)||0} g<br><small>${e.type==="gift"?"Offert":(e.price==null?"Prix non renseigné":Number(e.price).toFixed(2)+" €")}</small></div></div>`).join("") : "<p class=\"help-text\">Aucune entrée enregistrée.</p>"}</div>
         </div>
         <div class="section-box">
           <h3>Notes personnelles</h3>
@@ -1431,7 +1433,9 @@ self.addEventListener('fetch', (event) => {
           const clean = stripLocalFlags({
             ...item,
             id: item.id || `cafe-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            machineIntensity: [1, 2, 3].includes(Number(item.machineIntensity)) ? Number(item.machineIntensity) : 2,
+            espressoIntensity: [1,2,3].includes(Number(item.espressoIntensity || item.machineIntensity)) ? Number(item.espressoIntensity || item.machineIntensity) : 2,
+            longIntensity: [1,2,3].includes(Number(item.longIntensity || item.machineIntensity)) ? Number(item.longIntensity || item.machineIntensity) : 2,
+            entries: Array.isArray(item.entries) ? item.entries : [],
             updatedAt: item.updatedAt || Date.now()
           });
           await saveCafeToStorage(clean);
@@ -1441,6 +1445,23 @@ self.addEventListener('fetch', (event) => {
         showToast("Fichier JSON invalide.");
       }
     }
+
+    
+    /* Achats, cadeaux et statistiques : les deux accès alimentent le même historique */
+    const allEntries=()=>cafesCache.flatMap(c=>normalizeCafe(c).entries.map(e=>({...e,coffeeId:c.id,coffeeName:c.name,roaster:c.roaster}))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+    function setPage(name){document.querySelectorAll(".app-page").forEach(el=>el.classList.toggle("active",el.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="purchases")renderPurchases();if(name==="stats")renderStats();}
+    function openEntryModal(coffeeId){const sel=document.getElementById("entryCoffeeId");sel.innerHTML=cafesCache.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr")).map(c=>"<option value=\""+escapeHtml(c.id)+"\">"+escapeHtml(c.name)+" — "+escapeHtml(c.roaster||"torréfacteur inconnu")+"</option>").join("");if(!cafesCache.length){showToast("Ajoute d'abord un café à ta bibliothèque.");setPage("library");return;}document.getElementById("entryForm").reset();sel.value=coffeeId||cafesCache[0].id;document.getElementById("entryDate").value=new Date().toISOString().slice(0,10);document.getElementById("entryModal").classList.add("open");}
+    function closeEntryModal(){document.getElementById("entryModal").classList.remove("open");}
+    function renderHome(){const es=allEntries();document.getElementById("homeMetrics").innerHTML="<div class=\"metric-card\"><small>Dans la bibliothèque</small><strong>"+cafesCache.length+"</strong><span>cafés référencés</span></div><div class=\"metric-card\"><small>Entrées enregistrées</small><strong>"+es.length+"</strong><span>achats &amp; cadeaux</span></div><div class=\"metric-card\"><small>Quantité reçue</small><strong>"+(es.reduce((n,e)=>n+(Number(e.grams)||0),0)/1000).toFixed(2).replace(".",",")+" kg</strong><span>depuis le début du carnet</span></div>";const recent=cafesCache.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);const target=document.getElementById("homeCafes");target.innerHTML=recent.length?recent.map(c=>"<article class=\"card\"><div class=\"card-cover\"><div class=\"card-cover-content\"><div class=\"roaster-tag\">"+escapeHtml(c.roaster||"Torréfacteur non précisé")+"</div><h3 class=\"card-title\">"+escapeHtml(c.name)+"</h3></div></div><div class=\"card-body\"><div class=\"meta-row\"><span class=\"chip\">Espresso "+(c.espressoIntensity||c.machineIntensity||2)+"/3</span><span class=\"chip\">Long "+(c.longIntensity||c.machineIntensity||2)+"/3</span></div><p class=\"desc-snippet\">"+escapeHtml(c.personalNotes||c.roasterDesc||"Aucune note renseignée.")+"</p></div><div class=\"card-footer\"><span class=\"stars\">"+renderStars(c.personalRating)+"</span><button type=\"button\" data-home-detail=\""+escapeHtml(c.id)+"\">Voir →</button></div></article>").join(""):"<div class=\"empty-state\" style=\"grid-column:1/-1\"><p>Votre carnet commence ici.</p><button class=\"primary\" type=\"button\" id=\"homeEmptyAdd\">＋ Ajouter un café</button></div>";target.querySelectorAll("[data-home-detail]").forEach(b=>b.onclick=()=>openDetail(b.dataset.homeDetail));document.getElementById("homeEmptyAdd")?.addEventListener("click",()=>openForm(null));}
+    function renderPurchases(){const es=allEntries(),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0);document.getElementById("purchaseMetrics").innerHTML="<div class=\"metric-card\"><small>Entrées enregistrées</small><strong>"+es.length+"</strong><span>achats, cadeaux et autres</span></div><div class=\"metric-card\"><small>Dépenses renseignées</small><strong>"+money(spent)+"</strong><span>cadeaux exclus</span></div><div class=\"metric-card\"><small>Quantité reçue</small><strong>"+grams.toLocaleString("fr-FR")+" g</strong><span>depuis le début du carnet</span></div>";const list=document.getElementById("purchaseList");list.innerHTML=es.length?es.map(e=>"<div class=\"entry-row\"><div><strong>"+escapeHtml(e.coffeeName)+"</strong><small>"+escapeHtml(e.roaster||"")+" · "+escapeHtml(e.date||"Date inconnue")+" · "+escapeHtml(e.source||"Origine non précisée")+"</small><br><span class=\"entry-kind\">"+(e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat")+"</span></div><div class=\"entry-meta\">"+(Number(e.grams)||0)+" g<br><small>"+(e.type==="gift"?"Offert":e.price==null?"Prix non renseigné":money(e.price))+"</small></div></div>").join(""):"<div class=\"empty-state\"><p>Aucun achat ou cadeau enregistré.</p><button class=\"primary\" type=\"button\" id=\"emptyNewEntry\">＋ Nouvelle entrée</button></div>";document.getElementById("emptyNewEntry")?.addEventListener("click",()=>openEntryModal());}
+    function renderStats(){const months=Number(document.getElementById("statsPeriod").value)||12,now=new Date(),start=new Date(now.getFullYear(),now.getMonth()-months+1,1),es=allEntries().filter(e=>e.date&&new Date(e.date+"T12:00:00")>=start&&new Date(e.date+"T12:00:00")<=now),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),paidGrams=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.grams)||0),0);document.getElementById("statsMetrics").innerHTML="<div class=\"metric-card\"><small>Quantité entrée</small><strong>"+(grams/1000).toFixed(2).replace(".",",")+" kg</strong><span>achats + cadeaux</span></div><div class=\"metric-card\"><small>Dépenses</small><strong>"+money(spent)+"</strong><span>sur la période</span></div><div class=\"metric-card\"><small>Prix moyen pondéré</small><strong>"+(paidGrams?money(spent/(paidGrams/1000))+"/kg":"—")+"</strong><span>achats payants renseignés</span></div>";const vals=[];for(let i=months-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),g=es.filter(e=>(e.date||"").slice(0,7)===key).reduce((n,e)=>n+(Number(e.grams)||0),0);vals.push({label:d.toLocaleDateString("fr-FR",{month:"short"}),g});}const max=Math.max(1,...vals.map(v=>v.g));document.getElementById("monthlyChart").innerHTML=vals.map(v=>"<div class=\"chart-month\" title=\""+v.g+" g\"><div class=\"chart-bar\" style=\"height:"+Math.max(3,v.g/max*130)+"px\"></div><small>"+escapeHtml(v.label)+"</small></div>").join("");}
+    document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+    document.querySelectorAll("[data-go-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goPage)));
+    document.getElementById("homeAddCafe").addEventListener("click",()=>openForm(null));document.getElementById("libraryAddCafe").addEventListener("click",()=>openForm(null));
+    document.getElementById("newEntryBtn").addEventListener("click",()=>openEntryModal());document.getElementById("closeEntryModal").addEventListener("click",closeEntryModal);document.getElementById("cancelEntryBtn").addEventListener("click",closeEntryModal);document.getElementById("statsPeriod").addEventListener("change",renderStats);
+    document.getElementById("entryType").addEventListener("change",e=>{if(e.target.value==="gift")document.getElementById("entryPrice").value="0";});
+    document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:Number(document.getElementById("entryPrice").value),source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){closeEntryModal();renderPurchases();renderStats();showToast("Entrée ajoutée à l'historique.");}});
 
     /* =====================================================================
        INITIALISATION & ÉVÉNEMENTS
@@ -1452,7 +1473,7 @@ self.addEventListener('fetch', (event) => {
       // Les données proviennent exclusivement du compte Google connecté.
       // Aucun exemple ni ancien cache local n'est importé automatiquement.
       cafesCache = [];
-      renderCafes();
+      renderCafes();renderHome();renderPurchases();renderStats();
       await updateStorageStrip();
       onAuthStateChanged(fbAuth, (user) => {
         fbUser = user || null;
@@ -1465,9 +1486,8 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("closeFormModal").addEventListener("click", closeForm);
       document.getElementById("cancelFormBtn").addEventListener("click", closeForm);
 
-      document.querySelectorAll("#machineIntensityGroup .intensity-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setMachineIntensity(btn.dataset.val));
-      });
+      document.querySelectorAll("#espressoIntensityGroup .intensity-btn").forEach(btn=>btn.addEventListener("click",()=>setMachineIntensity(btn.dataset.val)));
+      document.querySelectorAll("#longIntensityGroup .intensity-btn").forEach(btn=>btn.addEventListener("click",()=>setIntensity("longIntensityGroup","longIntensity",btn.dataset.val)));
 
       document.getElementById("labelPhotoInput").addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
@@ -1505,7 +1525,9 @@ self.addEventListener('fetch', (event) => {
           purchaseDate: document.getElementById("purchaseDate").value,
           weightGrams: document.getElementById("weightGrams").value !== "" ? Number(document.getElementById("weightGrams").value) : null,
           grindSetting: document.getElementById("grindSetting").value.trim(),
-          machineIntensity: Number(document.getElementById("machineIntensity").value) || 2,
+          espressoIntensity: Number(document.getElementById("espressoIntensity").value) || 2,
+          longIntensity: Number(document.getElementById("longIntensity").value) || 2,
+          entries: prev?.entries || [],
           personalRating: Number(document.getElementById("personalRating").value) || 3,
           rebuyStatus: document.getElementById("rebuyStatus").value,
           personalNotes: document.getElementById("personalNotes").value.trim(),
@@ -1517,6 +1539,7 @@ self.addEventListener('fetch', (event) => {
           cafeObj.labelPhoto = prev.labelPhoto || "";
         }
 
+        if(prev && !cafeObj.labelPhoto) cafeObj.labelPhoto=prev.labelPhoto||"";
         const synced = await saveCafeToStorage(cafeObj);
         if (!synced) return;
         closeForm();
@@ -1528,6 +1551,7 @@ self.addEventListener('fetch', (event) => {
         document.getElementById("detailModal").classList.remove("open");
       });
 
+      document.getElementById("detailAddEntryBtn").addEventListener("click",()=>{const id=currentDetailId;document.getElementById("detailModal").classList.remove("open");openEntryModal(id);});
       document.getElementById("detailEditBtn").addEventListener("click", () => {
         const id = currentDetailId;
         document.getElementById("detailModal").classList.remove("open");
