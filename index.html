@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#211710" />
   <title>Carnet Café — Journal de dégustation</title>
   <link rel="manifest" href="./manifest.json" />
@@ -647,7 +647,43 @@
 @keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 button{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
 button:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){.app-page.active,.modal-backdrop.open,.modal-backdrop.open .modal{animation:none!important}.card.coffee-card,button{transition:none!important}}
+@media(prefers-reduced-motion:reduce) and (min-width:681px){.app-page.active,.modal-backdrop.open,.modal-backdrop.open .modal{animation:none!important}.card.coffee-card,button{transition:none!important}}
+
+/* Optimisations iPhone / Safari iOS */
+@media(max-width:680px){
+  html{min-height:100%;-webkit-text-size-adjust:100%;}
+  body{min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);}
+  header{padding-top:env(safe-area-inset-top);}
+  .header-inner{padding:10px 14px;gap:9px;}
+  .brand{min-width:0;}
+  .brand h1{font-size:1.05rem;}
+  .brand p{font-size:.7rem;}
+  .actions-bar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .actions-bar button{justify-content:center;min-height:44px;padding:8px 7px;font-size:.78rem;}
+  main{padding:13px 12px calc(38px + env(safe-area-inset-bottom));}
+  .premium-nav{margin:0 -1px 17px;padding:5px;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .premium-nav::-webkit-scrollbar{display:none;}
+  .premium-nav button{flex:0 0 auto;min-height:42px;padding:9px 12px;font-size:.78rem;}
+  .grid-cafes{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;}
+  .card-cover{height:148px;}
+  .card-body{padding:12px;gap:8px;}
+  .card-footer{padding:10px 12px;}
+  input,select,textarea{font-size:16px;min-height:44px;}
+  input[type=checkbox]{min-height:20px;}
+  button,.btn{min-height:44px;touch-action:manipulation;}
+  .modal-backdrop{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));align-items:flex-start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .modal{width:100%;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);display:flex;flex-direction:column;margin:auto;}
+  .modal-header{flex:0 0 auto;padding:12px 14px;}
+  .modal-body{padding:13px;gap:12px;max-height:none;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .section-box{padding:12px;}
+  .modal-footer{flex:0 0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:7px;}
+  .modal-footer button{flex:1;justify-content:center;}
+  .entry-modal-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .entry-modal-grid .span-2{grid-column:1/-1;}
+  .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;text-align:center;}
+}
+@media(max-width:380px){.entry-modal-grid{grid-template-columns:1fr;}.entry-modal-grid .span-2{grid-column:auto;}.metric-grid{gap:8px;}.metric-card{padding:12px;}.metric-card strong{font-size:1.35rem;}}
+@media(hover:none){.card.coffee-card:hover{transform:none;box-shadow:var(--shadow);border-color:var(--border);}}
 </style>
 </head>
 <body>
@@ -900,7 +936,7 @@ button:active{transform:scale(.97)}
   <!-- Module principal : stockage local (IndexedDB + localStorage) & synchronisation Firebase -->
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -1352,7 +1388,7 @@ self.addEventListener('fetch', (event) => {
           <p style="margin:0 0 6px;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")}</p>
           <p style="margin:0;"><strong>Intensité espresso :</strong> ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3 • <strong>Intensité café long :</strong> ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</p>
           <h3 style="margin-top:14px">Historique des achats &amp; cadeaux</h3>
-          <div class="entry-list">${cafeEntries.length ? cafeEntries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>`<div class="entry-row"><div><strong>${e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat"}</strong><small>${escapeHtml(e.date||"Date inconnue")} · ${escapeHtml(e.source||"Origine non précisée")}</small></div><div class="entry-meta">${Number(e.grams)||0} g<br><small>${e.type==="gift"?"Offert":(e.price==null?"Prix non renseigné":Number(e.price).toFixed(2)+" €")}</small></div></div>`).join("") : "<p class=\"help-text\">Aucune entrée enregistrée.</p>"}</div>
+          <div class="entry-list">${cafeEntries.length ? cafeEntries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>`<div class="entry-row"><div><strong>${e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat"}</strong><small>${escapeHtml(e.date||"Date inconnue")} · ${escapeHtml(e.source||"Origine non précisée")}</small></div><div class="entry-meta">${Number(e.grams)||0} g<br><small>${e.type==="gift"?"Offert":(e.price==null?"Prix non renseigné":Number(e.price).toFixed(2)+" €")}${e.pricePerKg? " · "+money(e.pricePerKg)+"/kg":""}</small></div></div>`).join("") : "<p class=\"help-text\">Aucune entrée enregistrée.</p>"}</div>
         </div>
         <div class="section-box">
           <h3>Notes personnelles</h3>
@@ -1412,7 +1448,8 @@ self.addEventListener('fetch', (event) => {
     const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);
     function setPage(name){document.querySelectorAll(".app-page").forEach(el=>el.classList.toggle("active",el.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="purchases")renderPurchases();if(name==="stats")renderStats();}
     function getPricePerKg(c){const paid=(c.entries||[]).filter(e=>e.type!=="gift"&&Number(e.grams)>0&&Number(e.price)>0).sort((a,b)=>(b.date||"").localeCompare(a.date||""));if(paid.length)return Number(paid[0].price)/Number(paid[0].grams)*1000;if(Number(c.weightGrams)>0&&Number(c.purchasePrice)>0)return Number(c.purchasePrice)/Number(c.weightGrams)*1000;return null;}
-    function updateEntryPricePerKg(){const grams=Number(document.getElementById("entryGrams").value),price=Number(document.getElementById("entryPrice").value),value=grams>0&&price>0?price/grams*1000:null;document.getElementById("entryPricePerKg").textContent=value?"Soit "+money(value)+"/kg":"Prix au kilo : —";}
+    function readDecimal(value){const normalized=String(value??"").trim().replace(",",".");if(!normalized)return 0;const parsed=Number(normalized);return Number.isFinite(parsed)?parsed:0;}
+    function updateEntryPricePerKg(){const grams=readDecimal(document.getElementById("entryGrams").value),price=readDecimal(document.getElementById("entryPrice").value),value=grams>0&&price>0?price/grams*1000:null;document.getElementById("entryPricePerKg").textContent=value!==null?"Prix au kilo estimé : "+money(value)+"/kg":"Renseigne le prix et le poids pour calculer le €/kg.";}
     function openEntryModal(coffeeId){const sel=document.getElementById("entryCoffeeId");sel.innerHTML=cafesCache.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr")).map(c=>"<option value=\""+escapeHtml(c.id)+"\">"+escapeHtml(c.name)+" — "+escapeHtml(c.roaster||"torréfacteur inconnu")+"</option>").join("");if(!cafesCache.length){showToast("Ajoute d'abord un café à ta bibliothèque.");setPage("library");return;}document.getElementById("entryForm").reset();sel.value=coffeeId||cafesCache[0].id;document.getElementById("entryDate").value=new Date().toISOString().slice(0,10);document.getElementById("entryPrice").value="";document.getElementById("entryGrams").value="";updateEntryPricePerKg();document.getElementById("entryModal").classList.add("open");}
     function closeEntryModal(){document.getElementById("entryModal").classList.remove("open");}
     function renderHome(){const es=allEntries();document.getElementById("homeMetrics").innerHTML="<div class=\"metric-card\"><small>Dans la bibliothèque</small><strong>"+cafesCache.length+"</strong><span>cafés référencés</span></div><div class=\"metric-card\"><small>Entrées enregistrées</small><strong>"+es.length+"</strong><span>achats &amp; cadeaux</span></div><div class=\"metric-card\"><small>Quantité reçue</small><strong>"+(es.reduce((n,e)=>n+(Number(e.grams)||0),0)/1000).toFixed(2).replace(".",",")+" kg</strong><span>depuis le début du carnet</span></div>";const recent=cafesCache.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);const target=document.getElementById("homeCafes");target.innerHTML=recent.length?recent.map(c=>"<article class=\"card coffee-card\" data-card-id=\""+escapeHtml(c.id)+"\" tabindex=\"0\" role=\"button\"><div class=\"card-cover\"><div class=\"card-cover-content\"><div class=\"roaster-tag\">"+escapeHtml(c.roaster||"Torréfacteur non précisé")+"</div><h3 class=\"card-title\">"+escapeHtml(c.name)+"</h3></div></div><div class=\"card-body\"><div class=\"meta-row\"><span class=\"chip\">Espresso "+(c.espressoIntensity||c.machineIntensity||2)+"/3</span><span class=\"chip\">Long "+(c.longIntensity||c.machineIntensity||2)+"/3</span></div><p class=\"desc-snippet\">"+escapeHtml(c.personalNotes||c.roasterDesc||"Aucune note renseignée.")+"</p></div><div class=\"card-footer\"><span class=\"stars\">"+renderStars(c.personalRating)+"</span><span class=\"card-price\">"+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"")+"</span></div></article>").join(""):"<div class=\"empty-state\" style=\"grid-column:1/-1\"><p>Votre carnet commence ici.</p><button class=\"primary\" type=\"button\" id=\"homeEmptyAdd\">＋ Ajouter un café</button></div>";target.querySelectorAll("[data-card-id]").forEach(card=>{const open=()=>openDetail(card.dataset.cardId);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}
@@ -1423,7 +1460,7 @@ self.addEventListener('fetch', (event) => {
     
     document.getElementById("newEntryBtn").addEventListener("click",()=>openEntryModal());document.getElementById("closeEntryModal").addEventListener("click",closeEntryModal);document.getElementById("cancelEntryBtn").addEventListener("click",closeEntryModal);document.getElementById("statsPeriod").addEventListener("change",renderStats);
     document.getElementById("entryType").addEventListener("change",e=>{if(e.target.value==="gift")document.getElementById("entryPrice").value="0";else if(document.getElementById("entryPrice").value==="0")document.getElementById("entryPrice").value="";updateEntryPricePerKg();});document.getElementById("entryPrice").addEventListener("input",updateEntryPricePerKg);document.getElementById("entryGrams").addEventListener("input",updateEntryPricePerKg);
-    document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:Number(document.getElementById("entryPrice").value),pricePerKg:Number(document.getElementById("entryGrams").value)>0&&Number(document.getElementById("entryPrice").value)>0?Number(document.getElementById("entryPrice").value)/Number(document.getElementById("entryGrams").value)*1000:null,source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){closeEntryModal();renderPurchases();renderStats();showToast("Entrée ajoutée à l'historique.");}});
+    document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:readDecimal(document.getElementById("entryPrice").value),pricePerKg:readDecimal(document.getElementById("entryGrams").value)>0&&readDecimal(document.getElementById("entryPrice").value)>0?readDecimal(document.getElementById("entryPrice").value)/readDecimal(document.getElementById("entryGrams").value)*1000:null,source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){closeEntryModal();renderPurchases();renderStats();showToast("Entrée ajoutée à l'historique.");}});
 
     /* =====================================================================
        INITIALISATION & ÉVÉNEMENTS
@@ -1434,6 +1471,7 @@ self.addEventListener('fetch', (event) => {
       cafesCache = [];
       renderCafes();renderHome();renderPurchases();renderStats();
       await updateStorageStrip();
+      try { await getRedirectResult(fbAuth); } catch (error) { console.error("Google redirect result:", error); showToast("Connexion Google non finalisée. Réessaie."); }
       onAuthStateChanged(fbAuth, (user) => {
         fbUser = user || null;
         updateAccountButton();
@@ -1536,7 +1574,9 @@ self.addEventListener('fetch', (event) => {
             await signOut(fbAuth);
             showToast("Déconnexion effectuée.");
           } else {
-            await signInWithPopup(fbAuth, googleProvider);
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            if (isIOS) { await signInWithRedirect(fbAuth, googleProvider); }
+            else { await signInWithPopup(fbAuth, googleProvider); }
           }
         } catch (error) {
           console.error("Google sign-in error:", error);
