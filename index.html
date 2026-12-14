@@ -884,51 +884,7 @@
     </div>
   </div>
 
-  <!-- Modale PWA & GitHub -->
-  <div class="modal-backdrop" id="pwaModal" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>PWA, sauvegarde locale &amp; fichiers GitHub</h2>
-        <button class="small" id="closePwaModal" type="button" aria-label="Fermer">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="section-box">
-          <h3>Protection des données &amp; vidage du cache</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--muted);">
-            En local, tes cafés sont enregistrés dans <strong>IndexedDB</strong> (avec miroir dans <strong>localStorage</strong>) et l'app demande <code>navigator.storage.persist()</code>. Avec la synchro cloud activée, tes cafés sont aussi conservés dans <strong>Firestore</strong> sur PC et mobile. Pense également à faire un <strong>Exporter JSON</strong> régulier.
-          </p>
-        </div>
-
-        <div class="dl-grid">
-          <div class="dl-item">
-            <strong>manifest.json</strong>
-            <span>Nom, icône et affichage plein écran sur mobile.</span>
-            <button class="small" id="copyManifestBtn" type="button">Copier manifest.json</button>
-          </div>
-          <div class="dl-item">
-            <strong>sw.js</strong>
-            <span>Service Worker pour le fonctionnement hors ligne.</span>
-            <button class="small" id="copySwBtn" type="button">Copier sw.js</button>
-          </div>
-        </div>
-
-        <div>
-          <strong style="font-size:0.86rem;">Aperçu manifest.json</strong>
-          <pre class="code-box" id="manifestPreview"></pre>
-        </div>
-
-        <div>
-          <strong style="font-size:0.86rem;">Aperçu sw.js</strong>
-          <pre class="code-box" id="swPreview"></pre>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="primary" id="closePwaModalFooter" type="button">Fermer</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Module principal : stockage local (IndexedDB + localStorage) & synchronisation Firebase -->
   <script type="module">
