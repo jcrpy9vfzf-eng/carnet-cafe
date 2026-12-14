@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173f32" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Carnet Café — Journal de dégustation</title>
+  <title>Carnet Café — Ma bibliothèque</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     /* =====================================================================
@@ -754,6 +754,68 @@ main{padding:15px 13px calc(35px + env(safe-area-inset-bottom))}
 }
 @media(max-width:370px){.home-actions-grid{gap:6px}.home-action-card{padding:9px 7px}.home-action-card strong{font-size:.72rem}}
 
+
+/* Refonte bibliothèque : la collection est l'écran d'accueil */
+:root{--accent:#214b39;--accent-dark:#173729;--accent-2:#b47a4d;--bg:#f4f5f1;--surface:#fff;--surface-2:#edf1eb;--ink:#202a24;--muted:#707b73;--border:#dfe6df;--radius:16px;--shadow:0 3px 14px rgba(27,48,36,.045)}
+html,body{background:#f4f5f1}
+header.atelier-header{position:relative;top:auto;padding-top:env(safe-area-inset-top,0px);background:#173f32;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.atelier-header .header-inner{max-width:1080px;padding:10px 18px 12px;gap:12px}
+.atelier-header .brand-badge{display:none}
+.atelier-header .brand h1{font-family:inherit;font-weight:700;letter-spacing:-.035em;font-size:1.2rem;color:#fff}
+.atelier-header .actions-bar{width:auto;display:flex;gap:7px}
+.atelier-header .actions-bar button{min-height:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
+.atelier-header .actions-bar button.primary{background:#fff;color:#173f32;border-color:#fff}
+.atelier-header .premium-nav{position:static;order:3;flex:0 0 100%;width:100%;margin:0;padding:4px 0 0;background:transparent;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:6px}
+.atelier-header .premium-nav button{flex:0 0 auto;color:#d4e0d8;background:transparent;border:0;padding:8px 13px;min-height:38px}
+.atelier-header .premium-nav button.active{background:#fff;color:#173f32;box-shadow:none}
+main{padding-top:20px}
+#page-home{display:none!important}
+.library-topline .page-heading{margin:0 0 10px;align-items:center}
+.library-topline .page-heading h2{font:650 1.55rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.04em}
+.library-topline .atelier-status{margin:0 0 15px;padding:7px 10px;box-shadow:none;border-radius:10px;font-size:.74rem;background:#fff}
+.library-search-row{margin-bottom:10px}
+.library-search-row input{border-radius:12px;min-height:46px;background:#fff}
+.controls.atelier-controls{display:none}
+.library-filter-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.library-filter-row::-webkit-scrollbar{display:none}
+.library-filter{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;background:#fff;color:#536158;padding:7px 12px;font-size:.77rem;min-height:34px}
+.library-filter.active{background:#214b39;color:#fff;border-color:#214b39}
+.library-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.library-card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px;border:1px solid #e3e9e3;border-radius:15px;box-shadow:none;background:#fff;min-height:128px}
+.library-card:hover,.library-card:focus-visible{transform:translateY(-1px);box-shadow:0 5px 16px rgba(27,48,36,.08);border-color:#b9cbbd}
+.library-thumb{width:78px;height:104px;border-radius:10px;overflow:hidden;background:#e8eee8;display:grid;place-items:center;color:#567360;font-size:26px}
+.library-thumb img{width:100%;height:100%;object-fit:cover}
+.library-card-main{min-width:0;display:flex;flex-direction:column;gap:5px}
+.library-card-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.library-card .roaster-tag{color:#718078;font-size:.63rem;letter-spacing:.08em}
+.library-card .card-title{font:650 1rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202a24;margin:2px 0}
+.library-origin{font-size:.72rem;color:#78837b}
+.library-rating{text-align:right;white-space:nowrap;color:#214b39}
+.library-rating strong{font-size:1.08rem}.library-rating small{font-size:.65rem;color:#7a857d}
+.library-aromas{font-size:.76rem;color:#536158;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.library-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.library-verdict{font-size:.68rem;font-weight:650;padding:4px 8px;border-radius:20px;background:#e8f1e9;color:#28563c;white-space:nowrap}
+.library-verdict[data-status="no"]{background:#f4e9e6;color:#8b493c}
+.library-verdict[data-status="maybe"]{background:#f3efe3;color:#806a36}
+.library-purchase{font-size:.67rem;color:#7b857d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.library-price{font-size:.72rem;font-weight:650;color:#385d48}
+#page-library .empty-state{margin-top:8px}
+@media(max-width:680px){
+ header.atelier-header{padding-top:env(safe-area-inset-top,0px)}
+ .atelier-header .header-inner{padding:9px 13px 10px;gap:8px}
+ .atelier-header .brand h1{font-size:1.12rem}
+ .atelier-header .actions-bar{width:auto;display:flex}
+ .atelier-header .actions-bar button{min-height:36px;padding:6px 9px;font-size:.72rem}
+ .atelier-header .premium-nav{margin:0;padding-top:2px}
+ .atelier-header .premium-nav button{min-height:36px;padding:7px 12px;font-size:.78rem}
+ main{padding:14px 12px calc(30px + env(safe-area-inset-bottom))}
+ .library-topline .page-heading h2{font-size:1.42rem}
+ .library-card{grid-template-columns:70px minmax(0,1fr);gap:10px;padding:9px;min-height:116px}
+ .library-thumb{width:70px;height:98px}
+ .library-card .card-title{font-size:.93rem}
+ .library-purchase{max-width:57%}
+}
+
 </style>
 </head>
 <body>
@@ -761,12 +823,12 @@ main{padding:15px 13px calc(35px + env(safe-area-inset-bottom))}
   <header class="atelier-header"><div class="header-inner">
     <div class="brand"><div class="brand-badge" aria-hidden="true">CA</div><div><h1>Carnet Café</h1></div></div>
     <div class="actions-bar"><button class="primary" id="btnNewCafe" type="button">＋ Café</button><button id="btnGoogleAuth" type="button">Connexion Google</button><input type="file" id="importFileInput" accept="application/json" hidden /></div>
-    <nav class="premium-nav" aria-label="Navigation principale"><button type="button" class="active" data-page="home">Accueil</button><button type="button" data-page="library">Mes cafés</button><button type="button" data-page="purchases">Journal</button><button type="button" data-page="stats">Analyses</button></nav>
+    <nav class="premium-nav" aria-label="Navigation principale"><button type="button" class="active" data-page="library">Bibliothèque</button><button type="button" data-page="purchases">Journal</button><button type="button" data-page="stats">Analyses</button></nav>
   </div></header>
 
   <!-- Contenu principal -->
   <main>
-    <section class="app-page active" id="page-home">
+    <section class="app-page" id="page-home">
       <div class="home-actions-grid">
         <button class="home-action-card" type="button" id="homeAddCoffee"><span class="action-icon">＋</span><strong>Ajouter un café</strong><small>Créer une fiche</small></button>
         <button class="home-action-card" type="button" id="homeAddEntry"><span class="action-icon">↗</span><strong>Achat / cadeau</strong><small>Enregistrer une entrée</small></button>
@@ -777,14 +839,14 @@ main{padding:15px 13px calc(35px + env(safe-area-inset-bottom))}
       <div class="section-heading"><h2>Derniers cafés</h2><button class="text-action" type="button" data-go-page="library">Toute la collection →</button></div>
       <div id="homeCafes" class="grid-cafes"></div>
     </section>
-    <section class="app-page" id="page-library"><div class="page-heading"><h2>Mes cafés</h2><button type="button" class="primary" id="libraryAddBtn">＋ Ajouter</button></div>
-      <div class="controls atelier-controls"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" />
+    <section class="app-page active" id="page-library"><div class="library-topline"><div class="page-heading"><h2>Ma bibliothèque</h2><button type="button" class="primary" id="libraryAddBtn">＋ Café</button></div><div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div></div>
+      <div class="library-search-row"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" />
       <select id="filterRoaster" aria-label="Filtrer par torréfacteur"><option value="">Tous les torréfacteurs</option></select><select id="filterOrigin" aria-label="Filtrer par origine"><option value="">Toutes les origines</option></select>
       <select id="filterRating" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="5">5 étoiles</option><option value="4">4 étoiles et +</option><option value="3">3 étoiles et +</option><option value="2">2 étoiles et +</option></select>
       <select id="filterAroma" aria-label="Filtrer par profil aromatique"><option value="">Tous les profils aromatiques</option></select>
       <select id="filterIntensity" aria-label="Filtrer par intensité espresso"><option value="">Toutes intensités espresso</option><option value="1">Intensité espresso 1</option><option value="2">Intensité espresso 2</option><option value="3">Intensité espresso 3</option></select>
-      <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div>
-      <div id="cafesContainer" class="grid-cafes"></div>
+      <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div><div class="library-filter-row" aria-label="Filtrer par envie de rachat"><button type="button" class="library-filter active" data-rebuy-filter="all">Tous</button><button type="button" class="library-filter" data-rebuy-filter="Oui, à racheter">À racheter</button><button type="button" class="library-filter" data-rebuy-filter="Non merci">Pas pour moi</button><button type="button" class="library-filter" data-rebuy-filter="À tester / indécis">À redécouvrir</button></div>
+      <div id="cafesContainer" class="grid-cafes library-grid"></div>
     </section>
     <section class="app-page" id="page-purchases"><div class="page-heading"><h2>Journal</h2><div class="journal-actions"><button type="button" class="secondary-action" id="newEntryBtn">＋ Achat / cadeau</button><button type="button" class="primary" id="newTastingBtn">＋ Dégustation</button></div></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
     <section class="app-page" id="page-stats"><div class="page-heading"><h2>Analyses</h2><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="stats-grid"><div class="section-box"><h3>Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div></div><div class="section-box"><h3>Profil aromatique</h3><div id="statsInsights" class="insights-list"></div></div></div><div class="backup-shortcut"><button type="button" class="text-action" data-go-page="backup">Sauvegarder / restaurer mes données →</button></div></section>
@@ -1078,6 +1140,7 @@ self.addEventListener('fetch', (event) => {
     let dbInstance = null;
     let cafesCache = [];
     let currentDetailId = null;
+    let rebuyFilter = "all";
     let fbDb = null;
     let fbAuth = null;
     let fbUser = null;
@@ -1303,12 +1366,16 @@ self.addEventListener('fetch', (event) => {
       const container=document.getElementById("cafesContainer");if(!container)return;refreshLibraryFilters();
       const q=document.getElementById("searchInput").value.trim().toLowerCase(),intensity=document.getElementById("filterIntensity").value,roaster=document.getElementById("filterRoaster").value,origin=document.getElementById("filterOrigin").value,rating=Number(document.getElementById("filterRating").value||0),aroma=document.getElementById("filterAroma").value,sort=document.getElementById("sortSelect").value;
       const filtered=cafesCache.filter(c=>{
-        if(intensity&&String(c.espressoIntensity||c.machineIntensity||2)!==intensity)return false;if(roaster&&c.roaster!==roaster)return false;if(origin&&c.origin!==origin)return false;if(rating&&(Number(c.personalRating)||0)<rating)return false;if(aroma&&!String(c.aromaProfile||"").toLowerCase().includes(aroma.toLowerCase()))return false;
+        if(rebuyFilter!=="all"&&(c.rebuyStatus||"À tester / indécis")!==rebuyFilter)return false;if(intensity&&String(c.espressoIntensity||c.machineIntensity||2)!==intensity)return false;if(roaster&&c.roaster!==roaster)return false;if(origin&&c.origin!==origin)return false;if(rating&&(Number(c.personalRating)||0)<rating)return false;if(aroma&&!String(c.aromaProfile||"").toLowerCase().includes(aroma.toLowerCase()))return false;
         return !q||[c.name,c.roaster,c.origin,c.roastIntensity,c.aromaProfile,c.roasterDesc,c.purchasePlace,c.grindSetting,c.personalNotes,c.rebuyStatus].join(" ").toLowerCase().includes(q);
       });
       filtered.sort((a,b)=>sort==="rating"?(Number(b.personalRating)||0)-(Number(a.personalRating)||0):sort==="priceAsc"?(getPricePerKg(a)||999999)-(getPricePerKg(b)||999999):sort==="name"?(a.name||"").localeCompare(b.name||"","fr"):(b.updatedAt||0)-(a.updatedAt||0));
       if(!filtered.length){container.innerHTML='<div class="empty-state" style="grid-column:1/-1"><p>'+(cafesCache.length?'Aucun café ne correspond à ces filtres.':'Votre collection commence ici.')+'</p><button class="primary" type="button" id="emptyAddBtn">＋ Ajouter un café</button></div>';document.getElementById("emptyAddBtn")?.addEventListener("click",()=>openForm(null));return;}
-      container.innerHTML=filtered.map(c=>'<article class="card coffee-card" data-card-id="'+escapeHtml(c.id)+'" tabindex="0" role="button" aria-label="Ouvrir '+escapeHtml(c.name)+'"><div class="card-cover">'+(c.labelPhoto?'<img src="'+c.labelPhoto+'" alt="">':'')+'<div class="card-cover-content"><div class="roaster-tag">'+escapeHtml(c.roaster||"Torréfacteur non précisé")+'</div><h3 class="card-title">'+escapeHtml(c.name)+'</h3></div></div><div class="card-body"><div class="meta-row">'+(c.origin?'<span class="chip">'+escapeHtml(c.origin)+'</span>':'')+(c.isOrganic?'<span class="chip">🌿 Bio</span>':'')+'<span class="chip">Espresso '+(c.espressoIntensity||c.machineIntensity||2)+'/3</span></div><p class="desc-snippet">'+escapeHtml(c.aromaProfile||c.roasterDesc||"Profil aromatique à compléter")+'</p></div><div class="card-footer"><span class="stars">'+renderStars(c.personalRating)+'</span><span class="card-price">'+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"")+'</span></div></article>').join("");
+      container.innerHTML=filtered.map(c=>{
+        const es=normalizeCafe(c).entries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")),last=es[0],status=c.rebuyStatus||"À tester / indécis",statusLabel=status==="Oui, à racheter"?"À racheter":status==="Non merci"?"Pas pour moi":"À redécouvrir";
+        const lastPurchase=last?(escapeHtml(last.source||"Achat")+" · "+(last.price==null?"prix non précisé":money(last.price))+" / "+(Number(last.grams)||0)+" g"):(c.purchasePlace?escapeHtml(c.purchasePlace):"Aucun achat renseigné");
+        return '<article class="card coffee-card library-card" data-card-id="'+escapeHtml(c.id)+'" tabindex="0" role="button" aria-label="Ouvrir '+escapeHtml(c.name)+'"><div class="library-thumb">'+(c.labelPhoto?'<img src="'+c.labelPhoto+'" alt="">':'<span>☕</span>')+'</div><div class="library-card-main"><div class="library-card-heading"><div><div class="roaster-tag">'+escapeHtml(c.roaster||"Torréfacteur non précisé")+'</div><h3 class="card-title">'+escapeHtml(c.name)+'</h3><div class="library-origin">'+escapeHtml(c.origin||"Origine non renseignée")+'</div></div><div class="library-rating"><strong>'+(Number(c.personalRating)||0).toFixed(1).replace(".",",")+'</strong><small>/ 5</small></div></div><div class="library-aromas">'+escapeHtml(c.aromaProfile||c.roasterDesc||"Profil aromatique à compléter")+'</div><div class="library-card-bottom"><span class="library-verdict" data-status="'+(status==="Oui, à racheter"?"yes":status==="Non merci"?"no":"maybe")+'">'+statusLabel+'</span><span class="library-purchase">'+lastPurchase+'</span></div><div class="library-price">'+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"Prix au kilo à renseigner")+'</div></div></article>';
+      }).join("");
       container.querySelectorAll("[data-card-id]").forEach(card=>{const open=()=>openDetail(card.dataset.cardId);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
     }
 
@@ -1626,6 +1693,7 @@ self.addEventListener('fetch', (event) => {
 
       // Recherche, filtre et tri
       document.getElementById("searchInput").addEventListener("input",renderCafes);
+      document.querySelectorAll("[data-rebuy-filter]").forEach(btn=>btn.addEventListener("click",()=>{rebuyFilter=btn.dataset.rebuyFilter;document.querySelectorAll("[data-rebuy-filter]").forEach(x=>x.classList.toggle("active",x===btn));renderCafes();}));
       ["filterIntensity","filterRoaster","filterOrigin","filterRating","filterAroma","sortSelect"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderCafes));
 
       // Connexion / déconnexion du compte Google
