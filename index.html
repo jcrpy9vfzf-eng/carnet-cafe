@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#211710" />
+  <meta name="theme-color" content="#173f32" />
   <title>Carnet Café — Journal de dégustation</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
@@ -716,29 +716,66 @@ button,.btn{border-radius:11px;border-color:#dce5dc;color:#234234}button.primary
 @media(max-width:680px){header.atelier-header{padding-top:env(safe-area-inset-top)}.atelier-header .header-inner{display:flex;flex-wrap:wrap;gap:9px;padding:10px 13px 9px}.atelier-header .brand{flex:1 1 auto}.atelier-header .brand-badge{width:37px;height:37px}.atelier-header .brand h1{font-size:1.02rem}.atelier-header .brand p{font-size:.68rem}.atelier-header .actions-bar{width:auto;display:flex;gap:5px}.atelier-header .actions-bar button{min-height:38px;padding:7px 9px;font-size:.7rem}.atelier-header .actions-bar #btnNewCafe{font-size:0}.atelier-header .actions-bar #btnNewCafe:after{content:"＋ Café";font-size:.72rem}.atelier-header .premium-nav{order:3;flex:1 0 100%;width:100%;margin:0;gap:4px;padding:2px 0 0;overflow-x:auto;scrollbar-width:none}.atelier-header .premium-nav::-webkit-scrollbar{display:none}.atelier-header .premium-nav button{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:.75rem}main{padding:17px 13px calc(38px + env(safe-area-inset-bottom))}.welcome.atelier-welcome{padding:25px 21px;border-radius:21px}.welcome h2{font-size:2rem}.welcome p{font-size:.87rem}.welcome-actions{gap:7px}.welcome-actions button{font-size:.76rem;padding:9px 11px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:13px}.metric-card strong{font-size:1.45rem}.section-heading{align-items:flex-start}.section-heading h2,.page-heading h2{font-size:1.55rem}.text-action{font-size:.75rem}.atelier-controls{grid-template-columns:1fr 1fr;gap:8px}.atelier-controls input{grid-column:1/-1}.atelier-controls select{min-width:0;font-size:.78rem;padding:9px 8px}.grid-cafes{grid-template-columns:1fr;gap:12px}.card-cover{height:135px}.card-body{padding:13px}.card-footer{padding:10px 13px}.page-heading{align-items:flex-start;flex-direction:column}.journal-actions{width:100%}.journal-actions button{flex:1;justify-content:center}.stats-grid,.home-bottom-grid{grid-template-columns:1fr}.entry-row{grid-template-columns:1fr auto;padding:12px}.entry-meta{font-size:.85rem}.modal-backdrop{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}.modal{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)}.modal-body{padding:13px}.modal-footer{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}}
 @media(max-width:390px){.atelier-header .actions-bar button{padding:7px}.atelier-controls{grid-template-columns:1fr}.atelier-controls input{grid-column:auto}.metric-card strong{font-size:1.3rem}.welcome h2{font-size:1.8rem}}
 
+
+/* Refined mobile shell + task-first home */
+:root{--bg:#f3f6f1;--surface:#fff;--surface-2:#edf2eb;--ink:#20382e;--muted:#75847b;--accent:#174b3a;--accent-dark:#103b2d;--accent-2:#b98755;--border:#dfe7df;--radius:17px}
+html{background:#173f32}body{background:var(--bg)}
+header.atelier-header{position:relative;top:auto;margin:0;background:#173f32!important;padding:0!important;border:0;box-shadow:none}
+header.atelier-header:before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#173f32}
+.atelier-header .header-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";gap:8px 12px;padding:12px 20px 10px}
+.atelier-header .brand{grid-area:brand;min-height:40px}.atelier-header .brand-badge{width:37px;height:37px}.atelier-header .brand h1{font-size:1.05rem}
+.atelier-header .actions-bar{grid-area:actions;gap:6px}.atelier-header .actions-bar button{min-height:36px;padding:7px 10px;font-size:.73rem}
+.atelier-header .premium-nav{grid-area:nav;display:flex;position:static;overflow-x:auto;justify-content:flex-start;gap:5px;margin:0;padding:2px 0 0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;scrollbar-width:none}
+.atelier-header .premium-nav::-webkit-scrollbar{display:none}.atelier-header .premium-nav button{flex:0 0 auto;min-height:37px;padding:8px 13px;font-size:.78rem}
+main{max-width:1180px;padding:22px 22px 60px}
+.home-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 17px}
+.home-action-card{min-height:126px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;text-align:left;padding:16px;border:1px solid var(--border);border-radius:17px;background:#fff;box-shadow:0 6px 20px rgba(24,55,42,.045);color:var(--ink)}
+.home-action-card .action-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#e8f0e7;color:#24563f;font-size:1.25rem}
+.home-action-card strong{font-size:.91rem}.home-action-card small{font-size:.75rem;color:var(--muted);font-weight:500}
+.home-action-card:active{transform:scale(.98)}
+.atelier-status{margin:0 0 15px;padding:9px 12px;border-radius:12px;font-size:.78rem;box-shadow:none}
+.metric-grid{margin:0 0 20px;gap:10px}.metric-card{padding:14px 16px}
+.section-heading{margin:21px 0 13px}.section-heading h2,.page-heading h2{font-size:1.55rem;margin:0}
+.page-heading{margin:0 0 16px}.page-heading p{display:none}
+.backup-shortcut{margin-top:20px;text-align:right}
+@media(max-width:680px){
+.atelier-header .header-inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";gap:7px 8px;padding:9px 13px 9px}
+.atelier-header .brand{gap:8px}.atelier-header .brand-badge{width:34px;height:34px;font-size:.8rem}.atelier-header .brand h1{font-size:.98rem}
+.atelier-header .actions-bar button{min-height:35px;padding:6px 8px;font-size:.69rem}
+.atelier-header .actions-bar #btnNewCafe{font-size:0}.atelier-header .actions-bar #btnNewCafe:after{content:"＋ Café";font-size:.7rem}
+.atelier-header .premium-nav{width:100%;margin:0;gap:3px;padding-top:1px}.atelier-header .premium-nav button{padding:7px 11px;min-height:35px;font-size:.74rem}
+main{padding:15px 13px calc(35px + env(safe-area-inset-bottom))}
+.home-actions-grid{gap:8px;margin-bottom:13px}.home-action-card{min-height:105px;padding:11px 9px;border-radius:14px;gap:5px}
+.home-action-card .action-icon{width:29px;height:29px;font-size:1.05rem}.home-action-card strong{font-size:.77rem;line-height:1.15}.home-action-card small{font-size:.66rem;line-height:1.2}
+.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:17px}.metric-card{padding:12px}.metric-card:last-child{grid-column:1/-1}.metric-card strong{font-size:1.35rem}
+.section-heading{align-items:center;margin:17px 0 11px}.section-heading h2,.page-heading h2{font-size:1.4rem}
+}
+@media(max-width:370px){.home-actions-grid{gap:6px}.home-action-card{padding:9px 7px}.home-action-card strong{font-size:.72rem}}
+
 </style>
 </head>
 <body>
   <!-- En-tête Coffee Atelier -->
   <header class="atelier-header"><div class="header-inner">
-    <div class="brand"><div class="brand-badge" aria-hidden="true">CA</div><div><h1>Carnet Café</h1><p>Votre journal de dégustation</p></div></div>
-    <nav class="premium-nav" aria-label="Navigation principale">
-      <button type="button" class="active" data-page="home">Accueil</button><button type="button" data-page="library">Mes cafés</button><button type="button" data-page="purchases">Journal</button><button type="button" data-page="stats">Analyses</button><button type="button" data-page="backup">Sauvegarde</button>
-    </nav>
-    <div class="actions-bar"><button class="primary" id="btnNewCafe" type="button">＋ Ajouter un café</button><button id="btnGoogleAuth" type="button">Connexion Google</button><input type="file" id="importFileInput" accept="application/json" hidden /></div>
+    <div class="brand"><div class="brand-badge" aria-hidden="true">CA</div><div><h1>Carnet Café</h1></div></div>
+    <div class="actions-bar"><button class="primary" id="btnNewCafe" type="button">＋ Café</button><button id="btnGoogleAuth" type="button">Connexion Google</button><input type="file" id="importFileInput" accept="application/json" hidden /></div>
+    <nav class="premium-nav" aria-label="Navigation principale"><button type="button" class="active" data-page="home">Accueil</button><button type="button" data-page="library">Mes cafés</button><button type="button" data-page="purchases">Journal</button><button type="button" data-page="stats">Analyses</button></nav>
   </div></header>
 
   <!-- Contenu principal -->
   <main>
     <section class="app-page active" id="page-home">
-      <div class="welcome atelier-welcome"><div class="eyebrow">COFFEE JOURNAL · VOTRE COLLECTION</div><h2>Chaque café a son histoire.</h2><p>Retrouvez vos découvertes, gardez une trace de vos dégustations et affinez vos prochains choix, tasse après tasse.</p><div class="welcome-actions"><button class="primary light-action" type="button" data-go-page="library">Explorer mes cafés</button><button class="ghost-action" type="button" id="homeQuickTasting">＋ Noter une dégustation</button></div></div>
-      <div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification du stockage...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div>
+      <div class="home-actions-grid">
+        <button class="home-action-card" type="button" id="homeAddCoffee"><span class="action-icon">＋</span><strong>Ajouter un café</strong><small>Créer une fiche</small></button>
+        <button class="home-action-card" type="button" id="homeAddEntry"><span class="action-icon">↗</span><strong>Achat / cadeau</strong><small>Enregistrer une entrée</small></button>
+        <button class="home-action-card" type="button" id="homeQuickTasting"><span class="action-icon">☕</span><strong>Dégustation</strong><small>Noter une tasse</small></button>
+      </div>
+      <div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div>
       <div class="metric-grid" id="homeMetrics"></div>
-      <div class="section-heading"><div><span class="eyebrow">LA COLLECTION</span><h2>Dernières découvertes</h2></div><button class="text-action" type="button" data-go-page="library">Voir toute la collection →</button></div>
+      <div class="section-heading"><h2>Derniers cafés</h2><button class="text-action" type="button" data-go-page="library">Toute la collection →</button></div>
       <div id="homeCafes" class="grid-cafes"></div>
-      <div class="home-bottom-grid"><div class="section-box"><span class="eyebrow">À RETENIR</span><h3>Votre journal en un coup d’œil</h3><p class="help-text">Les achats, cadeaux et dégustations sont regroupés dans un même fil chronologique.</p><button type="button" class="secondary-action" data-go-page="purchases">Ouvrir le journal</button></div><div class="section-box"><span class="eyebrow">VOTRE GOÛT</span><h3>Les cafés qui vous ressemblent</h3><p class="help-text">Retrouvez vos profils aromatiques favoris et vos cafés les mieux notés dans les analyses.</p><button type="button" class="secondary-action" data-go-page="stats">Voir les analyses</button></div></div>
     </section>
-    <section class="app-page" id="page-library"><div class="page-heading"><div><span class="eyebrow">VOTRE SÉLECTION</span><h2>Mes cafés</h2><p>Une bibliothèque personnelle, à explorer et à enrichir.</p></div><button type="button" class="primary" id="libraryAddBtn">＋ Ajouter</button></div>
+    <section class="app-page" id="page-library"><div class="page-heading"><h2>Mes cafés</h2><button type="button" class="primary" id="libraryAddBtn">＋ Ajouter</button></div>
       <div class="controls atelier-controls"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" />
       <select id="filterRoaster" aria-label="Filtrer par torréfacteur"><option value="">Tous les torréfacteurs</option></select><select id="filterOrigin" aria-label="Filtrer par origine"><option value="">Toutes les origines</option></select>
       <select id="filterRating" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="5">5 étoiles</option><option value="4">4 étoiles et +</option><option value="3">3 étoiles et +</option><option value="2">2 étoiles et +</option></select>
@@ -747,10 +784,10 @@ button,.btn{border-radius:11px;border-color:#dce5dc;color:#234234}button.primary
       <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div>
       <div id="cafesContainer" class="grid-cafes"></div>
     </section>
-    <section class="app-page" id="page-purchases"><div class="page-heading"><div><span class="eyebrow">VOTRE HISTORIQUE</span><h2>Le journal</h2><p>Achats, cadeaux et dégustations réunis dans l’ordre chronologique.</p></div><div class="journal-actions"><button type="button" class="secondary-action" id="newEntryBtn">＋ Achat / cadeau</button><button type="button" class="primary" id="newTastingBtn">＋ Dégustation</button></div></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
-    <section class="app-page" id="page-stats"><div class="page-heading"><div><span class="eyebrow">MIEUX COMPRENDRE VOS HABITUDES</span><h2>Analyses</h2><p>Des repères construits à partir de votre carnet.</p></div><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="stats-grid"><div class="section-box"><h3>Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div><p class="help-text">L’estimation de consommation est calculée à partir des quantités enregistrées, pas d’un suivi de stock.</p></div><div class="section-box"><h3>Votre signature aromatique</h3><div id="statsInsights" class="insights-list"></div></div></div></section>
+    <section class="app-page" id="page-purchases"><div class="page-heading"><h2>Journal</h2><div class="journal-actions"><button type="button" class="secondary-action" id="newEntryBtn">＋ Achat / cadeau</button><button type="button" class="primary" id="newTastingBtn">＋ Dégustation</button></div></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
+    <section class="app-page" id="page-stats"><div class="page-heading"><h2>Analyses</h2><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="stats-grid"><div class="section-box"><h3>Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div></div><div class="section-box"><h3>Profil aromatique</h3><div id="statsInsights" class="insights-list"></div></div></div><div class="backup-shortcut"><button type="button" class="text-action" data-go-page="backup">Sauvegarder / restaurer mes données →</button></div></section>
     <section class="app-page" id="page-backup"><div class="page-heading"><div><span class="eyebrow">VOS DONNÉES</span><h2>Sauvegarde</h2><p>Gardez une copie de votre carnet ou restaurez-la.</p></div></div><div class="grid-cafes" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"><div class="section-box"><h3>Exporter mon carnet</h3><p class="help-text">Téléchargez une copie de vos cafés, entrées et dégustations.</p><button class="primary" type="button" id="btnExport">↓ Exporter le carnet (JSON)</button></div><div class="section-box"><h3>Importer une sauvegarde</h3><p class="help-text">Réintégrez une sauvegarde existante à votre bibliothèque.</p><button type="button" id="btnImport">↑ Importer un fichier JSON</button></div></div></section>
-  </main>  </main>
+  </main>
 
   <!-- Modale Formulaire Café (Ajout / Édition) -->
   <div class="modal-backdrop" id="formModal" aria-hidden="true">
@@ -1444,6 +1481,8 @@ self.addEventListener('fetch', (event) => {
     
     document.getElementById("newEntryBtn").addEventListener("click",()=>openEntryModal());document.getElementById("closeEntryModal").addEventListener("click",closeEntryModal);document.getElementById("cancelEntryBtn").addEventListener("click",closeEntryModal);document.getElementById("statsPeriod").addEventListener("change",renderStats);
     document.getElementById("libraryAddBtn").addEventListener("click",()=>openForm(null));
+    document.getElementById("homeAddCoffee").addEventListener("click",()=>openForm(null));
+    document.getElementById("homeAddEntry").addEventListener("click",()=>openEntryModal());
     document.getElementById("newTastingBtn").addEventListener("click",()=>openTastingModal());document.getElementById("homeQuickTasting").addEventListener("click",()=>openTastingModal());document.getElementById("closeTastingModal").addEventListener("click",closeTastingModal);document.getElementById("cancelTastingBtn").addEventListener("click",closeTastingModal);
     document.getElementById("tastingForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("tastingCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const tasting={id:"tasting-"+Date.now(),date:document.getElementById("tastingDate").value,method:document.getElementById("tastingMethod").value,rating:Number(document.getElementById("tastingRating").value)||3,aromas:document.getElementById("tastingAromas").value.trim(),acidity:document.getElementById("tastingAcidity").value,bitterness:document.getElementById("tastingBitterness").value,notes:document.getElementById("tastingNotes").value.trim()};const updated={...c,tastings:[...(c.tastings||[]),tasting],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){cafesCache=cafesCache.map(x=>x.id===id?updated:x);closeTastingModal();renderCafes();renderHome();renderPurchases();renderStats();if(currentDetailId===id)openDetail(id);showToast("Dégustation enregistrée.");}});
     document.getElementById("detailBody").addEventListener("click",e=>{const action=e.target.closest("[data-detail-action]")?.dataset.detailAction;if(action==="entry"){document.getElementById("detailModal").classList.remove("open");openEntryModal(currentDetailId);}if(action==="tasting"){document.getElementById("detailModal").classList.remove("open");openTastingModal(currentDetailId);}});
