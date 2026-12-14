@@ -1539,7 +1539,6 @@ self.addEventListener('fetch', (event) => {
           cafeObj.labelPhoto = prev.labelPhoto || "";
         }
 
-        if(prev && !cafeObj.labelPhoto) cafeObj.labelPhoto=prev.labelPhoto||"";
         const synced = await saveCafeToStorage(cafeObj);
         if (!synced) return;
         closeForm();
