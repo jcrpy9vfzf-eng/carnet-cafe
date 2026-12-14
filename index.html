@@ -1238,7 +1238,11 @@ self.addEventListener('fetch', (event) => {
 
     async function updateStorageStrip() {
       const statusEl = document.getElementById("storageStatus");
-      statusEl.innerHTML = `<span class="pill ok">☁ Données cloud</span> <span>${cafesCache.length} café(s) dans le carnet</span>`;
+      if (fbUser) {
+        statusEl.innerHTML = `<span class="pill ok">☁ Compte Google</span> <span>${escapeHtml(fbUser.email || "Compte connecté")} · ${cafesCache.length} café(s)</span>`;
+      } else {
+        statusEl.innerHTML = `<span class="pill warn">Connexion Google requise</span> <span>Les cafés du compte apparaîtront après connexion.</span>`;
+      }
     }
 
     function updateSyncStrip(stateText, type = "warn") {
