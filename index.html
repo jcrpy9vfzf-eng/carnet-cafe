@@ -1079,16 +1079,7 @@ self.addEventListener('fetch', (event) => {
 
     async function updateStorageStrip() {
       const statusEl = document.getElementById("storageStatus");
-      let persisted = false;
-      if (navigator.storage && navigator.storage.persist) {
-        try {
-          persisted = await navigator.storage.persist();
-        } catch (_) {}
-      }
-      const badge = persisted
-        ? `<span class="pill ok">✓ Stockage persistant</span>`
-        : `<span class="pill warn">Stockage local</span>`;
-      statusEl.innerHTML = `${badge} <span>${cafesCache.length} café(s) en local</span>`;
+      statusEl.innerHTML = `<span class="pill ok">☁ Données cloud</span> <span>${cafesCache.length} café(s) dans le carnet</span>`;
     }
 
     function updateSyncStrip(stateText, type = "warn") {
@@ -1517,8 +1508,9 @@ self.addEventListener('fetch', (event) => {
         }
 
         const synced = await saveCafeToStorage(cafeObj);
+        if (!synced) return;
         closeForm();
-        showToast(synced ? "Café enregistré et synchronisé !" : "Café enregistré en local.");
+        showToast("Café enregistré et synchronisé !");
       });
 
       // Modale détail
