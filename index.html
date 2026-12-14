@@ -1397,7 +1397,7 @@ self.addEventListener('fetch', (event) => {
     /* Achats, cadeaux et statistiques : les deux accès alimentent le même historique */
     const allEntries=()=>cafesCache.flatMap(c=>normalizeCafe(c).entries.map(e=>({...e,coffeeId:c.id,coffeeName:c.name,roaster:c.roaster}))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
     const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);
-    function setPage(name){document.querySelectorAll(".app-page").forEach(el=>el.classList.toggle("active",el.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="purchases")renderPurchases();if(name==="stats")renderStats();}
+
     function getPricePerKg(c){const paid=(c.entries||[]).filter(e=>e.type!=="gift"&&Number(e.grams)>0&&Number(e.price)>0).sort((a,b)=>(b.date||"").localeCompare(a.date||""));if(paid.length)return Number(paid[0].price)/Number(paid[0].grams)*1000;if(Number(c.weightGrams)>0&&Number(c.purchasePrice)>0)return Number(c.purchasePrice)/Number(c.weightGrams)*1000;return null;}
     function readDecimal(value){const normalized=String(value??"").trim().replace(",",".");if(!normalized)return 0;const parsed=Number(normalized);return Number.isFinite(parsed)?parsed:0;}
     function updateEntryPricePerKg(){const grams=readDecimal(document.getElementById("entryGrams").value),price=readDecimal(document.getElementById("entryPrice").value),value=grams>0&&price>0?price/grams*1000:null;document.getElementById("entryPricePerKg").textContent=value!==null?"Prix au kilo estimé : "+money(value)+"/kg":"Renseigne le prix et le poids pour calculer le €/kg.";}
