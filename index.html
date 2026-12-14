@@ -684,59 +684,73 @@ button:active{transform:scale(.97)}
 }
 @media(max-width:380px){.entry-modal-grid{grid-template-columns:1fr;}.entry-modal-grid .span-2{grid-column:auto;}.metric-grid{gap:8px;}.metric-card{padding:12px;}.metric-card strong{font-size:1.35rem;}}
 @media(hover:none){.card.coffee-card:hover{transform:none;box-shadow:var(--shadow);border-color:var(--border);}}
+/* COFFEE ATELIER — nouvelle direction visuelle */
+:root{--bg:#f4f6f1;--surface:#fff;--surface-2:#edf1e9;--ink:#1d3028;--muted:#718078;--accent:#174b3a;--accent-dark:#103b2d;--accent-2:#c18a54;--border:#dfe7df;--ok:#176b4a;--radius:18px;--shadow:0 12px 30px rgba(24,55,42,.07)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.atelier-header{position:relative;top:auto;background:#173f32;color:#fff;border:0;box-shadow:0 8px 26px rgba(14,48,36,.12);padding-top:env(safe-area-inset-top)}
+.atelier-header .header-inner{max-width:1180px;padding:17px 22px 14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px}
+.atelier-header .brand{gap:12px}.atelier-header .brand-badge{width:43px;height:43px;border-radius:14px;background:#d7e5d7;color:#174b3a;border:0;font:800 .95rem Inter,sans-serif}
+.atelier-header .brand h1{font:600 1.18rem Inter,sans-serif;letter-spacing:-.035em;color:#fff}.atelier-header .brand p{color:#c5d6ca;font-size:.73rem;margin-top:4px}
+.atelier-header .premium-nav{position:static;z-index:auto;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;margin:0;padding:0;justify-content:center;overflow:visible}
+.atelier-header .premium-nav button{color:#c5d6ca;border:0;background:transparent;border-radius:10px;padding:10px 12px;font-size:.84rem;white-space:nowrap}
+.atelier-header .premium-nav button.active{background:#e2eee2;color:#174b3a;box-shadow:none;font-weight:750}
+.atelier-header .actions-bar{gap:8px;flex-wrap:nowrap}.atelier-header .actions-bar button{white-space:nowrap;border-color:#547568;background:transparent;color:#fff;font-size:.78rem}.atelier-header .actions-bar button.primary{background:#dcebdd;color:#174b3a;border-color:#dcebdd}
+main{max-width:1180px;padding:28px 22px 72px}
+.welcome.atelier-welcome{background:linear-gradient(112deg,#174b3a,#235c46 58%,#2c6a50);border-radius:26px;padding:35px 38px;margin-bottom:22px;position:relative;overflow:hidden}
+.welcome.atelier-welcome:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-70px;top:-150px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.eyebrow{display:block;color:#799484;font-size:.68rem;letter-spacing:.15em;font-weight:800;text-transform:uppercase}.atelier-welcome .eyebrow{color:#b8d0bd}
+.welcome h2{font:500 clamp(2rem,4vw,2.7rem)/1.08 Georgia,serif;letter-spacing:-.025em;max-width:580px}.welcome p{color:#d5e2d8;max-width:560px;font-size:.94rem}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;position:relative;z-index:1}.welcome-actions button{min-height:43px;padding:10px 16px}.light-action{background:#e5efe4!important;color:#174b3a!important;border-color:#e5efe4!important}.ghost-action{background:transparent!important;color:#fff!important;border-color:#729283!important}
+.atelier-status{box-shadow:none;border-radius:14px;background:#fff;margin-bottom:18px;padding:10px 14px}
+.metric-grid{gap:13px;margin:17px 0 26px}.metric-card{border:1px solid var(--border);border-radius:17px;background:#fff;padding:17px 19px;box-shadow:0 6px 20px rgba(24,55,42,.035)}.metric-card strong{font:500 1.7rem Georgia,serif;color:#174b3a}.metric-card small,.metric-card span{color:var(--muted)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 16px}.section-heading h2,.page-heading h2{font:500 1.75rem/1.15 Georgia,serif;letter-spacing:-.025em;margin:5px 0 0;color:#20382e}.page-heading{align-items:end;margin:0 0 19px}.page-heading p{color:var(--muted);font-size:.87rem;margin:5px 0 0}.text-action{border:0;background:transparent;color:#28644a;padding:8px 0}
+.atelier-controls{display:grid;grid-template-columns:2fr repeat(3,minmax(135px,1fr));gap:9px;margin-bottom:18px}.atelier-controls input{grid-column:span 2}
+input,select,textarea{border-color:#dce5dc;border-radius:12px;background:#fff;color:#20382e}input:focus,select:focus,textarea:focus{outline:2px solid rgba(37,103,72,.17);border-color:#4f8065}
+.card{border:1px solid #e0e8df;border-radius:19px;box-shadow:0 8px 22px rgba(24,55,42,.045);overflow:hidden;background:#fff}.card:hover{box-shadow:0 14px 30px rgba(24,55,42,.09)}.card-cover{height:142px;background:linear-gradient(135deg,#244e3d,#8da88b);padding:16px}.card-cover:after{background:linear-gradient(to top,rgba(13,40,29,.78),rgba(13,40,29,.02))}.card-title{font:500 1.38rem/1.15 Georgia,serif;letter-spacing:-.015em}.roaster-tag{letter-spacing:.12em;font-size:.66rem}.card-body{padding:15px;gap:11px}.chip{background:#f0f4ee;border:1px solid #e3ebe1;color:#45614f;border-radius:8px;font-size:.72rem}.stars{color:#b47c42;letter-spacing:1px}.card-footer{background:#fbfcfa;border-color:#edf1eb;padding:11px 15px}
+.entry-row{border:1px solid #e3eae2;border-radius:14px;background:#fff;padding:14px 16px}.entry-kind{background:#edf4ec;color:#42634e}.entry-meta{color:#28563f}.section-box{border-color:#e1e9e0;border-radius:17px;background:#fff;padding:18px}.section-box h3{font:500 1.15rem Georgia,serif;color:#254437}
+.stats-grid,.home-bottom-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.home-bottom-grid{margin-top:22px}.home-bottom-grid .section-box{padding:20px}.home-bottom-grid h3{margin:8px 0;font:500 1.2rem Georgia,serif}.secondary-action{background:#eef4ed;border-color:#dce8da;color:#28563f}.journal-actions{display:flex;gap:8px;flex-wrap:wrap}.insights-list{display:grid;gap:10px}.insight-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1eb}.insight-item:last-child{border-bottom:0}
+.empty-state{border-color:#cddbcf;background:#fff;color:var(--muted);border-radius:18px}.modal{border:1px solid #e2eae1;border-radius:22px}.modal-header,.modal-footer{background:#f6f8f4;border-color:#e4ebe2}.modal-header h2{font:500 1.25rem Georgia,serif}.modal-body{gap:14px}
+button,.btn{border-radius:11px;border-color:#dce5dc;color:#234234}button.primary{background:#1d5941;border-color:#1d5941;color:#fff}button.primary:hover{background:#164632}button.accent{background:#b47c42;border-color:#b47c42}.toast{background:#173f32;border-radius:13px}
+.detail-hero{padding:8px 2px 3px}.detail-hero h2{font:500 2rem Georgia,serif;margin:5px 0}.detail-hero p{color:var(--muted);margin:0 0 7px}.detail-quick-actions{display:flex;gap:9px;flex-wrap:wrap}.detail-quick-actions button{flex:1;justify-content:center}
+@media(max-width:900px){.atelier-header .header-inner{grid-template-columns:1fr auto;gap:10px 14px}.atelier-header .premium-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;padding:2px 0 4px}.atelier-header .actions-bar{grid-column:2;grid-row:1}.atelier-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.atelier-controls input{grid-column:1/-1}}
+@media(max-width:680px){header.atelier-header{padding-top:env(safe-area-inset-top)}.atelier-header .header-inner{display:flex;flex-wrap:wrap;gap:9px;padding:10px 13px 9px}.atelier-header .brand{flex:1 1 auto}.atelier-header .brand-badge{width:37px;height:37px}.atelier-header .brand h1{font-size:1.02rem}.atelier-header .brand p{font-size:.68rem}.atelier-header .actions-bar{width:auto;display:flex;gap:5px}.atelier-header .actions-bar button{min-height:38px;padding:7px 9px;font-size:.7rem}.atelier-header .actions-bar #btnNewCafe{font-size:0}.atelier-header .actions-bar #btnNewCafe:after{content:"＋ Café";font-size:.72rem}.atelier-header .premium-nav{order:3;flex:1 0 100%;width:100%;margin:0;gap:4px;padding:2px 0 0;overflow-x:auto;scrollbar-width:none}.atelier-header .premium-nav::-webkit-scrollbar{display:none}.atelier-header .premium-nav button{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:.75rem}main{padding:17px 13px calc(38px + env(safe-area-inset-bottom))}.welcome.atelier-welcome{padding:25px 21px;border-radius:21px}.welcome h2{font-size:2rem}.welcome p{font-size:.87rem}.welcome-actions{gap:7px}.welcome-actions button{font-size:.76rem;padding:9px 11px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:13px}.metric-card strong{font-size:1.45rem}.section-heading{align-items:flex-start}.section-heading h2,.page-heading h2{font-size:1.55rem}.text-action{font-size:.75rem}.atelier-controls{grid-template-columns:1fr 1fr;gap:8px}.atelier-controls input{grid-column:1/-1}.atelier-controls select{min-width:0;font-size:.78rem;padding:9px 8px}.grid-cafes{grid-template-columns:1fr;gap:12px}.card-cover{height:135px}.card-body{padding:13px}.card-footer{padding:10px 13px}.page-heading{align-items:flex-start;flex-direction:column}.journal-actions{width:100%}.journal-actions button{flex:1;justify-content:center}.stats-grid,.home-bottom-grid{grid-template-columns:1fr}.entry-row{grid-template-columns:1fr auto;padding:12px}.entry-meta{font-size:.85rem}.modal-backdrop{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}.modal{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)}.modal-body{padding:13px}.modal-footer{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}}
+@media(max-width:390px){.atelier-header .actions-bar button{padding:7px}.atelier-controls{grid-template-columns:1fr}.atelier-controls input{grid-column:auto}.metric-card strong{font-size:1.3rem}.welcome h2{font-size:1.8rem}}
+
 </style>
 </head>
 <body>
-  <!-- En-tête de l'application -->
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">☕</div>
-        <div>
-          <h1>Carnet Café</h1>
-          <p>Journal de cafés en grains • Sync PC &amp; mobile</p>
-        </div>
-      </div>
-      <div class="actions-bar">
-        <button class="primary" id="btnNewCafe">+ Nouveau café</button>
-        <button id="btnGoogleAuth" type="button">Se connecter avec Google</button>
-        <input type="file" id="importFileInput" accept="application/json" hidden />
-      </div>
-    </div>
-  </header>
+  <!-- En-tête Coffee Atelier -->
+  <header class="atelier-header"><div class="header-inner">
+    <div class="brand"><div class="brand-badge" aria-hidden="true">CA</div><div><h1>Carnet Café</h1><p>Votre journal de dégustation</p></div></div>
+    <nav class="premium-nav" aria-label="Navigation principale">
+      <button type="button" class="active" data-page="home">Accueil</button><button type="button" data-page="library">Mes cafés</button><button type="button" data-page="purchases">Journal</button><button type="button" data-page="stats">Analyses</button><button type="button" data-page="backup">Sauvegarde</button>
+    </nav>
+    <div class="actions-bar"><button class="primary" id="btnNewCafe" type="button">＋ Ajouter un café</button><button id="btnGoogleAuth" type="button">Connexion Google</button><input type="file" id="importFileInput" accept="application/json" hidden /></div>
+  </div></header>
 
   <!-- Contenu principal -->
   <main>
-    <nav class="premium-nav"><button type="button" class="active" data-page="home">Vue d'ensemble</button><button type="button" data-page="library">Ma bibliothèque</button><button type="button" data-page="purchases">Achats & cadeaux</button><button type="button" data-page="stats">Statistiques</button><button type="button" data-page="backup">Sauvegarde</button></nav>
-    <section class="app-page active" id="page-home"><div class="page-heading"><h2>Derniers cafés</h2></div><div class="metric-grid" id="homeMetrics"></div><div id="homeCafes" class="grid-cafes"></div></section>
-    <section class="app-page" id="page-library"><div class="page-heading"><h2>Ma bibliothèque</h2></div>
-    <div class="status-strip">
-      <div class="status-group" id="storageStatus">Vérification du stockage...</div>
-      <div class="status-group" id="syncStatus"><span class="pill warn">Mode local (hors sync cloud)</span></div>
-    </div>
-
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Rechercher un café, torréfacteur, provenance, lieu ou note..." />
-      <select id="filterIntensity" aria-label="Filtrer par intensité espresso">
-        <option value="">Toutes intensités espresso</option>
-        <option value="1">Intensité espresso 1</option>
-        <option value="2">Intensité espresso 2</option>
-        <option value="3">Intensité espresso 3</option>
-      </select>
-      <select id="sortSelect" aria-label="Trier les cafés">
-        <option value="recent">Tri : plus récents</option>
-        <option value="rating">Tri : meilleure note</option>
-        <option value="priceAsc">Tri : prix croissant</option>
-        <option value="name">Tri : nom (A–Z)</option>
-      </select>
-    </div>
-
-    <div id="cafesContainer" class="grid-cafes"></div></section>
-    <section class="app-page" id="page-purchases"><div class="page-heading"><h2>Achats & cadeaux</h2><button type="button" class="primary" id="newEntryBtn">＋ Ajouter</button></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
-    <section class="app-page" id="page-stats"><div class="page-heading"><h2>Statistiques</h2><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="section-box"><h3 style="font:500 1.2rem Georgia,serif;margin:0">Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div><p class="help-text">Estimation fondée sur les entrées enregistrées, pas sur les cafés réellement bus.</p></div></section>
-<section class="app-page" id="page-backup"><div class="page-heading"><h2>Sauvegarde JSON</h2></div><div class="grid-cafes" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"><div class="section-box"><h3>Exporter mon carnet</h3><button class="primary" type="button" id="btnExport">↓ Exporter le carnet (JSON)</button></div><div class="section-box"><h3>Importer une sauvegarde</h3><button type="button" id="btnImport">↑ Importer un fichier JSON</button></div></div></section>
-
-  </main>
+    <section class="app-page active" id="page-home">
+      <div class="welcome atelier-welcome"><div class="eyebrow">COFFEE JOURNAL · VOTRE COLLECTION</div><h2>Chaque café a son histoire.</h2><p>Retrouvez vos découvertes, gardez une trace de vos dégustations et affinez vos prochains choix, tasse après tasse.</p><div class="welcome-actions"><button class="primary light-action" type="button" data-go-page="library">Explorer mes cafés</button><button class="ghost-action" type="button" id="homeQuickTasting">＋ Noter une dégustation</button></div></div>
+      <div class="status-strip atelier-status"><div class="status-group" id="storageStatus">Vérification du stockage...</div><div class="status-group" id="syncStatus"><span class="pill warn">Connexion Google requise</span></div></div>
+      <div class="metric-grid" id="homeMetrics"></div>
+      <div class="section-heading"><div><span class="eyebrow">LA COLLECTION</span><h2>Dernières découvertes</h2></div><button class="text-action" type="button" data-go-page="library">Voir toute la collection →</button></div>
+      <div id="homeCafes" class="grid-cafes"></div>
+      <div class="home-bottom-grid"><div class="section-box"><span class="eyebrow">À RETENIR</span><h3>Votre journal en un coup d’œil</h3><p class="help-text">Les achats, cadeaux et dégustations sont regroupés dans un même fil chronologique.</p><button type="button" class="secondary-action" data-go-page="purchases">Ouvrir le journal</button></div><div class="section-box"><span class="eyebrow">VOTRE GOÛT</span><h3>Les cafés qui vous ressemblent</h3><p class="help-text">Retrouvez vos profils aromatiques favoris et vos cafés les mieux notés dans les analyses.</p><button type="button" class="secondary-action" data-go-page="stats">Voir les analyses</button></div></div>
+    </section>
+    <section class="app-page" id="page-library"><div class="page-heading"><div><span class="eyebrow">VOTRE SÉLECTION</span><h2>Mes cafés</h2><p>Une bibliothèque personnelle, à explorer et à enrichir.</p></div><button type="button" class="primary" id="libraryAddBtn">＋ Ajouter</button></div>
+      <div class="controls atelier-controls"><input type="search" id="searchInput" placeholder="Rechercher un café, un torréfacteur, une origine…" />
+      <select id="filterRoaster" aria-label="Filtrer par torréfacteur"><option value="">Tous les torréfacteurs</option></select><select id="filterOrigin" aria-label="Filtrer par origine"><option value="">Toutes les origines</option></select>
+      <select id="filterRating" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="5">5 étoiles</option><option value="4">4 étoiles et +</option><option value="3">3 étoiles et +</option><option value="2">2 étoiles et +</option></select>
+      <select id="filterAroma" aria-label="Filtrer par profil aromatique"><option value="">Tous les profils aromatiques</option></select>
+      <select id="filterIntensity" aria-label="Filtrer par intensité espresso"><option value="">Toutes intensités espresso</option><option value="1">Intensité espresso 1</option><option value="2">Intensité espresso 2</option><option value="3">Intensité espresso 3</option></select>
+      <select id="sortSelect" aria-label="Trier les cafés"><option value="recent">Plus récents</option><option value="rating">Meilleure note</option><option value="priceAsc">Prix croissant</option><option value="name">Nom (A–Z)</option></select></div>
+      <div id="cafesContainer" class="grid-cafes"></div>
+    </section>
+    <section class="app-page" id="page-purchases"><div class="page-heading"><div><span class="eyebrow">VOTRE HISTORIQUE</span><h2>Le journal</h2><p>Achats, cadeaux et dégustations réunis dans l’ordre chronologique.</p></div><div class="journal-actions"><button type="button" class="secondary-action" id="newEntryBtn">＋ Achat / cadeau</button><button type="button" class="primary" id="newTastingBtn">＋ Dégustation</button></div></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
+    <section class="app-page" id="page-stats"><div class="page-heading"><div><span class="eyebrow">MIEUX COMPRENDRE VOS HABITUDES</span><h2>Analyses</h2><p>Des repères construits à partir de votre carnet.</p></div><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="stats-grid"><div class="section-box"><h3>Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div><p class="help-text">L’estimation de consommation est calculée à partir des quantités enregistrées, pas d’un suivi de stock.</p></div><div class="section-box"><h3>Votre signature aromatique</h3><div id="statsInsights" class="insights-list"></div></div></div></section>
+    <section class="app-page" id="page-backup"><div class="page-heading"><div><span class="eyebrow">VOS DONNÉES</span><h2>Sauvegarde</h2><p>Gardez une copie de votre carnet ou restaurez-la.</p></div></div><div class="grid-cafes" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"><div class="section-box"><h3>Exporter mon carnet</h3><p class="help-text">Téléchargez une copie de vos cafés, entrées et dégustations.</p><button class="primary" type="button" id="btnExport">↓ Exporter le carnet (JSON)</button></div><div class="section-box"><h3>Importer une sauvegarde</h3><p class="help-text">Réintégrez une sauvegarde existante à votre bibliothèque.</p><button type="button" id="btnImport">↑ Importer un fichier JSON</button></div></div></section>
+  </main>  </main>
 
   <!-- Modale Formulaire Café (Ajout / Édition) -->
   <div class="modal-backdrop" id="formModal" aria-hidden="true">
@@ -777,6 +791,7 @@ button:active{transform:scale(.97)}
               <label for="roastIntensity">Intensité / Torréfaction indiquée</label>
               <input type="text" id="roastIntensity" placeholder="Ex. Claire, 3/5, Medium" />
             </div>
+            <div class="field span-2"><label for="aromaProfile">Profil aromatique</label><input type="text" id="aromaProfile" placeholder="Ex. chocolat, noisette, agrumes, fruits rouges…" /><p class="help-text">Séparez les arômes par des virgules pour faciliter les filtres.</p></div>
             <div class="field span-2">
               <label style="display:flex;align-items:center;gap:9px;color:var(--ink);font-size:.9rem"><input type="checkbox" id="isOrganic" style="width:18px;height:18px;margin:0;accent-color:var(--accent-2)" /> Café certifié biologique (bio)</label>
               <p class="help-text">À cocher si le paquet ou le torréfacteur indique une certification biologique.</p>
@@ -870,6 +885,14 @@ button:active{transform:scale(.97)}
   </div>
 
   <div class="modal-backdrop" id="entryModal" aria-hidden="true"><div class="modal"><div class="modal-header"><h2>Nouvelle entrée de café</h2><button class="small" type="button" id="closeEntryModal">✕</button></div><form id="entryForm" class="modal-body"><div class="section-box"><h3>Le café de la bibliothèque</h3><div class="field"><label for="entryCoffeeId">Sélectionner un café *</label><select id="entryCoffeeId" required></select></div><p class="help-text">Le café n'existe pas encore ? Créez d'abord sa fiche.</p></div><div class="section-box"><h3>Détails de l'entrée</h3><div class="entry-modal-grid"><div class="field"><label for="entryType">Type</label><select id="entryType"><option value="purchase">Achat</option><option value="gift">Cadeau reçu</option><option value="other">Autre entrée</option></select></div><div class="field"><label for="entryDate">Date *</label><input id="entryDate" type="date" required></div><div class="field"><label for="entryGrams">Quantité (grammes) *</label><input id="entryGrams" type="number" inputmode="numeric" min="1" step="1" required placeholder="250"></div><div class="field"><label for="entryPrice">Prix payé (€)</label><input id="entryPrice" type="number" inputmode="decimal" min="0" step=".01" placeholder="0"><small class="help-text" id="entryPricePerKg">Prix au kilo : —</small></div><div class="field span-2"><label for="entrySource">Magasin, site ou personne</label><input id="entrySource" placeholder="Boutique, site web, offert par…"></div><div class="field span-2"><label for="entryNote">Note facultative</label><input id="entryNote" placeholder="Promotion, cadeau d'anniversaire…"></div></div></div></form><div class="modal-footer"><button type="button" id="cancelEntryBtn">Annuler</button><button type="submit" form="entryForm" class="primary">Ajouter à l'historique</button></div></div></div>
+  <div class="modal-backdrop" id="tastingModal" aria-hidden="true"><div class="modal"><div class="modal-header"><h2>Nouvelle dégustation</h2><button class="small" type="button" id="closeTastingModal" aria-label="Fermer">✕</button></div><form id="tastingForm" class="modal-body"><div class="section-box"><h3>La tasse du jour</h3><div class="form-grid">
+    <div class="field span-2"><label for="tastingCoffeeId">Café dégusté *</label><select id="tastingCoffeeId" required></select></div>
+    <div class="field"><label for="tastingDate">Date *</label><input id="tastingDate" type="date" required /></div><div class="field"><label for="tastingMethod">Préparation</label><select id="tastingMethod"><option>Espresso</option><option>Café long</option><option>Americano</option><option>Cappuccino / latte</option><option>Filtre</option><option>Autre</option></select></div>
+    <div class="field"><label for="tastingRating">Note (1 à 5)</label><select id="tastingRating"><option value="5">★★★★★ — Excellent</option><option value="4" selected>★★★★☆ — Très bon</option><option value="3">★★★☆☆ — Correct</option><option value="2">★★☆☆☆ — Décevant</option><option value="1">★☆☆☆☆ — Pas aimé</option></select></div>
+    <div class="field"><label for="tastingAromas">Arômes ressentis</label><input id="tastingAromas" placeholder="Chocolat, noisette, agrumes…" /></div>
+    <div class="field"><label for="tastingAcidity">Acidité</label><select id="tastingAcidity"><option value="">Non renseignée</option><option>Faible</option><option>Équilibrée</option><option>Vive</option></select></div><div class="field"><label for="tastingBitterness">Amertume</label><select id="tastingBitterness"><option value="">Non renseignée</option><option>Faible</option><option>Équilibrée</option><option>Marquée</option></select></div>
+    <div class="field span-2"><label for="tastingNotes">Notes et réglages</label><textarea id="tastingNotes" placeholder="Ressenti en tasse, mouture, intensité, quantité d’eau, ajustements…"></textarea></div>
+  </div></div></form><div class="modal-footer"><button type="button" id="cancelTastingBtn">Annuler</button><button type="submit" form="tastingForm" class="primary">Enregistrer la dégustation</button></div></div></div>
   <!-- Modale Détail Café -->
   <div class="modal-backdrop" id="detailModal" aria-hidden="true">
     <div class="modal">
@@ -880,7 +903,7 @@ button:active{transform:scale(.97)}
       <div class="modal-body" id="detailBody"></div>
       <div class="modal-footer">
         <button class="danger small" id="detailDeleteBtn" type="button">Supprimer</button>
-        <button class="primary small" id="detailEditBtn" type="button">Modifier</button><button class="small" id="detailAddEntryBtn" type="button">＋ Achat / cadeau</button>
+        <button class="primary small" id="detailEditBtn" type="button">Modifier</button><button class="small" id="detailAddEntryBtn" type="button">＋ Achat / cadeau</button><button class="small" id="detailAddTastingBtn" type="button">＋ Dégustation</button>
       </div>
     </div>
   </div>
@@ -1223,85 +1246,35 @@ self.addEventListener('fetch', (event) => {
        ===================================================================== */
     function setIntensity(groupId,inputId,val){const num=["1","2","3"].includes(String(val))?String(val):"2";document.getElementById(inputId).value=num;document.querySelectorAll("#"+groupId+" .intensity-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.val===num));}
     function setMachineIntensity(val){setIntensity("espressoIntensityGroup","espressoIntensity",val);}
-    function normalizeCafe(c){const entries=Array.isArray(c.entries)?c.entries.slice():[];if(!entries.length&&(c.purchaseDate||c.weightGrams||c.purchasePrice)){entries.push({id:"legacy-"+c.id,date:c.purchaseDate||"",type:"purchase",grams:Number(c.weightGrams)||0,price:Number(c.purchasePrice)||0,source:c.purchasePlace||"",note:"Entrée reprise de l'ancienne fiche"});}return {...c,entries,espressoIntensity:Number(c.espressoIntensity||c.machineIntensity||2),longIntensity:Number(c.longIntensity||c.machineIntensity||2)};}
+    function normalizeCafe(c){const entries=Array.isArray(c.entries)?c.entries.slice():[];if(!entries.length&&(c.purchaseDate||c.weightGrams||c.purchasePrice)){entries.push({id:"legacy-"+c.id,date:c.purchaseDate||"",type:"purchase",grams:Number(c.weightGrams)||0,price:Number(c.purchasePrice)||0,source:c.purchasePlace||"",note:"Entrée reprise de l'ancienne fiche"});}return {...c,entries,tastings:Array.isArray(c.tastings)?c.tastings:[],aromaProfile:c.aromaProfile||"",espressoIntensity:Number(c.espressoIntensity||c.machineIntensity||2),longIntensity:Number(c.longIntensity||c.machineIntensity||2)};}
 
     function renderStars(n) {
       const r = Math.min(5, Math.max(1, Number(n) || 3));
       return "★".repeat(r) + "☆".repeat(5 - r);
     }
 
-    function renderCafes() {
-      const container = document.getElementById("cafesContainer");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const intensityFilter = document.getElementById("filterIntensity").value;
-      const sortBy = document.getElementById("sortSelect").value;
-
-      const filtered = cafesCache.filter((c) => {
-        if (intensityFilter && String(c.espressoIntensity || c.machineIntensity || 2) !== intensityFilter) return false;
-        if (!q) return true;
-        const hay = [
-          c.name,
-          c.roaster,
-          c.origin,
-          c.roastIntensity,
-          c.roasterDesc,
-          c.purchasePlace,
-          c.grindSetting,
-          c.personalNotes,
-          c.rebuyStatus
-        ]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes(q);
+    function refreshLibraryFilters(){
+      [["filterRoaster","Tous les torréfacteurs",c=>c.roaster],["filterOrigin","Toutes les origines",c=>c.origin],["filterAroma","Tous les profils aromatiques",c=>c.aromaProfile]].forEach(([id,label,get])=>{
+        const el=document.getElementById(id);if(!el)return;const old=el.value;
+        const values=[...new Set(cafesCache.flatMap(c=>String(get(c)||"").split(id==="filterAroma"?/[,;]+/:/\u0000/).map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"fr"));
+        el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join("");if(values.includes(old))el.value=old;
       });
-
-      filtered.sort((a, b) => {
-        if (sortBy === "rating") return (Number(b.personalRating) || 0) - (Number(a.personalRating) || 0);
-        if (sortBy === "priceAsc") return (Number(a.purchasePrice) || 999999) - (Number(b.purchasePrice) || 999999);
-        if (sortBy === "name") return (a.name || "").localeCompare(b.name || "", "fr");
-        return (b.updatedAt || 0) - (a.updatedAt || 0);
+    }
+    function renderCafes(){
+      const container=document.getElementById("cafesContainer");if(!container)return;refreshLibraryFilters();
+      const q=document.getElementById("searchInput").value.trim().toLowerCase(),intensity=document.getElementById("filterIntensity").value,roaster=document.getElementById("filterRoaster").value,origin=document.getElementById("filterOrigin").value,rating=Number(document.getElementById("filterRating").value||0),aroma=document.getElementById("filterAroma").value,sort=document.getElementById("sortSelect").value;
+      const filtered=cafesCache.filter(c=>{
+        if(intensity&&String(c.espressoIntensity||c.machineIntensity||2)!==intensity)return false;if(roaster&&c.roaster!==roaster)return false;if(origin&&c.origin!==origin)return false;if(rating&&(Number(c.personalRating)||0)<rating)return false;if(aroma&&!String(c.aromaProfile||"").toLowerCase().includes(aroma.toLowerCase()))return false;
+        return !q||[c.name,c.roaster,c.origin,c.roastIntensity,c.aromaProfile,c.roasterDesc,c.purchasePlace,c.grindSetting,c.personalNotes,c.rebuyStatus].join(" ").toLowerCase().includes(q);
       });
-
-      if (!filtered.length) {
-        container.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <p style="margin:0 0 12px;">Aucun café à afficher pour le moment.</p>
-            <button class="primary" type="button" id="emptyAddBtn">+ Ajouter un café</button>
-          </div>`;
-        document.getElementById("emptyAddBtn")?.addEventListener("click", () => openForm(null));
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((c) => {
-          return `
-            <article class="card coffee-card" data-card-id="${escapeHtml(c.id)}" tabindex="0" role="button" aria-label="Ouvrir ${escapeHtml(c.name)}">
-              <div class="card-cover">
-                ${c.labelPhoto ? `<img src="${c.labelPhoto}" alt="Souvenir étiquette ${escapeHtml(c.name)}" />` : ""}
-                <div class="card-cover-content">
-                  <div class="roaster-tag">${escapeHtml(c.roaster || "Torréfacteur non précisé")}</div>
-                  <h3 class="card-title">${escapeHtml(c.name)}</h3>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="meta-row">
-                  ${c.isOrganic ? `<span class="chip" style="background:#e8f0e3;color:#42613b;border-color:#cbdcc3">🌿 Bio</span>` : ""}
-                  ${c.origin ? `<span class="chip">🌍 ${escapeHtml(c.origin)}</span>` : ""}
-                  <span class="chip">⚙️ Mouture : ${escapeHtml(c.grindSetting || "—")}</span>
-                  <span class="chip">⚡ Espresso ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3</span>
-                  <span class="chip">☕ Long ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</span>
-                  <span class="chip">↗ ${(c.entries || []).length} entrée(s)</span>
-                </div>
-                <p class="desc-snippet">${escapeHtml(c.personalNotes || c.roasterDesc || "Aucune note renseignée.")}</p>
-              </div>
-              <div class="card-footer"><span class="stars">${renderStars(c.personalRating)}</span><span class="card-price">${getPricePerKg(c) ? money(getPricePerKg(c)) + "/kg" : ""}</span></div>         </article>`;
-        })
-        .join("");
-
-      container.querySelectorAll("[data-card-id]").forEach((card) => { const open = () => openDetail(card.dataset.cardId); card.addEventListener("click", open); card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }); });
+      filtered.sort((a,b)=>sort==="rating"?(Number(b.personalRating)||0)-(Number(a.personalRating)||0):sort==="priceAsc"?(getPricePerKg(a)||999999)-(getPricePerKg(b)||999999):sort==="name"?(a.name||"").localeCompare(b.name||"","fr"):(b.updatedAt||0)-(a.updatedAt||0));
+      if(!filtered.length){container.innerHTML='<div class="empty-state" style="grid-column:1/-1"><p>'+(cafesCache.length?'Aucun café ne correspond à ces filtres.':'Votre collection commence ici.')+'</p><button class="primary" type="button" id="emptyAddBtn">＋ Ajouter un café</button></div>';document.getElementById("emptyAddBtn")?.addEventListener("click",()=>openForm(null));return;}
+      container.innerHTML=filtered.map(c=>'<article class="card coffee-card" data-card-id="'+escapeHtml(c.id)+'" tabindex="0" role="button" aria-label="Ouvrir '+escapeHtml(c.name)+'"><div class="card-cover">'+(c.labelPhoto?'<img src="'+c.labelPhoto+'" alt="">':'')+'<div class="card-cover-content"><div class="roaster-tag">'+escapeHtml(c.roaster||"Torréfacteur non précisé")+'</div><h3 class="card-title">'+escapeHtml(c.name)+'</h3></div></div><div class="card-body"><div class="meta-row">'+(c.origin?'<span class="chip">'+escapeHtml(c.origin)+'</span>':'')+(c.isOrganic?'<span class="chip">🌿 Bio</span>':'')+'<span class="chip">Espresso '+(c.espressoIntensity||c.machineIntensity||2)+'/3</span></div><p class="desc-snippet">'+escapeHtml(c.aromaProfile||c.roasterDesc||"Profil aromatique à compléter")+'</p></div><div class="card-footer"><span class="stars">'+renderStars(c.personalRating)+'</span><span class="card-price">'+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"")+'</span></div></article>').join("");
+      container.querySelectorAll("[data-card-id]").forEach(card=>{const open=()=>openDetail(card.dataset.cardId);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
     }
 
     /* =====================================================================
+       FORMULAIRE & DÉTAIL    /* =====================================================================
        FORMULAIRE & DÉTAIL
        ===================================================================== */
     function setFormPhotoPreview(dataUrl) {
@@ -1334,6 +1307,7 @@ self.addEventListener('fetch', (event) => {
           document.getElementById("roaster").value = c.roaster || "";
           document.getElementById("origin").value = c.origin || "";
           document.getElementById("roastIntensity").value = c.roastIntensity || "";
+          document.getElementById("aromaProfile").value = c.aromaProfile || "";
           document.getElementById("isOrganic").checked = c.isOrganic === true;
           document.getElementById("roasterDesc").value = c.roasterDesc || "";
           document.getElementById("purchasePlace").value = c.purchasePlace || "";
@@ -1359,53 +1333,23 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("formModal").classList.remove("open");
     }
 
-    function openDetail(id) {
-      const c = cafesCache.find((item) => item.id === id);
-      if (!c) return;
-      currentDetailId = id;
-      document.getElementById("detailTitle").textContent = c.name;
-
-      const photoHtml = c.labelPhoto
-        ? `<figure class="detail-photo-box">
-             <img src="${c.labelPhoto}" alt="Photo souvenir de l'étiquette ${escapeHtml(c.name)}" />
-             <figcaption>Photo souvenir de l'étiquette / paquet</figcaption>
-           </figure>`
-        : "";
-
-      const priceDisplay = c.purchasePrice !== null && c.purchasePrice !== undefined && c.purchasePrice !== ""
-        ? `${Number(c.purchasePrice).toFixed(2)} €`
-        : "—";
-      const weightDisplay = c.weightGrams ? `${c.weightGrams} g` : "—";
-
-      const cafeEntries=normalizeCafe(c).entries;
-      document.getElementById("detailBody").innerHTML = `
-        ${photoHtml}
-        <div class="section-box">
-          <h3>Informations du café</h3>
-          <p style="margin:0 0 6px;"><strong>Torréfacteur :</strong> ${escapeHtml(c.roaster || "—")}</p>
-          <p style="margin:0 0 6px;"><strong>Provenance :</strong> ${escapeHtml(c.origin || "—")}</p>
-          <p style="margin:0 0 6px;"><strong>Bio :</strong> ${c.isOrganic ? "🌿 Oui" : "Non"}</p>
-          <p style="margin:0 0 6px;"><strong>Prix au kilo :</strong> ${getPricePerKg(c) ? money(getPricePerKg(c))+"/kg" : "—"}</p>
-          <p style="margin:0 0 6px;"><strong>Intensité / Torréfaction :</strong> ${escapeHtml(c.roastIntensity || "—")}</p>
-          <p style="margin:0;"><strong>Description torréfacteur :</strong> ${escapeHtml(c.roasterDesc || "—")}</p>
-        </div>
-        <div class="section-box">
-          <h3>Réglages machine</h3>
-          <p style="margin:0 0 6px;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")}</p>
-          <p style="margin:0;"><strong>Intensité espresso :</strong> ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3 • <strong>Intensité café long :</strong> ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</p>
-          <h3 style="margin-top:14px">Historique des achats &amp; cadeaux</h3>
-          <div class="entry-list">${cafeEntries.length ? cafeEntries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>`<div class="entry-row"><div><strong>${e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat"}</strong><small>${escapeHtml(e.date||"Date inconnue")} · ${escapeHtml(e.source||"Origine non précisée")}</small></div><div class="entry-meta">${Number(e.grams)||0} g<br><small>${e.type==="gift"?"Offert":(e.price==null?"Prix non renseigné":Number(e.price).toFixed(2)+" €")}${e.pricePerKg? " · "+money(e.pricePerKg)+"/kg":""}</small></div></div>`).join("") : "<p class=\"help-text\">Aucune entrée enregistrée.</p>"}</div>
-        </div>
-        <div class="section-box">
-          <h3>Notes personnelles</h3>
-          <p style="margin:0 0 6px;"><strong>Note :</strong> <span class="stars">${renderStars(c.personalRating)}</span> (${escapeHtml(c.rebuyStatus || "")})</p>
-          <p style="margin:0;">${escapeHtml(c.personalNotes || "Aucun commentaire.")}</p>
-        </div>`;
-
+    function openDetail(id){
+      const c=cafesCache.find(x=>x.id===id);if(!c)return;currentDetailId=id;document.getElementById("detailTitle").textContent=c.name;
+      const entries=normalizeCafe(c).entries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")),tastings=(c.tastings||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")),price=getPricePerKg(c);
+      const events=[...entries.map(e=>({date:e.date,html:'<div class="entry-row"><div><strong>'+(e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat")+'</strong><small>'+escapeHtml(e.date||"Date inconnue")+' · '+escapeHtml(e.source||"Non précisé")+'</small></div><div class="entry-meta">'+(Number(e.grams)||0)+' g<br><small>'+(e.type==="gift"?"Offert":e.price==null?"Prix non renseigné":money(e.price))+'</small></div></div>'})),...tastings.map(t=>({date:t.date,html:'<div class="entry-row"><div><strong>Dégustation · '+escapeHtml(t.method||"Préparation non précisée")+'</strong><small>'+escapeHtml(t.date||"Date inconnue")+' · '+escapeHtml(t.aromas||t.notes||"Sans note")+'</small></div><div class="entry-meta"><span class="stars">'+renderStars(t.rating)+'</span></div></div>'}))].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      document.getElementById("detailBody").innerHTML=(c.labelPhoto?'<figure class="detail-photo-box"><img src="'+c.labelPhoto+'" alt="Photo du paquet de '+escapeHtml(c.name)+'"><figcaption>Photo souvenir de votre paquet</figcaption></figure>':'')+
+      '<div class="detail-hero"><span class="eyebrow">'+escapeHtml(c.roaster||"TORRÉFACTEUR NON PRÉCISÉ")+'</span><h2>'+escapeHtml(c.name)+'</h2><p>'+escapeHtml(c.origin||"Origine non renseignée")+'</p><div class="stars">'+renderStars(c.personalRating)+'</div></div>'+
+      '<div class="detail-quick-actions"><button type="button" class="primary" data-detail-action="entry">＋ Achat / cadeau</button><button type="button" class="secondary-action" data-detail-action="tasting">＋ Dégustation</button></div>'+
+      '<div class="dl-grid"><div class="dl-item"><span>Prix au kilo</span><strong>'+(price?money(price)+"/kg":"—")+'</strong></div><div class="dl-item"><span>Entrées enregistrées</span><strong>'+entries.length+'</strong></div><div class="dl-item"><span>Profil aromatique</span><strong>'+escapeHtml(c.aromaProfile||"À compléter")+'</strong></div><div class="dl-item"><span>À racheter ?</span><strong>'+escapeHtml(c.rebuyStatus||"À tester / indécis")+'</strong></div></div>'+
+      '<div class="section-box"><h3>À propos de ce café</h3><p><strong>Origine :</strong> '+escapeHtml(c.origin||"—")+'</p><p><strong>Torréfaction :</strong> '+escapeHtml(c.roastIntensity||"—")+'</p><p><strong>Bio :</strong> '+(c.isOrganic?"Oui":"Non / non précisé")+'</p><p>'+escapeHtml(c.roasterDesc||"Aucune description du torréfacteur.")+'</p></div>'+
+      '<div class="section-box"><h3>Réglages machine</h3><p><strong>Mouture :</strong> '+escapeHtml(c.grindSetting||"—")+'</p><p><strong>Espresso :</strong> '+(c.espressoIntensity||c.machineIntensity||2)+'/3 · <strong>Café long :</strong> '+(c.longIntensity||c.machineIntensity||2)+'/3</p></div>'+
+      '<div class="section-box"><h3>Notes personnelles</h3><p><strong>À racheter :</strong> '+escapeHtml(c.rebuyStatus||"À tester / indécis")+'</p><p>'+escapeHtml(c.personalNotes||"Aucun commentaire pour le moment.")+'</p></div>'+
+      '<div class="section-box"><h3>Historique de ce café</h3><div class="entry-list">'+(events.length?events.map(e=>e.html).join(""):'<p class="help-text">Aucun achat, cadeau ou dégustation enregistré.</p>')+'</div></div>';
       document.getElementById("detailModal").classList.add("open");
     }
 
     /* =====================================================================
+       EXPORT / IMPORT JSON    /* =====================================================================
        EXPORT / IMPORT JSON
        ===================================================================== */
     function exportJson() {
@@ -1437,6 +1381,7 @@ self.addEventListener('fetch', (event) => {
             espressoIntensity: [1,2,3].includes(Number(item.espressoIntensity || item.machineIntensity)) ? Number(item.espressoIntensity || item.machineIntensity) : 2,
             longIntensity: [1,2,3].includes(Number(item.longIntensity || item.machineIntensity)) ? Number(item.longIntensity || item.machineIntensity) : 2,
             entries: Array.isArray(item.entries) ? item.entries : [],
+            tastings: Array.isArray(item.tastings) ? item.tastings : [],
             isOrganic: item.isOrganic === true,
             updatedAt: item.updatedAt || Date.now()
           });
@@ -1458,15 +1403,52 @@ self.addEventListener('fetch', (event) => {
     function updateEntryPricePerKg(){const grams=readDecimal(document.getElementById("entryGrams").value),price=readDecimal(document.getElementById("entryPrice").value),value=grams>0&&price>0?price/grams*1000:null;document.getElementById("entryPricePerKg").textContent=value!==null?"Prix au kilo estimé : "+money(value)+"/kg":"Renseigne le prix et le poids pour calculer le €/kg.";}
     function openEntryModal(coffeeId){const sel=document.getElementById("entryCoffeeId");sel.innerHTML=cafesCache.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr")).map(c=>"<option value=\""+escapeHtml(c.id)+"\">"+escapeHtml(c.name)+" — "+escapeHtml(c.roaster||"torréfacteur inconnu")+"</option>").join("");if(!cafesCache.length){showToast("Ajoute d'abord un café à ta bibliothèque.");setPage("library");return;}document.getElementById("entryForm").reset();sel.value=coffeeId||cafesCache[0].id;document.getElementById("entryDate").value=new Date().toISOString().slice(0,10);document.getElementById("entryPrice").value="";document.getElementById("entryGrams").value="";updateEntryPricePerKg();document.getElementById("entryModal").classList.add("open");}
     function closeEntryModal(){document.getElementById("entryModal").classList.remove("open");}
-    function renderHome(){const es=allEntries();document.getElementById("homeMetrics").innerHTML="<div class=\"metric-card\"><small>Dans la bibliothèque</small><strong>"+cafesCache.length+"</strong><span>cafés référencés</span></div><div class=\"metric-card\"><small>Entrées enregistrées</small><strong>"+es.length+"</strong><span>achats &amp; cadeaux</span></div><div class=\"metric-card\"><small>Quantité reçue</small><strong>"+(es.reduce((n,e)=>n+(Number(e.grams)||0),0)/1000).toFixed(2).replace(".",",")+" kg</strong><span>depuis le début du carnet</span></div>";const recent=cafesCache.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);const target=document.getElementById("homeCafes");target.innerHTML=recent.length?recent.map(c=>"<article class=\"card coffee-card\" data-card-id=\""+escapeHtml(c.id)+"\" tabindex=\"0\" role=\"button\"><div class=\"card-cover\"><div class=\"card-cover-content\"><div class=\"roaster-tag\">"+escapeHtml(c.roaster||"Torréfacteur non précisé")+"</div><h3 class=\"card-title\">"+escapeHtml(c.name)+"</h3></div></div><div class=\"card-body\"><div class=\"meta-row\"><span class=\"chip\">Espresso "+(c.espressoIntensity||c.machineIntensity||2)+"/3</span><span class=\"chip\">Long "+(c.longIntensity||c.machineIntensity||2)+"/3</span></div><p class=\"desc-snippet\">"+escapeHtml(c.personalNotes||c.roasterDesc||"Aucune note renseignée.")+"</p></div><div class=\"card-footer\"><span class=\"stars\">"+renderStars(c.personalRating)+"</span><span class=\"card-price\">"+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"")+"</span></div></article>").join(""):"<div class=\"empty-state\" style=\"grid-column:1/-1\"><p>Votre carnet commence ici.</p><button class=\"primary\" type=\"button\" id=\"homeEmptyAdd\">＋ Ajouter un café</button></div>";target.querySelectorAll("[data-card-id]").forEach(card=>{const open=()=>openDetail(card.dataset.cardId);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}
-    function renderPurchases(){const es=allEntries(),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0);document.getElementById("purchaseMetrics").innerHTML="<div class=\"metric-card\"><small>Entrées enregistrées</small><strong>"+es.length+"</strong><span>achats, cadeaux et autres</span></div><div class=\"metric-card\"><small>Dépenses renseignées</small><strong>"+money(spent)+"</strong><span>cadeaux exclus</span></div><div class=\"metric-card\"><small>Quantité reçue</small><strong>"+grams.toLocaleString("fr-FR")+" g</strong><span>depuis le début du carnet</span></div>";const list=document.getElementById("purchaseList");list.innerHTML=es.length?es.map(e=>"<div class=\"entry-row\"><div><strong>"+escapeHtml(e.coffeeName)+"</strong><small>"+escapeHtml(e.roaster||"")+" · "+escapeHtml(e.date||"Date inconnue")+" · "+escapeHtml(e.source||"Origine non précisée")+"</small><br><span class=\"entry-kind\">"+(e.type==="gift"?"Cadeau reçu":e.type==="other"?"Autre entrée":"Achat")+"</span></div><div class=\"entry-meta\">"+(Number(e.grams)||0)+" g<br><small>"+(e.type==="gift"?"Offert":e.price==null?"Prix non renseigné":money(e.price))+(e.type!=="gift"&&e.pricePerKg?" · "+money(e.pricePerKg)+"/kg":"")+"</small></div></div>").join(""):"<div class=\"empty-state\"><p>Aucun achat ou cadeau enregistré.</p><button class=\"primary\" type=\"button\" id=\"emptyNewEntry\">＋ Nouvelle entrée</button></div>";document.getElementById("emptyNewEntry")?.addEventListener("click",()=>openEntryModal());}
-    function renderStats(){const months=Number(document.getElementById("statsPeriod").value)||12,now=new Date(),start=new Date(now.getFullYear(),now.getMonth()-months+1,1),es=allEntries().filter(e=>e.date&&new Date(e.date+"T12:00:00")>=start&&new Date(e.date+"T12:00:00")<=now),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),paidGrams=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.grams)||0),0);document.getElementById("statsMetrics").innerHTML="<div class=\"metric-card\"><small>Quantité entrée</small><strong>"+(grams/1000).toFixed(2).replace(".",",")+" kg</strong><span>achats + cadeaux</span></div><div class=\"metric-card\"><small>Dépenses</small><strong>"+money(spent)+"</strong><span>sur la période</span></div><div class=\"metric-card\"><small>Prix moyen pondéré</small><strong>"+(paidGrams?money(spent/(paidGrams/1000))+"/kg":"—")+"</strong><span>achats payants renseignés</span></div>";const vals=[];for(let i=months-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),g=es.filter(e=>(e.date||"").slice(0,7)===key).reduce((n,e)=>n+(Number(e.grams)||0),0);vals.push({label:d.toLocaleDateString("fr-FR",{month:"short"}),g});}const max=Math.max(1,...vals.map(v=>v.g));document.getElementById("monthlyChart").innerHTML=vals.map(v=>"<div class=\"chart-month\" title=\""+v.g+" g\"><div class=\"chart-bar\" style=\"height:"+Math.max(3,v.g/max*130)+"px\"></div><small>"+escapeHtml(v.label)+"</small></div>").join("");}
+    function estimatedMonthlyIntake(months=3){
+      const now=new Date(),start=new Date(now.getFullYear(),now.getMonth()-months+1,1),es=allEntries().filter(e=>e.date&&new Date(e.date+"T12:00:00")>=start&&new Date(e.date+"T12:00:00")<=now);
+      return es.reduce((n,e)=>n+(Number(e.grams)||0),0)/Math.max(1,months);
+    }
+    function renderHome(){
+      const tastings=cafesCache.flatMap(c=>c.tastings||[]),monthly=estimatedMonthlyIntake(3);
+      document.getElementById("homeMetrics").innerHTML='<div class="metric-card"><small>Dans la collection</small><strong>'+cafesCache.length+'</strong><span>cafés référencés</span></div><div class="metric-card"><small>Dégustations</small><strong>'+tastings.length+'</strong><span>notes enregistrées</span></div><div class="metric-card"><small>Consommation estimée</small><strong>'+(monthly/1000).toFixed(2).replace(".",",")+' kg/mois</strong><span>sur les 3 derniers mois</span></div>';
+      const recent=cafesCache.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3),target=document.getElementById("homeCafes");
+      target.innerHTML=recent.length?recent.map(c=>'<article class="card coffee-card" data-card-id="'+escapeHtml(c.id)+'" tabindex="0" role="button"><div class="card-cover">'+(c.labelPhoto?'<img src="'+c.labelPhoto+'" alt="">':'')+'<div class="card-cover-content"><div class="roaster-tag">'+escapeHtml(c.roaster||"Torréfacteur non précisé")+'</div><h3 class="card-title">'+escapeHtml(c.name)+'</h3></div></div><div class="card-body"><div class="meta-row"><span class="chip">'+escapeHtml(c.origin||"Origine non précisée")+'</span></div><p class="desc-snippet">'+escapeHtml(c.aromaProfile||c.personalNotes||c.roasterDesc||"Profil à compléter")+'</p></div><div class="card-footer"><span class="stars">'+renderStars(c.personalRating)+'</span><span class="card-price">'+(getPricePerKg(c)?money(getPricePerKg(c))+"/kg":"")+'</span></div></article>').join(""):'<div class="empty-state" style="grid-column:1/-1"><p>Votre collection commence ici.</p><button class="primary" type="button" id="homeEmptyAdd">＋ Ajouter un café</button></div>';
+      target.querySelectorAll("[data-card-id]").forEach(card=>card.addEventListener("click",()=>openDetail(card.dataset.cardId)));document.getElementById("homeEmptyAdd")?.addEventListener("click",()=>openForm(null));
+    }
+    function renderPurchases(){
+      const es=allEntries(),tastings=cafesCache.flatMap(c=>(c.tastings||[]).map(t=>({...t,eventType:"tasting",coffeeId:c.id,coffeeName:c.name,roaster:c.roaster}))),events=[...es.map(e=>({...e,eventType:"entry"})),...tastings].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      const spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0);
+      document.getElementById("purchaseMetrics").innerHTML='<div class="metric-card"><small>Événements</small><strong>'+events.length+'</strong><span>achats, cadeaux, dégustations</span></div><div class="metric-card"><small>Dépenses renseignées</small><strong>'+money(spent)+'</strong><span>cadeaux exclus</span></div><div class="metric-card"><small>Quantité entrée</small><strong>'+grams.toLocaleString("fr-FR")+' g</strong><span>achats et cadeaux</span></div>';
+      const list=document.getElementById("purchaseList");
+      list.innerHTML=events.length?events.map(e=>e.eventType==="tasting"?'<div class="entry-row journal-row" data-coffee-id="'+escapeHtml(e.coffeeId)+'"><div><strong>☕ Dégustation · '+escapeHtml(e.coffeeName)+'</strong><small>'+escapeHtml(e.date||"Date inconnue")+' · '+escapeHtml(e.method||"Préparation non précisée")+' · '+escapeHtml(e.aromas||"Sans arômes notés")+'</small><br><span class="entry-kind">Dégustation</span></div><div class="entry-meta"><span class="stars">'+renderStars(e.rating)+'</span></div></div>':'<div class="entry-row journal-row" data-coffee-id="'+escapeHtml(e.coffeeId)+'"><div><strong>'+(e.type==="gift"?"🎁 Cadeau reçu":e.type==="other"?"↗ Autre entrée":"🛍 Achat")+' · '+escapeHtml(e.coffeeName)+'</strong><small>'+escapeHtml(e.date||"Date inconnue")+' · '+escapeHtml(e.roaster||"")+' · '+escapeHtml(e.source||"Non précisé")+'</small><br><span class="entry-kind">'+(e.type==="gift"?"Cadeau":e.type==="other"?"Autre entrée":"Achat")+'</span></div><div class="entry-meta">'+(Number(e.grams)||0)+' g<br><small>'+(e.type==="gift"?"Offert":e.price==null?"Prix non renseigné":money(e.price))+'</small></div></div>').join(""):'<div class="empty-state"><p>Le journal est encore vide.</p><button class="primary" type="button" id="emptyNewEntry">＋ Ajouter une première entrée</button></div>';
+      list.querySelectorAll("[data-coffee-id]").forEach(row=>row.addEventListener("click",()=>openDetail(row.dataset.coffeeId)));document.getElementById("emptyNewEntry")?.addEventListener("click",()=>openEntryModal());
+    }
+    function renderStats(){
+      const months=Number(document.getElementById("statsPeriod").value)||12,now=new Date(),start=new Date(now.getFullYear(),now.getMonth()-months+1,1),es=allEntries().filter(e=>e.date&&new Date(e.date+"T12:00:00")>=start&&new Date(e.date+"T12:00:00")<=now);
+      const grams=es.reduce((n,e)=>n+(Number(e.grams)||0),0),spent=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.price)||0),0),paidGrams=es.filter(e=>e.type!=="gift").reduce((n,e)=>n+(Number(e.grams)||0),0),monthly=grams/Math.max(1,months),tastings=cafesCache.flatMap(c=>(c.tastings||[]).map(t=>({...t,coffeeName:c.name})));
+      document.getElementById("statsMetrics").innerHTML='<div class="metric-card"><small>Consommation estimée</small><strong>'+(monthly/1000).toFixed(2).replace(".",",")+' kg/mois</strong><span>moyenne sur '+months+' mois</span></div><div class="metric-card"><small>Dépenses</small><strong>'+money(spent)+'</strong><span>sur la période</span></div><div class="metric-card"><small>Prix moyen pondéré</small><strong>'+(paidGrams?money(spent/(paidGrams/1000))+"/kg":"—")+'</strong><span>achats payants renseignés</span></div>';
+      const vals=[];for(let i=months-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),g=es.filter(e=>(e.date||"").slice(0,7)===key).reduce((n,e)=>n+(Number(e.grams)||0),0);vals.push({label:d.toLocaleDateString("fr-FR",{month:"short"}),g});}
+      const max=Math.max(1,...vals.map(v=>v.g));document.getElementById("monthlyChart").innerHTML=vals.map(v=>'<div class="chart-month" title="'+v.g+' g"><div class="chart-bar" style="height:'+Math.max(3,v.g/max*130)+'px"></div><small>'+escapeHtml(v.label)+'</small></div>').join("");
+      const counts={};cafesCache.forEach(c=>String(c.aromaProfile||"").split(/[,;]+/).map(x=>x.trim()).filter(Boolean).forEach(a=>counts[a]=(counts[a]||0)+1));tastings.forEach(t=>String(t.aromas||"").split(/[,;]+/).map(x=>x.trim()).filter(Boolean).forEach(a=>counts[a]=(counts[a]||0)+1));
+      const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5),best=cafesCache.slice().sort((a,b)=>(Number(b.personalRating)||0)-(Number(a.personalRating)||0))[0];
+      document.getElementById("statsInsights").innerHTML=(top.length?'<div class="insight-item"><span>Arômes les plus présents</span><strong>'+top.map(x=>escapeHtml(x[0])).join(" · ")+'</strong></div>':'<p class="help-text">Ajoutez des profils aromatiques pour faire apparaître vos préférences.</p>')+(best?'<div class="insight-item"><span>Café le mieux noté</span><strong>'+escapeHtml(best.name)+' · '+renderStars(best.personalRating)+'</strong></div>':'')+'<div class="insight-item"><span>Dégustations consignées</span><strong>'+tastings.length+'</strong></div>';
+    }
+    function openTastingModal(coffeeId){
+      if(!cafesCache.length){showToast("Ajoutez d’abord un café à votre bibliothèque.");setPage("library");return;}
+      const sel=document.getElementById("tastingCoffeeId");sel.innerHTML=cafesCache.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr")).map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.name)+' — '+escapeHtml(c.roaster||"")+'</option>').join("");
+      document.getElementById("tastingForm").reset();sel.value=coffeeId||cafesCache[0].id;document.getElementById("tastingDate").value=new Date().toISOString().slice(0,10);document.getElementById("tastingModal").classList.add("open");
+    }
+    function closeTastingModal(){document.getElementById("tastingModal").classList.remove("open");}
+    function setPage(name){document.querySelectorAll(".app-page").forEach(el=>el.classList.toggle("active",el.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="purchases")renderPurchases();if(name==="stats")renderStats();if(name==="library")renderCafes();}
     document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
     document.querySelectorAll("[data-go-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goPage)));
     
     document.getElementById("newEntryBtn").addEventListener("click",()=>openEntryModal());document.getElementById("closeEntryModal").addEventListener("click",closeEntryModal);document.getElementById("cancelEntryBtn").addEventListener("click",closeEntryModal);document.getElementById("statsPeriod").addEventListener("change",renderStats);
+    document.getElementById("newTastingBtn").addEventListener("click",()=>openTastingModal());document.getElementById("homeQuickTasting").addEventListener("click",()=>openTastingModal());document.getElementById("closeTastingModal").addEventListener("click",closeTastingModal);document.getElementById("cancelTastingBtn").addEventListener("click",closeTastingModal);
+    document.getElementById("tastingForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("tastingCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const tasting={id:"tasting-"+Date.now(),date:document.getElementById("tastingDate").value,method:document.getElementById("tastingMethod").value,rating:Number(document.getElementById("tastingRating").value)||3,aromas:document.getElementById("tastingAromas").value.trim(),acidity:document.getElementById("tastingAcidity").value,bitterness:document.getElementById("tastingBitterness").value,notes:document.getElementById("tastingNotes").value.trim()};const updated={...c,tastings:[...(c.tastings||[]),tasting],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){cafesCache=cafesCache.map(x=>x.id===id?updated:x);closeTastingModal();renderCafes();renderHome();renderPurchases();renderStats();if(currentDetailId===id)openDetail(id);showToast("Dégustation enregistrée.");}});
+    document.getElementById("detailBody").addEventListener("click",e=>{const action=e.target.closest("[data-detail-action]")?.dataset.detailAction;if(action==="entry"){document.getElementById("detailModal").classList.remove("open");openEntryModal(currentDetailId);}if(action==="tasting"){document.getElementById("detailModal").classList.remove("open");openTastingModal(currentDetailId);}});
+    document.getElementById("detailAddTastingBtn").addEventListener("click",()=>{const id=currentDetailId;document.getElementById("detailModal").classList.remove("open");openTastingModal(id);});
     document.getElementById("entryType").addEventListener("change",e=>{if(e.target.value==="gift")document.getElementById("entryPrice").value="0";else if(document.getElementById("entryPrice").value==="0")document.getElementById("entryPrice").value="";updateEntryPricePerKg();});document.getElementById("entryPrice").addEventListener("input",updateEntryPricePerKg);document.getElementById("entryGrams").addEventListener("input",updateEntryPricePerKg);
-    document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:readDecimal(document.getElementById("entryPrice").value),pricePerKg:readDecimal(document.getElementById("entryGrams").value)>0&&readDecimal(document.getElementById("entryPrice").value)>0?readDecimal(document.getElementById("entryPrice").value)/readDecimal(document.getElementById("entryGrams").value)*1000:null,source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){closeEntryModal();renderPurchases();renderStats();showToast("Entrée ajoutée à l'historique.");}});
+    document.getElementById("entryForm").addEventListener("submit",async e=>{e.preventDefault();const id=document.getElementById("entryCoffeeId").value,c=cafesCache.find(x=>x.id===id);if(!c)return;const entry={id:"entry-"+Date.now(),type:document.getElementById("entryType").value,date:document.getElementById("entryDate").value,grams:Number(document.getElementById("entryGrams").value),price:document.getElementById("entryPrice").value===""?null:readDecimal(document.getElementById("entryPrice").value),pricePerKg:readDecimal(document.getElementById("entryGrams").value)>0&&readDecimal(document.getElementById("entryPrice").value)>0?readDecimal(document.getElementById("entryPrice").value)/readDecimal(document.getElementById("entryGrams").value)*1000:null,source:document.getElementById("entrySource").value.trim(),note:document.getElementById("entryNote").value.trim()};const updated={...c,entries:[...(c.entries||[]),entry],updatedAt:Date.now()};if(await saveCafeToStorage(updated)){cafesCache=cafesCache.map(x=>x.id===id?updated:x);closeEntryModal();renderCafes();renderHome();renderPurchases();renderStats();if(currentDetailId===id)openDetail(id);showToast("Entrée ajoutée à l'historique.");}});
 
     /* =====================================================================
        INITIALISATION & ÉVÉNEMENTS
@@ -1552,6 +1534,7 @@ self.addEventListener('fetch', (event) => {
           roaster: document.getElementById("roaster").value.trim(),
           origin: document.getElementById("origin").value.trim(),
           roastIntensity: document.getElementById("roastIntensity").value.trim(),
+          aromaProfile: document.getElementById("aromaProfile").value.trim(),
           isOrganic: document.getElementById("isOrganic").checked,
           roasterDesc: document.getElementById("roasterDesc").value.trim(),
           purchasePlace: document.getElementById("purchasePlace").value.trim(),
@@ -1599,9 +1582,8 @@ self.addEventListener('fetch', (event) => {
       });
 
       // Recherche, filtre et tri
-      document.getElementById("searchInput").addEventListener("input", renderCafes);
-      document.getElementById("filterIntensity").addEventListener("change", renderCafes);
-      document.getElementById("sortSelect").addEventListener("change", renderCafes);
+      document.getElementById("searchInput").addEventListener("input",renderCafes);
+      ["filterIntensity","filterRoaster","filterOrigin","filterRating","filterAroma","sortSelect"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderCafes));
 
       // Connexion / déconnexion du compte Google
       document.getElementById("btnGoogleAuth").addEventListener("click", async () => {
