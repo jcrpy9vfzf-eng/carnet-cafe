@@ -671,10 +671,10 @@
     <div class="controls">
       <input type="search" id="searchInput" placeholder="Rechercher un café, torréfacteur, provenance, lieu ou note..." />
       <select id="filterIntensity" aria-label="Filtrer par intensité machine">
-        <option value="">Toutes intensités machine</option>
-        <option value="1">Intensité machine 1</option>
-        <option value="2">Intensité machine 2</option>
-        <option value="3">Intensité machine 3</option>
+        <option value="">Toutes intensités espresso</option>
+        <option value="1">Intensité espresso 1</option>
+        <option value="2">Intensité espresso 2</option>
+        <option value="3">Intensité espresso 3</option>
       </select>
       <select id="sortSelect" aria-label="Trier les cafés">
         <option value="recent">Tri : plus récents</option>
@@ -1389,7 +1389,7 @@ self.addEventListener('fetch', (event) => {
           <p style="margin:0;"><strong>Description torréfacteur :</strong> ${escapeHtml(c.roasterDesc || "—")}</p>
         </div>
         <div class="section-box">
-          <h3>Achat &amp; réglages machine</h3>
+          <h3>Réglages machine</h3>
           <p style="margin:0 0 6px;"><strong>Mouture :</strong> ${escapeHtml(c.grindSetting || "—")}</p>
           <p style="margin:0;"><strong>Intensité espresso :</strong> ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3 • <strong>Intensité café long :</strong> ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</p>
           <h3 style="margin-top:14px">Historique des achats &amp; cadeaux</h3>
