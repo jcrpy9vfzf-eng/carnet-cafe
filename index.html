@@ -646,7 +646,7 @@
       </div>
       <div class="actions-bar">
         <button class="primary" id="btnNewCafe">+ Nouveau café</button>
-        <button id="btnSyncConfig">Sync / Cloud</button>
+        <button id="btnGoogleAuth" type="button">Se connecter avec Google</button>
         <button id="btnExport">Exporter JSON</button>
         <button id="btnImport">Importer JSON</button>
         <button id="btnPwaHelp">PWA &amp; GitHub</button>
@@ -916,7 +916,7 @@
   <!-- Module principal : stockage local (IndexedDB + localStorage) & synchronisation Firebase -->
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -930,9 +930,15 @@
     const DB_VERSION = 1;
     const STORE_NAME = "cafes";
     const LS_BACKUP_KEY = "carnet_cafe_backup_v2";
-    const LS_FB_CONFIG_KEY = "carnet_cafe_firebase_config_v1";
-    const LS_CARNET_CODE_KEY = "carnet_cafe_shared_code_v1";
-    const DEFAULT_CARNET_CODE = "carnet-cafe-principal";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDYC41-3lfORsARvPeJy7hLrjg97_mvCTc",
+      authDomain: "carnet-cafe.firebaseapp.com",
+      projectId: "carnet-cafe",
+      storageBucket: "carnet-cafe.firebasestorage.app",
+      messagingSenderId: "588186569674",
+      appId: "1:588186569674:web:700045e200faa47a439d33",
+      measurementId: "G-YJZ32KFR0J"
+    };
 
     const MANIFEST_CONTENT = JSON.stringify({
       name: "Carnet Café",
@@ -985,27 +991,7 @@ self.addEventListener('fetch', (event) => {
   );
 });`;
 
-    const SAMPLE_CAFES = [
-      {
-        id: "sample-ethiopia-1",
-        name: "Guji Hambela Wamena",
-        roaster: "Torréfaction des Pentes",
-        origin: "Éthiopie — Oromia, naturel",
-        roastIntensity: "Claire / Filter",
-        roasterDesc: "Notes florales de jasmin, pêche blanche et pointe de cacao doux.",
-        purchasePlace: "Boutique centre-ville",
-        purchasePrice: 15.2,
-        purchaseDate: new Date().toISOString().slice(0, 10),
-        weightGrams: 250,
-        grindSetting: "Cran 5 — Moyenne-fine",
-        machineIntensity: 2,
-        personalRating: 5,
-        rebuyStatus: "Oui, à racheter",
-        personalNotes: "Très aromatique au réveil, belle rondeur à l'intensité 2.",
-        labelPhoto: "",
-        updatedAt: Date.now()
-      }
-    ];
+    // La collection démarre volontairement vide : aucun café de démonstration.
 
     let dbInstance = null;
     let cafesCache = [];
@@ -1014,6 +1000,8 @@ self.addEventListener('fetch', (event) => {
     let fbAuth = null;
     let fbUser = null;
     let unsubscribeSnapshot = null;
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1091,16 +1079,7 @@ self.addEventListener('fetch', (event) => {
 
     async function updateStorageStrip() {
       const statusEl = document.getElementById("storageStatus");
-      let persisted = false;
-      if (navigator.storage && navigator.storage.persist) {
-        try {
-          persisted = await navigator.storage.persist();
-        } catch (_) {}
-      }
-      const badge = persisted
-        ? `<span class="pill ok">✓ Stockage persistant</span>`
-        : `<span class="pill warn">Stockage local</span>`;
-      statusEl.innerHTML = `${badge} <span>${cafesCache.length} café(s) en local</span>`;
+      statusEl.innerHTML = `<span class="pill ok">☁ Données cloud</span> <span>${cafesCache.length} café(s) dans le carnet</span>`;
     }
 
     function updateSyncStrip(stateText, type = "warn") {
@@ -1138,118 +1117,15 @@ self.addEventListener('fetch', (event) => {
     }
 
     /* =====================================================================
-       SYNCHRONISATION FIREBASE (Auth anonyme + Firestore temps réel)
+       AUTHENTIFICATION GOOGLE & SYNCHRONISATION PERSONNELLE FIRESTORE
        ===================================================================== */
-    function parseFirebaseConfigInput(rawText) {
-      const trimmed = (rawText || "").trim();
-      if (!trimmed) return null;
-      try {
-        return JSON.parse(trimmed);
-      } catch (_) {
-        const cleaned = trimmed
-          .replace(/^(const|let|var)\s+firebaseConfig\s*=\s*/i, "")
-          .replace(/;\s*$/, "")
-          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-          .replace(/'/g, '"')
-          .replace(/,\s*([}\]])/g, "$1");
-        return JSON.parse(cleaned);
-      }
-    }
-
-    function getSharedCarnetCode() {
-      const code = (localStorage.getItem(LS_CARNET_CODE_KEY) || "").trim();
-      return (code || DEFAULT_CARNET_CODE).replace(/[^a-zA-Z0-9_-]/g, "-");
-    }
+    const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    fbAuth = getAuth(firebaseApp);
+    fbDb = getFirestore(firebaseApp);
 
     function getCloudCollectionRef() {
-      if (!fbDb) return null;
-      const code = getSharedCarnetCode();
-      return collection(fbDb, "carnets_cafe", code, "cafes");
-    }
-
-    async function connectFirebaseSync(showFeedback = false) {
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
-      }
-
-      const rawConfig = localStorage.getItem(LS_FB_CONFIG_KEY) || "";
-      if (!rawConfig.trim()) {
-        fbDb = null;
-        fbAuth = null;
-        fbUser = null;
-        updateSyncStrip("Mode local (hors sync cloud)", "warn");
-        return;
-      }
-
-      let configObj;
-      try {
-        configObj = parseFirebaseConfigInput(rawConfig);
-        if (!configObj || !configObj.projectId || !configObj.apiKey) {
-          throw new Error("Configuration Firebase incomplète.");
-        }
-      } catch (err) {
-        updateSyncStrip("Config Firebase invalide", "warn");
-        if (showFeedback) showToast("Vérifie le format de ta configuration Firebase.");
-        return;
-      }
-
-      try {
-        updateSyncStrip("Connexion cloud...", "info");
-        const appInstance = getApps().length ? getApp() : initializeApp(configObj);
-        fbAuth = getAuth(appInstance);
-        fbDb = getFirestore(appInstance);
-
-        await signInAnonymously(fbAuth);
-        fbUser = fbAuth.currentUser;
-
-        onAuthStateChanged(fbAuth, (user) => {
-          fbUser = user || null;
-        });
-
-        const colRef = getCloudCollectionRef();
-        unsubscribeSnapshot = onSnapshot(
-          colRef,
-          async (snapshot) => {
-            const cloudItems = [];
-            snapshot.forEach((docSnap) => {
-              cloudItems.push({ id: docSnap.id, ...docSnap.data() });
-            });
-
-            if (cloudItems.length > 0) {
-              const cloudIds = new Set(cloudItems.map((i) => i.id));
-              for (const item of cloudItems) {
-                await idbPut(item);
-              }
-              for (const localItem of cafesCache) {
-                if (!cloudIds.has(localItem.id) && localItem._pendingCloud) {
-                  await setDoc(doc(colRef, localItem.id), stripLocalFlags(localItem));
-                }
-              }
-              cafesCache = await idbGetAll();
-              syncLocalStorageBackup(cafesCache);
-              renderCafes();
-              updateStorageStrip();
-            } else if (cafesCache.length > 0) {
-              for (const item of cafesCache) {
-                await setDoc(doc(colRef, item.id), stripLocalFlags(item));
-              }
-            }
-
-            updateSyncStrip(`✓ Synchronisé (${getSharedCarnetCode()})`, "ok");
-            if (showFeedback) showToast("Synchronisation Firebase active.");
-          },
-          (err) => {
-            console.error("Erreur Firestore :", err);
-            updateSyncStrip("Hors ligne / accès cloud limité", "warn");
-            if (showFeedback) showToast("Lecture locale active (vérifie la connexion ou les règles Firestore).");
-          }
-        );
-      } catch (err) {
-        console.error("Erreur initialisation Firebase :", err);
-        updateSyncStrip("Mode local (connexion cloud impossible)", "warn");
-        if (showFeedback) showToast("Connexion Firebase impossible, mode local conservé.");
-      }
+      if (!fbDb || !fbUser) return null;
+      return collection(fbDb, "users", fbUser.uid, "coffees");
     }
 
     function stripLocalFlags(cafe) {
@@ -1257,40 +1133,63 @@ self.addEventListener('fetch', (event) => {
       return clean;
     }
 
-    async function saveCafeToStorage(cafeObj) {
-      const colRef = getCloudCollectionRef();
-      let synced = false;
+    function updateAccountButton() {
+      const btn = document.getElementById("btnGoogleAuth");
+      if (!btn) return;
+      btn.textContent = fbUser ? "Déconnexion" : "Se connecter avec Google";
+      btn.title = fbUser ? (fbUser.email || "Compte Google connecté") : "Connexion avec votre compte Google";
+    }
 
-      if (colRef && navigator.onLine) {
-        try {
-          await setDoc(doc(colRef, cafeObj.id), stripLocalFlags(cafeObj));
-          synced = true;
-        } catch (_) {
-          synced = false;
-        }
+    function watchUserCollection(user) {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
       }
-
-      const localRecord = synced ? stripLocalFlags(cafeObj) : { ...cafeObj, _pendingCloud: Boolean(colRef) };
-      await idbPut(localRecord);
-      cafesCache = await idbGetAll();
-      syncLocalStorageBackup(cafesCache);
+      cafesCache = [];
       renderCafes();
       updateStorageStrip();
-      return synced;
+      if (!user) {
+        updateSyncStrip("Connexion Google requise", "warn");
+        return;
+      }
+      updateSyncStrip("Synchronisation en cours…", "info");
+      const colRef = collection(fbDb, "users", user.uid, "coffees");
+      unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+        cafesCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        cafesCache.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        renderCafes();
+        updateStorageStrip();
+        updateSyncStrip("Synchronisé avec Google", "ok");
+      }, (error) => {
+        console.error("Firestore error:", error);
+        updateSyncStrip("Erreur de synchronisation — vérifie les règles Firestore", "warn");
+        showToast("Lecture cloud impossible. Vérifie les règles de sécurité Firestore.");
+      });
+    }
+
+    async function saveCafeToStorage(cafeObj) {
+      if (!fbUser) {
+        showToast("Connecte-toi avec Google avant d'enregistrer un café.");
+        return false;
+      }
+      try {
+        await setDoc(doc(fbDb, "users", fbUser.uid, "coffees", cafeObj.id), stripLocalFlags(cafeObj));
+        return true;
+      } catch (error) {
+        console.error("Save error:", error);
+        showToast("Enregistrement impossible : vérifie la connexion et les règles Firestore.");
+        return false;
+      }
     }
 
     async function deleteCafeFromStorage(id) {
-      const colRef = getCloudCollectionRef();
-      if (colRef && navigator.onLine) {
-        try {
-          await deleteDoc(doc(colRef, id));
-        } catch (_) {}
+      if (!fbUser) return;
+      try {
+        await deleteDoc(doc(fbDb, "users", fbUser.uid, "coffees", id));
+      } catch (error) {
+        console.error("Delete error:", error);
+        showToast("Suppression impossible. Vérifie les règles Firestore.");
       }
-      await idbDelete(id);
-      cafesCache = await idbGetAll();
-      syncLocalStorageBackup(cafesCache);
-      renderCafes();
-      updateStorageStrip();
     }
 
     /* =====================================================================
@@ -1540,30 +1439,16 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("manifestPreview").textContent = MANIFEST_CONTENT;
       document.getElementById("swPreview").textContent = SW_CONTENT;
 
-      try {
-        cafesCache = await idbGetAll();
-        if (!cafesCache.length) {
-          const backupRaw = localStorage.getItem(LS_BACKUP_KEY);
-          if (backupRaw) {
-            const restored = JSON.parse(backupRaw);
-            if (Array.isArray(restored) && restored.length) {
-              for (const item of restored) await idbPut(item);
-              cafesCache = await idbGetAll();
-            }
-          }
-        }
-        if (!cafesCache.length) {
-          for (const sample of SAMPLE_CAFES) await idbPut(sample);
-          cafesCache = await idbGetAll();
-        }
-        syncLocalStorageBackup(cafesCache);
-      } catch (_) {
-        cafesCache = [...SAMPLE_CAFES];
-      }
-
+      // Les données proviennent exclusivement du compte Google connecté.
+      // Aucun exemple ni ancien cache local n'est importé automatiquement.
+      cafesCache = [];
       renderCafes();
       await updateStorageStrip();
-      await connectFirebaseSync(false);
+      onAuthStateChanged(fbAuth, (user) => {
+        fbUser = user || null;
+        updateAccountButton();
+        watchUserCollection(fbUser);
+      });
 
       // Formulaire café
       document.getElementById("btnNewCafe").addEventListener("click", () => openForm(null));
@@ -1623,8 +1508,9 @@ self.addEventListener('fetch', (event) => {
         }
 
         const synced = await saveCafeToStorage(cafeObj);
+        if (!synced) return;
         closeForm();
-        showToast(synced ? "Café enregistré et synchronisé !" : "Café enregistré en local.");
+        showToast("Café enregistré et synchronisé !");
       });
 
       // Modale détail
@@ -1650,73 +1536,21 @@ self.addEventListener('fetch', (event) => {
       document.getElementById("filterIntensity").addEventListener("change", renderCafes);
       document.getElementById("sortSelect").addEventListener("change", renderCafes);
 
-      // Modale Synchronisation Cloud (Firebase)
-      const syncMsgBox = document.getElementById("syncActionMessage");
-      document.getElementById("btnSyncConfig").addEventListener("click", () => {
-        document.getElementById("sharedCarnetCode").value = localStorage.getItem(LS_CARNET_CODE_KEY) || DEFAULT_CARNET_CODE;
-        document.getElementById("firebaseConfigInput").value = localStorage.getItem(LS_FB_CONFIG_KEY) || "";
-        syncMsgBox.style.display = "none";
-        document.getElementById("syncModal").classList.add("open");
-      });
-
-      document.getElementById("closeSyncModal").addEventListener("click", () => {
-        document.getElementById("syncModal").classList.remove("open");
-      });
-
-      document.getElementById("saveSyncConfigBtn").addEventListener("click", async () => {
-        const codeVal = (document.getElementById("sharedCarnetCode").value || DEFAULT_CARNET_CODE).trim();
-        const cfgVal = document.getElementById("firebaseConfigInput").value.trim();
-
-        if (!cfgVal) {
-          localStorage.removeItem(LS_FB_CONFIG_KEY);
-          localStorage.setItem(LS_CARNET_CODE_KEY, codeVal);
-          await connectFirebaseSync(true);
-          document.getElementById("syncModal").classList.remove("open");
-          return;
-        }
-
+      // Connexion / déconnexion du compte Google
+      document.getElementById("btnGoogleAuth").addEventListener("click", async () => {
         try {
-          const parsed = parseFirebaseConfigInput(cfgVal);
-          if (!parsed || !parsed.projectId || !parsed.apiKey) {
-            throw new Error("Il manque apiKey ou projectId dans la configuration.");
+          if (fbUser) {
+            await signOut(fbAuth);
+            showToast("Déconnexion effectuée.");
+          } else {
+            await signInWithPopup(fbAuth, googleProvider);
           }
-          localStorage.setItem(LS_CARNET_CODE_KEY, codeVal);
-          localStorage.setItem(LS_FB_CONFIG_KEY, JSON.stringify(parsed, null, 2));
-          await connectFirebaseSync(true);
-          document.getElementById("syncModal").classList.remove("open");
-        } catch (err) {
-          syncMsgBox.style.display = "block";
-          syncMsgBox.textContent = `Configuration non reconnue : ${err.message}`;
+        } catch (error) {
+          console.error("Google sign-in error:", error);
+          showToast(error.code === "auth/unauthorized-domain"
+            ? "Domaine non autorisé dans Firebase Authentication."
+            : "Connexion Google impossible. Vérifie le fournisseur Google et réessaie.");
         }
-      });
-
-      document.getElementById("pushLocalToCloudBtn").addEventListener("click", async () => {
-        const colRef = getCloudCollectionRef();
-        if (!colRef) {
-          syncMsgBox.style.display = "block";
-          syncMsgBox.textContent = "Enregistre d'abord une configuration Firebase valide pour envoyer tes cafés locaux.";
-          return;
-        }
-        try {
-          for (const item of cafesCache) {
-            await setDoc(doc(colRef, item.id), stripLocalFlags(item));
-          }
-          syncMsgBox.style.display = "block";
-          syncMsgBox.textContent = `${cafesCache.length} café(s) local(aux) envoyé(s) vers le carnet partagé « ${getSharedCarnetCode()} ».`;
-          showToast("Cafés locaux envoyés vers le cloud.");
-        } catch (err) {
-          syncMsgBox.style.display = "block";
-          syncMsgBox.textContent = `Envoi impossible : ${err.message}`;
-        }
-      });
-
-      document.getElementById("clearSyncConfigBtn").addEventListener("click", async () => {
-        localStorage.removeItem(LS_FB_CONFIG_KEY);
-        document.getElementById("firebaseConfigInput").value = "";
-        await connectFirebaseSync(false);
-        syncMsgBox.style.display = "block";
-        syncMsgBox.textContent = "Synchronisation cloud désactivée. L'application fonctionne en local pur.";
-        showToast("Mode local seul activé.");
       });
 
       // Export / Import JSON

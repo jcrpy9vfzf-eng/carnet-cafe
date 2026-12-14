@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carnet-cafe-v1';
+const CACHE_NAME = 'carnet-cafe-v3';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
