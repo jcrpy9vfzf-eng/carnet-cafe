@@ -1232,9 +1232,6 @@ self.addEventListener('fetch', (event) => {
 
       container.innerHTML = filtered
         .map((c) => {
-          const priceTxt = c.purchasePrice !== null && c.purchasePrice !== undefined && c.purchasePrice !== ""
-            ? `${Number(c.purchasePrice).toFixed(2)} €`
-            : "";
           return `
             <article class="card coffee-card" data-card-id="${escapeHtml(c.id)}" tabindex="0" role="button" aria-label="Ouvrir ${escapeHtml(c.name)}">
               <div class="card-cover">
@@ -1252,10 +1249,6 @@ self.addEventListener('fetch', (event) => {
                   <span class="chip">⚡ Espresso ${escapeHtml(String(c.espressoIntensity || c.machineIntensity || 2))}/3</span>
                   <span class="chip">☕ Long ${escapeHtml(String(c.longIntensity || c.machineIntensity || 2))}/3</span>
                   <span class="chip">↗ ${(c.entries || []).length} entrée(s)</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
-                  <span class="stars">${renderStars(c.personalRating)}</span>
-                  <span style="color:var(--muted);">${escapeHtml(c.rebuyStatus || "")}</span>
                 </div>
                 <p class="desc-snippet">${escapeHtml(c.personalNotes || c.roasterDesc || "Aucune note renseignée.")}</p>
               </div>
