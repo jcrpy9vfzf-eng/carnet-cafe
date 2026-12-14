@@ -687,6 +687,7 @@
     <div id="cafesContainer" class="grid-cafes"></div></section>
     <section class="app-page" id="page-purchases"><div class="page-heading"><div><h2>Achats & cadeaux</h2><p>Un historique unique, depuis une fiche café ou ici.</p></div><button type="button" class="primary" id="newEntryBtn">＋ Nouvelle entrée</button></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
     <section class="app-page" id="page-stats"><div class="page-heading"><div><h2>Votre consommation estimée</h2><p>Quantités achetées ou reçues, sans suivi de stock.</p></div><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="section-box"><h3 style="font:500 1.2rem Georgia,serif;margin:0">Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div><p class="help-text">Estimation fondée sur les entrées enregistrées, pas sur les cafés réellement bus.</p></div></section>
+<section class="app-page" id="page-backup"><div class="page-heading"><div><h2>Sauvegarde &amp; transfert</h2><p>Exportez une copie complète de votre carnet ou restaurez vos données depuis un fichier JSON.</p></div></div><div class="grid-cafes" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"><div class="section-box"><h3>Exporter mon carnet</h3><p class="help-text" style="margin:0 0 14px">Télécharge un fichier JSON contenant tes cafés, réglages, notes, statut bio et historique des achats et cadeaux.</p><button class="primary" type="button" id="btnExport">↓ Exporter le carnet (JSON)</button></div><div class="section-box"><h3>Importer une sauvegarde</h3><p class="help-text" style="margin:0 0 14px">Sélectionne un fichier JSON exporté depuis Carnet Café. Les cafés portant le même identifiant seront mis à jour.</p><button type="button" id="btnImport">↑ Importer un fichier JSON</button><p class="help-text" style="margin-top:10px">Conseil : exporte une sauvegarde avant un import.</p></div></div></section>
   </main>
 
   <!-- Modale Formulaire Café (Ajout / Édition) -->
@@ -727,6 +728,10 @@
             <div class="field">
               <label for="roastIntensity">Intensité / Torréfaction indiquée</label>
               <input type="text" id="roastIntensity" placeholder="Ex. Claire, 3/5, Medium" />
+            </div>
+            <div class="field span-2">
+              <label style="display:flex;align-items:center;gap:9px;color:var(--ink);font-size:.9rem"><input type="checkbox" id="isOrganic" style="width:18px;height:18px;margin:0;accent-color:var(--accent-2)" /> Café certifié biologique (bio)</label>
+              <p class="help-text">À cocher si le paquet ou le torréfacteur indique une certification biologique.</p>
             </div>
             <div class="field span-2">
               <label for="roasterDesc">Description du torréfacteur / notes aromatiques</label>
@@ -1467,9 +1472,6 @@ self.addEventListener('fetch', (event) => {
        INITIALISATION & ÉVÉNEMENTS
        ===================================================================== */
     async function initApp() {
-      document.getElementById("manifestPreview").textContent = MANIFEST_CONTENT;
-      document.getElementById("swPreview").textContent = SW_CONTENT;
-
       // Les données proviennent exclusivement du compte Google connecté.
       // Aucun exemple ni ancien cache local n'est importé automatiquement.
       cafesCache = [];
@@ -1595,33 +1597,6 @@ self.addEventListener('fetch', (event) => {
         const f = e.target.files?.[0];
         if (f) importJsonFile(f);
         e.target.value = "";
-      });
-
-      // Modale PWA & GitHub
-      document.getElementById("btnPwaHelp").addEventListener("click", () => {
-        document.getElementById("pwaModal").classList.add("open");
-      });
-      document.getElementById("closePwaModal").addEventListener("click", () => {
-        document.getElementById("pwaModal").classList.remove("open");
-      });
-      document.getElementById("closePwaModalFooter").addEventListener("click", () => {
-        document.getElementById("pwaModal").classList.remove("open");
-      });
-      document.getElementById("copyManifestBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(MANIFEST_CONTENT);
-          showToast("manifest.json copié !");
-        } catch (_) {
-          showToast("Copie impossible automatiquement.");
-        }
-      });
-      document.getElementById("copySwBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(SW_CONTENT);
-          showToast("sw.js copié !");
-        } catch (_) {
-          showToast("Copie impossible automatiquement.");
-        }
       });
 
       // Service Worker PWA
