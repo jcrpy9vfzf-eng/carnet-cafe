@@ -631,7 +631,10 @@
       opacity: 1;
       transform: translateY(0);
     }
-  </style>
+  
+/* Premium coffee journal */
+:root{--bg:#f4efe8;--surface:#fffdf9;--surface-2:#eee5da;--ink:#2b1d14;--muted:#806f62;--accent:#392417;--accent-dark:#24160e;--accent-2:#b87545;--border:#e6d9ca;--radius:19px;--shadow:0 10px 28px rgba(43,29,20,.07)}body{background:var(--bg)}header{background:#211710;color:#fff;border:0}.brand-badge{background:#493222;border:1px solid #806c5b;border-radius:15px}.brand h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.02em}.brand p{color:#c6b6a8}.card{border-radius:19px}.card-cover{height:166px}.card-title{font-family:Georgia,serif;font-size:1.3rem;font-weight:500}.modal{border-radius:22px}.modal-header,.modal-footer{background:#faf6f0}.premium-nav{display:flex;gap:7px;overflow-x:auto;background:#eae1d7;padding:6px;border-radius:15px;margin:0 0 23px}.premium-nav button{white-space:nowrap;border:0;background:transparent;color:#78685b;border-radius:11px;padding:10px 16px}.premium-nav button.active{background:#fffdf9;color:#392417;box-shadow:0 2px 8px #2b1d1010}.app-page{display:none}.app-page.active{display:block}.welcome{background:#392417;color:#fff;border-radius:24px;padding:29px 30px;margin:0 0 22px}.welcome .eyebrow{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#d4ad8c}.welcome h2{font:500 clamp(1.7rem,4vw,2.25rem)/1.15 Georgia,serif;margin:8px 0}.welcome p{color:#d8c9bc;max-width:530px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 24px}.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}.metric-card small,.metric-card span{display:block;color:var(--muted);font-size:.76rem}.metric-card strong{display:block;font:500 1.65rem Georgia,serif;margin:4px 0}.page-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:6px 0 17px}.page-heading h2{font:500 1.65rem Georgia,serif;margin:0}.page-heading p{margin:4px 0 0;color:var(--muted);font-size:.85rem}.entry-list{display:grid;gap:9px}.entry-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 15px;background:var(--surface);border:1px solid var(--border);border-radius:13px}.entry-row strong{display:block}.entry-row small{color:var(--muted)}.entry-meta{text-align:right;font-weight:700}.entry-kind{display:inline-block;font-size:.7rem;padding:3px 8px;border-radius:30px;background:#e9eee4;color:#59694f;margin-top:4px}.chart-wrap{height:185px;display:flex;align-items:end;gap:10px;padding:14px 5px 0;border-bottom:1px solid var(--border)}.chart-month{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.chart-bar{width:min(35px,75%);background:linear-gradient(180deg,#c58c60,#754b31);border-radius:7px 7px 2px 2px;min-height:3px}.chart-month small{font-size:.68rem;color:var(--muted)}.entry-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.entry-modal-grid .span-2{grid-column:1/-1}@media(max-width:680px){.metric-grid{grid-template-columns:1fr 1fr}.metric-card:last-child{grid-column:1/-1}.page-heading{align-items:flex-start;flex-direction:column}.controls{grid-template-columns:1fr}}@media(max-width:560px){.entry-modal-grid{grid-template-columns:1fr}.entry-modal-grid .span-2{grid-column:auto}.welcome{padding:24px 21px}}
+</style>
 </head>
 <body>
   <!-- En-tête de l'application -->
@@ -657,6 +660,9 @@
 
   <!-- Contenu principal -->
   <main>
+    <nav class="premium-nav"><button type="button" class="active" data-page="home">Vue d'ensemble</button><button type="button" data-page="library">Ma bibliothèque</button><button type="button" data-page="purchases">Achats & cadeaux</button><button type="button" data-page="stats">Statistiques</button></nav>
+    <section class="app-page active" id="page-home"><div class="welcome"><div class="eyebrow">Votre rituel, votre histoire</div><h2>Un bon café mérite<br>qu'on s'en souvienne.</h2><p>Vos découvertes, vos réglages préférés et le fil de vos achats au même endroit.</p><button class="primary" type="button" id="homeAddCafe">＋ Ajouter un café</button></div><div class="metric-grid" id="homeMetrics"></div><div class="page-heading"><div><h2>Dernières découvertes</h2><p>Les cafés de votre bibliothèque</p></div><button type="button" data-go-page="library">Voir la bibliothèque →</button></div><div id="homeCafes" class="grid-cafes"></div></section>
+    <section class="app-page" id="page-library"><div class="page-heading"><div><h2>Ma bibliothèque</h2><p>Vos cafés, leurs profils et vos réglages de dégustation.</p></div><button type="button" class="primary" id="libraryAddCafe">＋ Nouveau café</button></div>
     <div class="status-strip">
       <div class="status-group" id="storageStatus">Vérification du stockage...</div>
       <div class="status-group" id="syncStatus"><span class="pill warn">Mode local (hors sync cloud)</span></div>
@@ -678,7 +684,9 @@
       </select>
     </div>
 
-    <div id="cafesContainer" class="grid-cafes"></div>
+    <div id="cafesContainer" class="grid-cafes"></div></section>
+    <section class="app-page" id="page-purchases"><div class="page-heading"><div><h2>Achats & cadeaux</h2><p>Un historique unique, depuis une fiche café ou ici.</p></div><button type="button" class="primary" id="newEntryBtn">＋ Nouvelle entrée</button></div><div class="metric-grid" id="purchaseMetrics"></div><div class="section-box entry-list" id="purchaseList"></div></section>
+    <section class="app-page" id="page-stats"><div class="page-heading"><div><h2>Votre consommation estimée</h2><p>Quantités achetées ou reçues, sans suivi de stock.</p></div><select id="statsPeriod" style="width:auto"><option value="3">3 derniers mois</option><option value="6">6 derniers mois</option><option value="12" selected>12 derniers mois</option></select></div><div class="metric-grid" id="statsMetrics"></div><div class="section-box"><h3 style="font:500 1.2rem Georgia,serif;margin:0">Quantités entrées par mois</h3><div class="chart-wrap" id="monthlyChart"></div><p class="help-text">Estimation fondée sur les entrées enregistrées, pas sur les cafés réellement bus.</p></div></section>
   </main>
 
   <!-- Modale Formulaire Café (Ajout / Édition) -->
@@ -759,14 +767,15 @@
               <input type="text" id="grindSetting" placeholder="Ex. Cran 4, Fin espresso, Moyen..." />
             </div>
             <div class="field">
-              <label>Intensité machine (1, 2 ou 3)</label>
-              <div class="intensity-group" id="machineIntensityGroup" role="group" aria-label="Intensité machine">
+              <label>Intensité espresso (1, 2 ou 3)</label>
+              <div class="intensity-group" id="espressoIntensityGroup" role="group" aria-label="Intensité espresso">
                 <button type="button" class="intensity-btn" data-val="1">1</button>
                 <button type="button" class="intensity-btn" data-val="2">2</button>
                 <button type="button" class="intensity-btn" data-val="3">3</button>
               </div>
-              <input type="hidden" id="machineIntensity" value="2" />
+              <input type="hidden" id="espressoIntensity" value="2" />
             </div>
+            <div class="field"><label>Intensité café long (1, 2 ou 3)</label><div class="intensity-group" id="longIntensityGroup" role="group" aria-label="Intensité café long"><button type="button" class="intensity-btn" data-val="1">1</button><button type="button" class="intensity-btn" data-val="2">2</button><button type="button" class="intensity-btn" data-val="3">3</button></div><input type="hidden" id="longIntensity" value="2" /></div>
           </div>
         </div>
 
@@ -806,6 +815,7 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true"><div class="modal"><div class="modal-header"><h2>Nouvelle entrée de café</h2><button class="small" type="button" id="closeEntryModal">✕</button></div><form id="entryForm" class="modal-body"><div class="section-box"><h3>Le café de la bibliothèque</h3><div class="field"><label for="entryCoffeeId">Sélectionner un café *</label><select id="entryCoffeeId" required></select></div><p class="help-text">Le café n'existe pas encore ? Créez d'abord sa fiche.</p></div><div class="section-box"><h3>Détails de l'entrée</h3><div class="entry-modal-grid"><div class="field"><label for="entryType">Type</label><select id="entryType"><option value="purchase">Achat</option><option value="gift">Cadeau reçu</option><option value="other">Autre entrée</option></select></div><div class="field"><label for="entryDate">Date *</label><input id="entryDate" type="date" required></div><div class="field"><label for="entryGrams">Quantité (grammes) *</label><input id="entryGrams" type="number" min="1" step="1" required placeholder="250"></div><div class="field"><label for="entryPrice">Prix payé (€)</label><input id="entryPrice" type="number" min="0" step=".01" placeholder="0"></div><div class="field span-2"><label for="entrySource">Magasin, site ou personne</label><input id="entrySource" placeholder="Boutique, site web, offert par…"></div><div class="field span-2"><label for="entryNote">Note facultative</label><input id="entryNote" placeholder="Promotion, cadeau d'anniversaire…"></div></div></div></form><div class="modal-footer"><button type="button" id="cancelEntryBtn">Annuler</button><button type="submit" form="entryForm" class="primary">Ajouter à l'historique</button></div></div></div>
   <!-- Modale Détail Café -->
   <div class="modal-backdrop" id="detailModal" aria-hidden="true">
     <div class="modal">
@@ -816,7 +826,7 @@
       <div class="modal-body" id="detailBody"></div>
       <div class="modal-footer">
         <button class="danger small" id="detailDeleteBtn" type="button">Supprimer</button>
-        <button class="primary small" id="detailEditBtn" type="button">Modifier</button>
+        <button class="primary small" id="detailEditBtn" type="button">Modifier</button><button class="small" id="detailAddEntryBtn" type="button">＋ Achat / cadeau</button>
       </div>
     </div>
   </div>
